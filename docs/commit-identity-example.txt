@@ -1,0 +1,124 @@
+felixfelix-bot/balloon-fresh  target c6e86d828b  indexing last 800 commits...
+#60     NOT MERGED (patch-id 62781ee075) -> text analysis needed
+#100    NOT MERGED (patch-id dbd2b54e83) -> text analysis needed
+#102    NOT MERGED (patch-id 9f69d5e5aa) -> text analysis needed
+#104    NOT MERGED (patch-id fc3e19b0c6) -> text analysis needed
+#112    NOT MERGED (patch-id 387ca7728b) -> text analysis needed
+#120    NOT MERGED (patch-id 8628b9267b) -> text analysis needed
+#130    NOT MERGED (patch-id e7a58cdee8) -> text analysis needed
+#134    NOT MERGED (patch-id 0603fe0349) -> text analysis needed
+#138    NOT MERGED (patch-id 01780d1417) -> text analysis needed
+#141    NOT MERGED (patch-id 89f572e84c) -> text analysis needed
+#142    NOT MERGED (patch-id e3880d6ac9) -> text analysis needed
+#143    NOT MERGED (patch-id e859067c14) -> text analysis needed
+#144    NOT MERGED (patch-id ae09190e6f) -> text analysis needed
+#146    NOT MERGED (patch-id 6d58a48dc9) -> text analysis needed
+#147    NOT MERGED (patch-id none) -> text analysis needed
+#149    NOT MERGED (patch-id 2d9f20d41b) -> text analysis needed
+#150    NOT MERGED (patch-id 0d162dd3a6) -> text analysis needed
+#152    NOT MERGED (patch-id none) -> text analysis needed
+#154    NOT MERGED (patch-id b450503797) -> text analysis needed
+#156    NOT MERGED (patch-id none) -> text analysis needed
+#168    NOT MERGED (patch-id 235aa382fc) -> text analysis needed
+#169    NOT MERGED (patch-id 336b2ae628) -> text analysis needed
+#172    NOT MERGED (patch-id 25fa562714) -> text analysis needed
+#181    NOT MERGED (patch-id 08e6105274) -> text analysis needed
+#182    NOT MERGED (patch-id 0c264f8c75) -> text analysis needed
+#183    NOT MERGED (patch-id 04f5d910aa) -> text analysis needed
+#184    NOT MERGED (patch-id 408aeba520) -> text analysis needed
+#186    NOT MERGED (patch-id 020761c527) -> text analysis needed
+#189    NOT MERGED (patch-id 8d2e1f60cc) -> text analysis needed
+#190    NOT MERGED (patch-id e8ff3141f8) -> text analysis needed
+#191    NOT MERGED (patch-id 876594631b) -> text analysis needed
+#192    NOT MERGED (patch-id 33ed41d040) -> text analysis needed
+#193    NOT MERGED (patch-id 9d721df0b3) -> text analysis needed
+#205    NOT MERGED (patch-id 07ad4355a3) -> text analysis needed
+#207    NOT MERGED (patch-id 1c30456e52) -> text analysis needed
+#228    NOT MERGED (patch-id 4698475421) -> text analysis needed
+#231    NOT MERGED (patch-id e6033673f2) -> text analysis needed
+#301    MERGED AS 3abc2ddf6f (patch-id matches) -> close, nothing to extract
+#303    MERGED AS 1aaf132b93 (patch-id matches) -> close, nothing to extract
+#306    NOT MERGED (patch-id 6562ee341c) -> text analysis needed
+#307    NOT MERGED (patch-id 058c8201c5) -> text analysis needed
+#308    NOT MERGED (patch-id deb6560451) -> text analysis needed
+#311    MERGED AS 3abc2ddf6f (patch-id matches) -> close, nothing to extract
+#312    MERGED AS 1ce07990f5 (patch-id matches) -> close, nothing to extract
+#314    MERGED AS 7ec8e6c567 (patch-id matches) -> close, nothing to extract
+#344    MERGED AS 1bebc059b2 (patch-id matches) -> close, nothing to extract
+#346    MERGED AS 1bebc059b2 (patch-id matches) -> close, nothing to extract
+#347    MERGED AS 1bebc059b2 (patch-id matches) -> close, nothing to extract
+#348    MERGED AS ae74b16300 (patch-id matches) -> close, nothing to extract
+#350    MERGED AS 73cf3b6158 (patch-id matches) -> close, nothing to extract
+#354    MERGED AS 88549927f5 (patch-id matches) -> close, nothing to extract
+#355    MERGED AS 571098685b (patch-id matches) -> close, nothing to extract
+#360    MERGED AS 4d94c87a69 (patch-id matches) -> close, nothing to extract
+#363    MERGED AS 89e787ebd3 (patch-id matches) -> close, nothing to extract
+#364    NOT MERGED (patch-id 71d335a057) -> text analysis needed
+#365    NOT MERGED (patch-id 6b9d360706) -> text analysis needed
+#367    MERGED AS 4d94c87a69 (patch-id matches) -> close, nothing to extract
+#371    NOT MERGED (patch-id 6cfea0cc90) -> text analysis needed
+#383    MERGED AS bd96d5655f (patch-id matches) -> close, nothing to extract
+#384    MERGED AS bd96d5655f (patch-id matches) -> close, nothing to extract
+#385    MERGED AS 123d620449 (patch-id matches) -> close, nothing to extract
+#387    NOT MERGED (patch-id 886e2dda7e) -> text analysis needed
+#400    NOT MERGED (patch-id 7ea7a4200c) -> text analysis needed
+#404    NOT MERGED (patch-id e7906976c7) -> text analysis needed
+#406    MERGED AS c7074ddbd5 (patch-id matches) -> close, nothing to extract
+#416    NOT MERGED (patch-id 296ccdd279) -> text analysis needed
+#420    NOT MERGED (patch-id e7906976c7) -> text analysis needed
+#421    NOT MERGED (patch-id 6d77febdc3) -> text analysis needed
+#425    NOT MERGED (patch-id f00542a0bc) -> text analysis needed
+#426    NOT MERGED (patch-id 2b3e7ebb6b) -> text analysis needed
+#428    NOT MERGED (patch-id e8169736a0) -> text analysis needed
+#455    NOT MERGED (patch-id 4327cdd495) -> text analysis needed
+#460    NOT MERGED (patch-id none) -> text analysis needed
+#461    MERGED AS f53059c6af (patch-id matches) -> close, nothing to extract
+#462    MERGED AS af5c49cc82 (patch-id matches) -> close, nothing to extract
+#465    NOT MERGED (patch-id 2c86fb9914) -> text analysis needed
+#466    NOT MERGED (patch-id 55fd71015f) -> text analysis needed
+#468    NOT MERGED (patch-id 15be43681d) -> text analysis needed
+#469    NOT MERGED (patch-id 2d877e06b3) -> text analysis needed
+#504    NOT MERGED (patch-id d58b721635) -> text analysis needed
+#555    NOT MERGED (patch-id a9c1c63afa) -> text analysis needed
+#556    NOT MERGED (patch-id 0b435db639) -> text analysis needed
+#559    NOT MERGED (patch-id 26fb157eda) -> text analysis needed
+#567    NOT MERGED (patch-id ef55c892b7) -> text analysis needed
+#569    NOT MERGED (patch-id 61a5d566c9) -> text analysis needed
+#570    NOT MERGED (patch-id a621b4618f) -> text analysis needed
+#584    NOT MERGED (patch-id c20f2a219f) -> text analysis needed
+#689    NOT MERGED (patch-id f828d8b171) -> text analysis needed
+#690    NOT MERGED (patch-id c6a6b5623f) -> text analysis needed
+#691    NOT MERGED (patch-id 6964978162) -> text analysis needed
+#692    NOT MERGED (patch-id 0154059e0c) -> text analysis needed
+#693    NOT MERGED (patch-id 888a185afc) -> text analysis needed
+#694    NOT MERGED (patch-id none) -> text analysis needed
+#698    MERGED AS f18883303c (patch-id matches) -> close, nothing to extract
+#701    NOT MERGED (patch-id 240a2a01ee) -> text analysis needed
+#703    MERGED AS 8ba99d816d (patch-id matches) -> close, nothing to extract
+#704    NOT MERGED (patch-id e5651966ab) -> text analysis needed
+#706    MERGED AS 9474a12775 (patch-id matches) -> close, nothing to extract
+#707    NOT MERGED (patch-id 038b4ab587) -> text analysis needed
+#714    NOT MERGED (patch-id ff98b9dca2) -> text analysis needed
+#715    MERGED AS 516861dd74 (patch-id matches) -> close, nothing to extract
+#716    NOT MERGED (patch-id 0e1294c650) -> text analysis needed
+#724    MERGED AS e6704bdcfa (patch-id matches) -> close, nothing to extract
+#725    NOT MERGED (patch-id 6fe8dc7e98) -> text analysis needed
+#727    NOT MERGED (patch-id d681dec420) -> text analysis needed
+#729    NOT MERGED (patch-id d00bd91e58) -> text analysis needed
+#730    NOT MERGED (patch-id 8d613e6699) -> text analysis needed
+#731    NOT MERGED (patch-id 050eda0f22) -> text analysis needed
+#732    NOT MERGED (patch-id 2a91b1238f) -> text analysis needed
+#733    NOT MERGED (patch-id da60c26e6b) -> text analysis needed
+#734    NOT MERGED (patch-id 2a91b1238f) -> text analysis needed
+#735    NOT MERGED (patch-id 7671f7d360) -> text analysis needed
+#736    NOT MERGED (patch-id 2a91b1238f) -> text analysis needed
+#737    NOT MERGED (patch-id c4c49f3904) -> text analysis needed
+#738    NOT MERGED (patch-id 2a91b1238f) -> text analysis needed
+#812    NOT MERGED (patch-id 8dfe3aa2c9) -> text analysis needed
+#814    NOT MERGED (patch-id fe833acc4d) -> text analysis needed
+#815    NOT MERGED (patch-id 3965ce3227) -> text analysis needed
+
+merged=26 not-merged=92
+A patch-id MERGED verdict is decisive: the commit is on the target.
+'Not merged' does NOT imply 'unique work' — it still needs the
+stale-vs-new check, because a superseded file shows missing lines.
