@@ -70,6 +70,9 @@ docs/extraction.md         preserving residue from a superseded PR
 docs/periodic-runner.md    cron/watchdog design and its pitfalls
 docs/testing-resources.md  making lab/emulator/hardware discoverable to an agent
 docs/failure-catalogue.md  every mistake, and the check that catches it
+docs/fleet-testing-inventory.md tiered lab/VM/hardware inventory
+docs/measured-example.txt  a real 119-PR run, the numbers this method produced
+agent/SOUL.md              the agent's operating brief
 scripts/disposition.py     bucket every open PR (no LLM)
 scripts/close-superseded.py close the provably-landed ones, with proof
 ```

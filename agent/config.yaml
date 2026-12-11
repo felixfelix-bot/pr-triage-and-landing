@@ -1,0 +1,24 @@
+model:
+  default: tier/coding-worker
+  provider: zai
+  base_url: http://localhost:9099
+  context_length: 262144
+fallback_providers: []
+onboarding:
+  seen:
+    tool_progress_prompt: true
+skills:
+  external_dirs:
+    - /home/c08r4d0r/.hermes/profiles/manager/skills
+compression:
+  threshold: 0.4509
+agent:
+  max_turns: 160
+_config_version: 51
+
+
+database:
+  journal_mode: delete
+hooks_auto_accept: true
+subagent_auto_approve: true
+yolo: true
