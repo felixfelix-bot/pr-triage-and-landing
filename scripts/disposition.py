@@ -23,6 +23,7 @@ import json
 import os
 import subprocess
 import sys
+from collections import Counter
 import time
 
 # Above this file size (bytes) a per-line scan is skipped and the file is
@@ -120,6 +121,7 @@ def main():
         added = present = 0
         oversized = []
         pr_scanned = 0
+        residue = []
         if not args.fast:
             for path in changed:
                 # Size guard: a 300k-line diff costs minutes per file and tells us
@@ -137,14 +139,33 @@ def main():
                     continue
                 lines = run("git", "-C", wt, "diff", f"{target}...{sha}",
                             "--", path)[1]
-                a = [x[1:].strip() for x in lines.splitlines()
-                     if x.startswith("+") and not x.startswith("+++")]
-                a = [x for x in a if len(x) > 20]
-                pr_scanned += len(a)
-                added += len(a)
-                if path in tgt_blobs:
-                    body = run("git", "-C", wt, "show", f"{target}:{path}")[1]
-                    present += sum(1 for x in a if x in body)
+                adds, dels = Counter(), Counter()
+                for x in lines.splitlines():
+                    if x.startswith("+++") or x.startswith("---"):
+                        continue
+                    if x.startswith("+"):
+                        adds[x[1:].strip()] += 1
+                    elif x.startswith("-"):
+                        dels[x[1:].strip()] += 1
+                adds = Counter({k: v for k, v in adds.items() if len(k) > 20})
+                dels = Counter({k: v for k, v in dels.items() if len(k) > 20})
+                pr_scanned += sum(adds.values())
+                added += sum(adds.values())
+                rc2, body = run("git", "-C", wt, "show", f"{target}:{path}")
+                tgt = Counter(x.strip() for x in
+                              (body.splitlines() if rc2 == 0 else []))
+                # MULTISET equality at the same path. Not substring containment:
+                # "x in body" scores a moved/reordered/duplicated line as present,
+                # which is exactly how a reorder gets closed as "already landed".
+                for k, need in adds.items():
+                    have = tgt.get(k, 0)
+                    present += min(need, have)
+                    if have < need:
+                        residue.append(f"{path}: x{need - have} {k[:70]}")
+                # A line the PR deletes but the target still has was never applied.
+                for k, need in dels.items():
+                    if tgt.get(k, 0) >= need:
+                        residue.append(f"{path}: deletion not applied: {k[:70]}")
 
         m = meta[n]
         if not args.fast:
@@ -157,6 +178,8 @@ def main():
             "landed": bool(changed) and not differing,
             "added": added, "on_target": present,
             "oversized": oversized,
+            "residue": residue[:10],
+            "residue_count": len(residue),
             "ratio": (present / added) if added else None,
             "created": m.get("createdAt", "")[:10],
             "title": (m.get("title") or "")[:70],
@@ -177,24 +200,38 @@ def main():
                   f"  {r['created']}  {r['title']}")
         return
 
+    # Bucket A requires: exact multiset equality, zero residue (adds OR deletions),
+    # and a full scan. A partially-scanned PR can never be bucket A.
     buckets = {
         "A  fully landed -> close": [r for r in rows
                                      if r.get("added") and not r.get("oversized")
+                                     and not r.get("residue_count")
                                      and r["on_target"] == r["added"]],
         "B  70-99% -> extract residue": [r for r in rows
-                                         if r.get("added") and r["on_target"] < r["added"]
+                                         if r.get("added") and not r.get("oversized")
+                                         and r["on_target"] < r["added"]
                                          and r["ratio"] >= 0.70],
         "C  30-70% -> review/extract": [r for r in rows
-                                        if r.get("added") and 0.30 <= r["ratio"] < 0.70],
+                                        if r.get("added") and not r.get("oversized")
+                                        and 0.30 <= r["ratio"] < 0.70],
         "D  <30% -> genuine review": [r for r in rows
-                                      if r.get("added") and r["ratio"] < 0.30],
+                                      if r.get("added") and not r.get("oversized")
+                                      and r["ratio"] < 0.30],
+        # X is NON-ACTIONABLE. A ratio computed over part of a PR is not a ratio,
+        # and acting on it (closing, extracting) is how the skipped remainder goes
+        # missing. These need a manual or file-by-file pass.
+        "X  unscanned -> needs a different method": [r for r in rows
+                                                     if r.get("oversized")],
     }
     partial = [r for r in rows if r.get("oversized")]
     for k, v in buckets.items():
         print(f"\n{k}: {len(v)}")
         for r in sorted(v, key=lambda x: -(x["ratio"] or 0))[:15]:
+            extra = ""
+            if r.get("residue_count"):
+                extra = f"  residue_items={r['residue_count']}"
             print(f"    #{r['n']:<6} {100*(r['ratio'] or 0):5.1f}%  behind={r['behind']:<6}"
-                  f" {r['created']}  {r['title']}")
+                  f" {r['created']}  {r['title']}{extra}")
     if partial:
         print(f"\nPARTIALLY SCANNED (skip-guard hit; ratio is NOT the whole PR): "
               f"{len(partial)}")
@@ -202,6 +239,7 @@ def main():
             print(f"    #{r['n']:<6} skipped {len(r['oversized'])} file(s),"
                   f" diffing {r['added']} lines only")
     print("\nReminder: bucket A may be closed; B needs extraction BEFORE closing.")
+    print("Bucket X is NON-ACTIONABLE — its ratio covers only part of the PR.")
 
 
 if __name__ == "__main__":

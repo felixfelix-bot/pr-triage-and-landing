@@ -16,6 +16,7 @@ import argparse
 import json
 import subprocess
 import sys
+from collections import Counter
 
 
 def run(*a):
@@ -38,8 +39,9 @@ def main():
     target = data["target"]
 
     rows = data["rows"]
-    # exact equality only — this is the line that keeps a residue from vanishing
-    cands = [r for r in rows if r.get("added") and r.get("on_target") == r["added"]]
+    # exact multiset equality, zero residue (adds OR deletions), full scan only
+    cands = [r for r in rows if r.get("added") and not r.get("oversized")
+             and not r.get("residue_count") and r.get("on_target") == r["added"]]
     print(f"{repo}  target {target[:10]}  exact-fully-landed: {len(cands)}"
           f"  ({'APPLY' if args.apply else 'DRY RUN'})")
 
@@ -53,22 +55,39 @@ def main():
         # re-verify against the CURRENT target: the JSON may be stale
         ns = run("git", "-C", wt, "diff", "--name-status", f"{target}...{sha}")[1]
         added = present = 0
+        residue = 0
         for line in ns.splitlines():
             p = line.split("\t")
             if len(p) < 2:
                 continue
             path = p[-1]
-            lines = run("git", "-C", wt, "diff", f"{target}...{sha}", "--", path)[1]
-            a = [x[1:].strip() for x in lines.splitlines()
-                 if x.startswith("+") and not x.startswith("+++")]
-            a = [x for x in a if len(x) > 20]
-            added += len(a)
+            diff = run("git", "-C", wt, "diff", f"{target}...{sha}", "--", path)[1]
+            adds, dels = Counter(), Counter()
+            for x in diff.splitlines():
+                if x.startswith("+++") or x.startswith("---"):
+                    continue
+                if x.startswith("+"):
+                    adds[x[1:].strip()] += 1
+                elif x.startswith("-"):
+                    dels[x[1:].strip()] += 1
+            adds = Counter({k: v for k, v in adds.items() if len(k) > 20})
+            dels = Counter({k: v for k, v in dels.items() if len(k) > 20})
+            added += sum(adds.values())
             rc2, body = run("git", "-C", wt, "show", f"{target}:{path}")
-            if rc2 == 0:
-                present += sum(1 for x in a if x in body)
+            tgt = Counter(x.strip() for x in (body.splitlines() if rc2 == 0 else []))
+            # multiset, per path — never substring containment
+            for k, need in adds.items():
+                have = tgt.get(k, 0)
+                present += min(need, have)
+                if have < need:
+                    residue += 1
+            for k, need in dels.items():
+                if tgt.get(k, 0) >= need:
+                    residue += 1
 
-        if added == 0 or present != added:
-            print(f"  SKIP #{n}: {present}/{added} — not fully landed, leaving open")
+        if added == 0 or present != added or residue:
+            print(f"  SKIP #{n}: {present}/{added}, residue_items={residue}"
+                  f" — not fully landed, leaving open")
             continue
 
         body = (

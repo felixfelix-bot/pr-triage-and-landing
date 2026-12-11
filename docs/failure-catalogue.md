@@ -196,12 +196,79 @@ overruled.
 
 ---
 
+## 13. Measured "already present" with substring containment
+
+**What happened.** The disposition and close scripts computed
+`present += sum(1 for x in added if x in body)` — `x in body` is **substring
+containment anywhere in the file**, not line equality, despite the docs claiming
+"appear verbatim". Two independent red-team reviewers found this in the same
+hour; the measurement the whole method rests on was measuring the wrong thing.
+
+What it would have closed as "already landed":
+
+- a line **moved** from one branch of an `if` to another (behaviour change);
+- **reordered** side effects (behaviour change);
+- a duplicated added line scored against one target occurrence;
+- a **deletion** — never counted at all, so "this PR removes the bad line"
+  scored 0 % relevant and the PR's entire purpose was invisible.
+
+One real close (#710) was performed under this bug. It was subsequently
+re-verified with strict multiset equality and independent counting: **299/299
+added lines, 0 residue items, 0 unapplied deletions.** The close was correct — by
+luck, not by construction.
+
+**Check.** `Counter` per path, `present += min(added_count, target_count)`; count
+deletions whose line is still on the target as residue; never `in` a file body.
+
+**Reusable rule.** A containment test answers "does this string occur", never
+"has this change been applied". Equality of change is a multiset question at a
+path, and deletions are half the change.
+
+---
+
+## 14. Let partially-scanned PRs into actionable buckets
+
+**What happened.** The size guard from #10 excluded oversized PRs from bucket A
+but not from B/C/D. So #387 sat in "70–99 % → extract residue, then close" with
+one file skipped, and #60 appeared in both C and the partially-scanned list. The
+docs promised such PRs are "never presented as if the ratio covered every line";
+the bucketing code did exactly that.
+
+**Check.** A separate bucket **X**, non-actionable, for any PR whose scan hit the
+guard. A ratio over part of a PR is not a ratio.
+
+**Reusable rule.** An incomplete measurement must be excluded from *every*
+decision, not just the most dangerous one.
+
+---
+
+## 15. Assumed the automation clears the backlog
+
+**What happened.** The plan assumed 3 PRs/tick × 8 ticks/day = 24/day. In reality
+each bucket-B PR needs a worktree, a residue extraction, a gate run, a new PR and
+CI — roughly one per tick. Worse, each residue PR is a *code* PR under the same
+autonomy table, so the agent may not merge it, meaning ~60 salvage PRs are
+created that the agent cannot clear either.
+
+**Check.** Budget the *actions the agent may take unattended*, not the ones it
+can identify. Count the output artifacts (new PRs) as backlog too.
+
+**Reusable rule.** Automation that can only create work has not reduced the
+backlog; it has relabelled it.
+
+---
+
 ## The meta-lesson
 
-Nine of these twelve are the same defect in different clothes: **a component
+Twelve of these fifteen are the same defect in different clothes: **a component
 reporting success about something it did not verify.** Clean merge, complete
-ledger, empty backlog, passing gate, verified claim.
+ledger, empty backlog, passing gate, verified claim, correct ratio.
 
 The countermeasure is uniform: make the component print the evidence that would
 be different if it were wrong, and reproduce that evidence once by hand before
 trusting the aggregate.
+
+**And the sharpest instance was in this repository's own core measurement** (#13):
+the check said "already present" while testing substring containment, so a moved
+or reordered line scored as landed. A checker does not get credibility from being
+written carefully; it gets it from being shown hostile input and refusing.
