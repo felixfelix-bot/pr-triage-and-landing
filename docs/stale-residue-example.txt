@@ -1,0 +1,309 @@
+bucket B: 43  threshold=0.6
+
+#348  new=0  stale=1  -> STALE-ONLY (close, do not extract)
+    STALE docs/adr/INDEX.md (0.76)
+          PR : | 140 | `140-placement-approval-requires-route-trial.md` | Placement is approved on legality, never 
+          TGT: | 140 | `140-placement-approval-requires-route-trial.md` | Placement is approved on legality, never 
+
+#350  new=0  stale=1  -> STALE-ONLY (close, do not extract)
+    STALE docs/fab/status/E28-DIMENSIONS-RESOLVED.md (0.99)
+          PR : pdftoppm -png -r 400 -f 6 -l 6 docs/modules/e28-2g4m27sx/E28-2G4M27SX_UserManual_v1.0.pdf /tmp/hi
+          TGT: pdftoppm -png -r 400 -f 6 -l 6 docs/modules/e28-2g4m27sx/E28-2G4M27SX_UserManual_v1.2.pdf /tmp/hi
+
+#207  new=0  stale=2  -> STALE-ONLY (close, do not extract)
+    STALE docs/adr/INDEX.md (0.88)
+          PR : | 117 | `117-wing-airframe-foam-selection.md` | Wing Airframe Is a Bought XPS/Depron Sheet, End-Moun
+          TGT: | 117 | `117-wing-airframe-foam-selection.md` | The wing airframe is a bought XPS/Depron sheet, end-
+    STALE docs/analysis/foam_airframe_selection.py (0.99)
+          PR : print("-- 6. NOT answered here ------------------------------------------------")
+          TGT: print("-- 7. NOT answered here ------------------------------------------------")
+
+#360  new=0  stale=2  -> STALE-ONLY (close, do not extract)
+    STALE tracker/hardware/route_lora1280_independent.py (0.80)
+          PR : VIA_D = max(0.50, VIA_DRILL + 0.25)
+          TGT: VIA_D = max(0.50, VIA_DRILL + 2.0 * ring + 0.04)
+    STALE tracker/hardware/route_lora1280_independent.py (0.71)
+          PR : order = list(NETS) if att == 0 else rng.sample(NETS, len(NETS))
+          TGT: order = rng.sample(NETS, len(NETS))
+
+#406  new=0  stale=2  -> STALE-ONLY (close, do not extract)
+    STALE docs/adr/INDEX.md (0.72)
+          PR : | 140 | `140-placement-approval-requires-route-trial.md` | Placement is approved on legality, never 
+          TGT: | 140 | `140-placement-approval-requires-route-trial.md` | Placement is approved on legality, never 
+    STALE docs/adr/INDEX.md (0.80)
+          PR : | 141 | `141-drill-minimum-020-fab-limit.md` | Drill minimum is 0.20 mm, set by the fab, not by us —
+          TGT: | 141 | `141-drill-minimum-020-fab-limit.md` | Drill minimum is 0.20 mm, set by the fab, not by us |
+
+#461  new=1  stale=1  -> MIXED
+    STALE docs/adr/142-wing-socket-edge-exemption-does-not-extend-to-tracks.md (0.72)
+          PR : **Status:** PROPOSED — awaiting operator decision. **No rule file has been edited.**
+          TGT: **Status:** ACCEPTED — operator decision 2026-11-03 ("accept and continue"). **No rule file has been
+    NEW   docs/adr/INDEX.md: | 142 | `142-wing-socket-edge-exemption-does-not-extend-to-tracks.md` | The wing-socket edge exempti
+
+#465  new=0  stale=3  -> STALE-ONLY (close, do not extract)
+    STALE docs/analysis/solar-8land-verify/apply_solar_routes.py (0.97)
+          PR : ap.add_argument("--window-pad", type=float, default=5.0)
+          TGT: ap.add_argument("--window-pad", type=float, default=12.0)
+    STALE docs/analysis/solar-8land-verify/apply_solar_routes.py (0.79)
+          PR : applied, skipped = [], []
+          TGT: applied, skipped, planned = [], [], []
+    STALE docs/analysis/solar-8land-verify/route_solar_bitmap.py (0.97)
+          PR : ap.add_argument("--window-pad", type=float, default=5.0)
+          TGT: ap.add_argument("--window-pad", type=float, default=12.0)
+
+#363  new=0  stale=4  -> STALE-ONLY (close, do not extract)
+    STALE tracker/hardware/route_lora1280_ripup.py (0.77)
+          PR : order = HARD_FIRST + [n for n in NETS if n not in HARD_FIRST]
+          TGT: order = [n for n in HARD_FIRST if n in todo] + [n for n in todo if n not in HARD_FIRST]
+    STALE tracker/hardware/route_lora1280_ripup.py (0.91)
+          PR : failed = [n for n in NETS if n not in runs]
+          TGT: failed = [n for n in todo if n not in runs]
+    STALE tracker/hardware/route_lora1280_ripup.py (0.93)
+          PR : print(f"final {len(runs)}/{len(NETS)}: {sorted(runs)}")
+          TGT: print(f"final {len(runs)}/{len(todo)}: {sorted(runs)}")
+    STALE tracker/hardware/route_lora1280_ripup.py (0.91)
+          PR : missing = [n for n in NETS if n not in runs]
+          TGT: missing = [n for n in todo if n not in runs]
+
+#428  new=0  stale=4  -> STALE-ONLY (close, do not extract)
+    STALE docs/boards/base-station.svg (0.91)
+          PR : <title>SVG Image created as base-station.svg date 2026/10/25 03:32:42 </title>
+          TGT: <title>SVG Image created as base-station.svg date 2026/11/30 20:23:30 </title>
+    STALE docs/boards/hub-v9.svg (0.90)
+          PR : <title>SVG Image created as hub-v9.svg date 2026/10/25 03:32:41 </title>
+          TGT: <title>SVG Image created as hub-v9.svg date 2026/11/30 20:23:29 </title>
+    STALE docs/boards/wing-v9.svg (0.90)
+          PR : <title>SVG Image created as wing-v9.svg date 2026/10/25 03:32:41 </title>
+          TGT: <title>SVG Image created as wing-v9.svg date 2026/11/30 20:23:30 </title>
+    STALE tests/test_root_layout.py (0.88)
+          PR : "AGENTS.md", "README.md", "PROGRESS.md",
+          TGT: "AGENTS.md", "README.md", "PROGRESS.md", "LICENSE",
+
+#698  new=2  stale=2  -> MIXED
+    STALE docs/MONETISATION-STRATEGIES.md (0.78)
+          PR : ### 3.6 Latency embargo / tiered release
+          TGT: ### 3.6 Latency embargo / tiered release — ADOPTED as the model
+    STALE docs/MONETISATION-STRATEGIES.md (0.97)
+          PR : Release delayed data free (credibility, academic goodwill, model-training market) and
+          TGT: Release delayed data free (credibility, academic goodwill, model-training market) and sell
+    NEW   docs/MONETISATION-STRATEGIES.md: sell real-time. This is a legitimate and common model and it composes with everything
+    NEW   docs/MONETISATION-STRATEGIES.md: above. Worth adopting as *policy* regardless of which product wins.
+
+#703  new=3  stale=1  -> MIXED
+    NEW   docs/adr/089-application-mcu-esp32-s3.md: - **Pin budget changes vs C3.** An S3 has more GPIO than a C3, which matters for the open
+    NEW   docs/adr/089-application-mcu-esp32-s3.md: site-C question (ADR-119): the four `/U_C_*` control nets currently dangle precisely because
+    STALE docs/adr/089-application-mcu-esp32-s3.md (0.72)
+          PR : no U1 GPIO is assigned to them. An S3 has the pins; the assignment is still owed, but it is
+          TGT: originally claimed *"an S3 has the pins; the assignment is still owed, but it is no longer
+    NEW   docs/adr/089-application-mcu-esp32-s3.md: no longer pin-starved. This does not close that item — it removes one excuse for leaving it
+
+#193  new=0  stale=6  -> STALE-ONLY (close, do not extract)
+    STALE firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py (0.94)
+          PR : return {"proc": proc, "out": remote_out, "mark": mark}
+          TGT: return {"proc": proc, "out": remote_out, "mark": mark_handle}
+    STALE firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py (0.84)
+          PR : pa_dbm: int = PA_DBM, freq_hz: int = FREQ_HZ) -> list[dict]:
+          TGT: pa_dbm: int = PA_DBM, freq_hz: int = FREQ_HZ,
+    STALE firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py (0.97)
+          PR : and the TX sequence counter persists across cells."""
+          TGT: and the TX sequence counter persists across cells.
+    STALE firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py (0.92)
+          PR : config_id: int, pa_dbm: int = PA_DBM, freq_hz: int = FREQ_HZ) -> dict:
+          TGT: config_id: int, pa_dbm: int = PA_DBM, freq_hz: int = FREQ_HZ,
+
+#231  new=5  stale=1  -> MIXED
+    STALE docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md (0.93)
+          PR : | | envelope dry `m` | gross lift `B` | boundary `m*` | in backfire regime? |
+          TGT: | | envelope dry `m` | gross lift `B` | boundary `m* = (2B−P)/3` | in backfire regime? |
+    NEW   docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md: **Provenance:** these German statutory claims are carried from the sibling analysis, which
+    NEW   docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md: sourced them from the consolidated statutes on `gesetze-im-internet.de` and the EU instruments on
+    NEW   docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md: EUR-Lex on **2026-10-07**. A third consultant pass is re-verifying § 20 Abs. 1 Nr. 6, § 21 Abs. 1
+
+#704  new=1  stale=1  -> MIXED
+    NEW   docs/adr/INDEX.md: | 90 | `090-enforce-adr137-no-board-rf.md` | **Enforces ADR-137**, which had no gate for nine days w
+    STALE docs/analysis/base-station-adr149/base_station_routed_final.kicad_pcb (0.95)
+          PR : (net 29 "VIN_GS_PROT")
+          TGT: (net 28 "VIN_GS_PROT")
+
+#367  new=0  stale=2  -> STALE-ONLY (close, do not extract)
+    STALE tracker/hardware/route_lora1280_independent.py (0.80)
+          PR : VIA_D = max(0.50, VIA_DRILL + 0.25)
+          TGT: VIA_D = max(0.50, VIA_DRILL + 2.0 * ring + 0.04)
+    STALE tracker/hardware/route_lora1280_independent.py (0.71)
+          PR : order = list(NETS) if att == 0 else rng.sample(NETS, len(NETS))
+          TGT: order = rng.sample(NETS, len(NETS))
+
+#303  new=1  stale=8  -> MIXED
+    STALE docs/adr/137-no-rf-on-hub-antenna-at-module.md (0.72)
+          PR : **Status:** Accepted (operator decision, 2026-10-25)
+          TGT: **Status:** Accepted (operator decision, 2026-10-25); **enforced since 2026-12-02** — see §7
+    STALE docs/adr/137-no-rf-on-hub-antenna-at-module.md (0.74)
+          PR : **Rule: the hub carries NO RF design.** No controlled-impedance traces, no matching networks, no
+          TGT: No controlled-impedance traces, no matching networks, no
+    STALE docs/adr/137-no-rf-on-hub-antenna-at-module.md (0.99)
+          PR : ### 2.3 Why "avoid doing RF engineering" is the correct engineering position here
+          TGT: ## 2.3 Why "avoid doing RF engineering" is the correct engineering position here
+    STALE docs/adr/137-no-rf-on-hub-antenna-at-module.md (0.71)
+          PR : - RF layout is not verifiable by the gates this repo has. DRC checks clearance, not impedance,
+          TGT: - RF layout is not verifiable by the gates this repo has. A 98.7 mm feed can pass every gate and
+
+#314  new=2  stale=3  -> MIXED
+    NEW   docs/fab/KICAD-PYTHON-ENV.md: `AGENTS.md` is a protected agent-instruction file, so the correction is recorded here and the
+    NEW   docs/fab/KICAD-PYTHON-ENV.md: AGENTS.md line needs an explicit operator edit (see §4).
+    STALE tests/test_wing_schematic_board_sync.py (0.77)
+          PR : shutil.which("kicad-cli") is None,
+          TGT: shutil.which("kicad-cli") is None or not _pcbnew_ok(),
+    STALE tests/test_wing_schematic_board_sync.py (0.85)
+          PR : reason="kicad-cli not installed -- cannot verify schematic/board parity",
+          TGT: reason="kicad-cli and/or pcbnew unavailable -- cannot verify schematic/board parity",
+
+#347  new=8  stale=3  -> MIXED
+    NEW   docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: **Status:** **Proposed** — a recommendation with one open question (§8). Not applied to the board.
+    NEW   docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: ## 8. Open question — must be answered before the footprint is drawn
+    STALE docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md (0.70)
+          PR : **Does `LoRa1280-TCXO` have an IPEX / u.FL connector, or only a solder `ANT` pad?**
+          TGT: **Was open:** does the module have an IPEX/u.FL connector, or only a solder `ANT` pad? If only a pad
+    STALE docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md (0.70)
+          PR : The pin table lists pin 9 as `ANT` — "connect with 50 ohm coaxial antenna". If that is a bare pad,
+          TGT: - Pin 9 is `ANT` — "connect with 50 ohm coaxial antenna".
+
+#344  new=8  stale=4  -> MIXED
+    NEW   docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: **Status:** **Proposed** — a recommendation with one open question (§8). Not applied to the board.
+    NEW   docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: ## 8. Open question — must be answered before the footprint is drawn
+    STALE docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md (0.70)
+          PR : **Does `LoRa1280-TCXO` have an IPEX / u.FL connector, or only a solder `ANT` pad?**
+          TGT: **Was open:** does the module have an IPEX/u.FL connector, or only a solder `ANT` pad? If only a pad
+    STALE docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md (0.70)
+          PR : The pin table lists pin 9 as `ANT` — "connect with 50 ohm coaxial antenna". If that is a bare pad,
+          TGT: - Pin 9 is `ANT` — "connect with 50 ohm coaxial antenna".
+
+#346  new=8  stale=4  -> MIXED
+    NEW   docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: **Status:** **Proposed** — a recommendation with one open question (§8). Not applied to the board.
+    NEW   docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: ## 8. Open question — must be answered before the footprint is drawn
+    STALE docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md (0.70)
+          PR : **Does `LoRa1280-TCXO` have an IPEX / u.FL connector, or only a solder `ANT` pad?**
+          TGT: **Was open:** does the module have an IPEX/u.FL connector, or only a solder `ANT` pad? If only a pad
+    STALE docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md (0.70)
+          PR : The pin table lists pin 9 as `ANT` — "connect with 50 ohm coaxial antenna". If that is a bare pad,
+          TGT: - Pin 9 is `ANT` — "connect with 50 ohm coaxial antenna".
+
+#365  new=6  stale=2  -> MIXED
+    NEW   docs/fab/status/antenna-volumes.json: "evidence": "E28 user manual v1.0 line 216 (IPEX/PCB, ~50 ohm) + 16-pin table with no antenna pin (p
+    STALE tracker/hardware/reserve_antenna_volume.py (0.71)
+          PR : evidence="E28 user manual v1.0 line 216 (IPEX/PCB, ~50 ohm) + 16-pin table with no "
+          TGT: evidence="E28 user manual: line 216 'IPEX/PCB, ~50 ohm' + Ch.3 mechanical drawing "
+    NEW   tracker/hardware/reserve_antenna_volume.py: "antenna pin (pdftotext). Connector POSITION needs the Ch.3 mechanical "
+    NEW   tracker/hardware/reserve_antenna_volume.py: "drawing; anchor is the module body, not a pad",
+
+#715  new=4  stale=9  -> MIXED
+    STALE docs/business-model-measurement-escrow.md (0.66)
+          PR : (default **14 days**); at expiry the key material is published and the dataset becomes open. The
+          TGT: (default **48 h** — corrected from 14 days, see §1.2); at expiry the key material is published and
+    STALE docs/business-model-measurement-escrow.md (0.97)
+          PR : "release_after": "<t + 14d>", "k": 3, "n": 5, "shard_custodians": [...] }
+          TGT: "release_after": "<t + 48h>", "k": 3, "n": 5, "shard_custodians": [...] }
+    NEW   docs/business-model-measurement-escrow.md: **[D] 14 days is chosen, not arbitrary:** it is long enough to be worth paying for inside a 1–6 h
+    NEW   docs/business-model-measurement-escrow.md: model assimilation cycle (operational value decays fast), and short enough that the public dataset
+
+#311  new=3  stale=4  -> MIXED
+    STALE docs/fab/status/HUB-AB-AND-ANTENNA-VOLUMES.md (0.60)
+          PR : | `U_E28.9` | 2.4 GHz | **PROVISIONAL** | no SX1280 datasheet in repo (ADR-045 TODO) |
+          TGT: | `U2.10` | 2.4 GHz | **VERIFIED** | F33 datasheet v1.1 §7 p.6 |
+    NEW   docs/fab/status/antenna-volumes.json: "evidence": "TODO: no SX1280 datasheet committed; pad 9 assumed from position only",
+    NEW   tracker/hardware/reserve_antenna_volume.py: # The antenna pad number is NOT established. ADR-045 records this as TODO(unverified).
+    NEW   tracker/hardware/reserve_antenna_volume.py: # pad 9 is the best candidate (unconnected, at the module edge) but that is position-only.
+
+#724  new=15  stale=10  -> MIXED
+    STALE docs/analysis/radio-site-reduction.md (0.67)
+          PR : plan), ADR-029 §4 (pin budget), ADR-089 (MCU).
+          TGT: budget), ADR-089 (MCU).
+    NEW   docs/analysis/radio-site-reduction.md: 5. **But "only the essential parts" would also delete the thing that makes the board a mesh
+    NEW   docs/analysis/radio-site-reduction.md: node.** See §3: `U_LORA1280` is 2.719 cm² and is the 433 MHz path. Deleting it is a different
+    NEW   docs/analysis/radio-site-reduction.md: and much larger decision than deleting `U_C`.
+
+#460  new=14  stale=5  -> MIXED
+    STALE docs/adr/142-wing-socket-edge-exemption-does-not-extend-to-tracks.md (0.74)
+          PR : **Status:** **ACCEPTED** — operator ruling 2026-11-03 ("accept and continue").
+          TGT: **Status:** ACCEPTED — operator decision 2026-11-03 ("accept and continue"). **No rule file has been
+    NEW   docs/adr/142-wing-socket-edge-exemption-does-not-extend-to-tracks.md: **No rule file has been edited, and none should be.**
+    NEW   docs/adr/INDEX.md: | 142 | `142-wing-socket-edge-exemption-does-not-extend-to-tracks.md` | The wing-socket edge exempti
+    STALE docs/analysis/hub-solar-route/REG-RADE.md (0.81)
+          PR : landing.** That is a design question, not a routing one. **It is now decided —
+          TGT: landing.** That is a design question, not a routing one, and it is left for a
+
+#727  new=23  stale=4  -> MIXED
+    NEW   AGENTS.md: ### Rule 8: A gate that discards its subprocess's stderr is not a diagnostic
+    NEW   AGENTS.md: When a gate runs a tool and the tool fails, **print the tool's own error output**. A
+    NEW   AGENTS.md: check that reports `rc=1` and nothing else turns every diagnosis into an inference,
+    NEW   AGENTS.md: and inference is how a wrong cause gets committed to.
+
+#355  new=28  stale=10  -> MIXED
+    STALE docs/fab/status/EBYTE-QUESTION-e28-enables.md (0.98)
+          PR : Part: **E28-2G4M27SX** (Ebyte, SX1280-based, 2.4 GHz, 27 dBm)
+          TGT: Part: **E28-2G4M27SX** (Ebyte, SX1281-based, 2.4 GHz, 27 dBm)
+    STALE docs/fab/status/EBYTE-QUESTION-e28-enables.md (0.71)
+          PR : Our document: `E28-2G4M27SX_UserManual_v1.0.pdf`, Chapter 3 pin table and Chapter 9 antenna guidelin
+          TGT: `docs/modules/e28-2g4m27sx/PROVENANCE.md`), Chapter 3 pin table and Chapter 9 antenna guidelines.
+    STALE docs/fab/status/EBYTE-QUESTION-e28-enables.md (0.89)
+          PR : We have designed this module onto a carrier board. Our carrier leaves **pin 8 (`RX_EN`) and pin 9
+          TGT: We have designed this module onto a carrier board. Our design **drives pin 8 (`RX_EN`) and pin 9
+    NEW   docs/fab/status/EBYTE-QUESTION-e28-enables.md: (`TX_EN`) unconnected**. Your manual's pin table (§3) reads:
+
+#149  new=21  stale=27  -> MIXED
+    STALE docs/ADR-range-sync-cvm.md (0.60)
+          PR : `load_env_secrets()` reads `CVM_RX_NSEC`/`CVM_RX_HEX` (+ `CVM_CLIENT_*`
+          TGT: `CVM_RX_NSEC`/`CVM_RX_HEX` → `CVM_CLIENT_NSEC`/`CVM_CLIENT_HEX` →
+    NEW   docs/ADR-range-sync-cvm.md: alias) and `CVM_SERVER_NSEC`/`CVM_SERVER_HEX`, the CLI parser exposes **no**
+    STALE docs/ADR-range-sync-cvm.md (0.91)
+          PR : Tests: `tools/test_cvm_armed_publisher.py` (29 cases, no `nostr_sdk`
+          TGT: Tests: `tools/test_cvm_verdict_publisher.py` (45 cases, no `nostr_sdk`
+    STALE firmware/e80-stm32-bench/Makefile (0.85)
+          PR : cd $(TOOLDIR)/tools && $(PYTHON) -m pytest test_e80_range_split.py test_range_check.py test_cvm_arme
+          TGT: cd $(TOOLDIR)/tools && $(PYTHON) -m pytest test_e80_range_split.py test_range_check.py \
+
+#150  new=21  stale=27  -> MIXED
+    STALE docs/ADR-range-sync-cvm.md (0.60)
+          PR : `load_env_secrets()` reads `CVM_RX_NSEC`/`CVM_RX_HEX` (+ `CVM_CLIENT_*`
+          TGT: `CVM_RX_NSEC`/`CVM_RX_HEX` → `CVM_CLIENT_NSEC`/`CVM_CLIENT_HEX` →
+    NEW   docs/ADR-range-sync-cvm.md: alias) and `CVM_SERVER_NSEC`/`CVM_SERVER_HEX`, the CLI parser exposes **no**
+    STALE docs/ADR-range-sync-cvm.md (0.91)
+          PR : Tests: `tools/test_cvm_armed_publisher.py` (29 cases, no `nostr_sdk`
+          TGT: Tests: `tools/test_cvm_verdict_publisher.py` (45 cases, no `nostr_sdk`
+    STALE firmware/e80-stm32-bench/Makefile (0.74)
+          PR : cd $(TOOLDIR)/tools && $(PYTHON) -m pytest test_e80_range_split.py test_range_check.py test_cvm_arme
+          TGT: cd $(TOOLDIR)/tools && $(PYTHON) -m pytest test_e80_range_split.py test_range_check.py \
+
+#706  new=110  stale=0  -> NEW WORK (extract)
+    NEW   docs/analysis/base-station-adr149/README.md: # Base station: ADR-149 implemented, and *why* the board was wasting area
+    NEW   docs/analysis/base-station-adr149/README.md: > **STATUS: MEASUREMENT + PARTIAL IMPLEMENTATION. Not orderable, not routed, no fab package.**
+    NEW   docs/analysis/base-station-adr149/README.md: > This document answers the operator's question *"why so much wasted surface area? Can we
+    NEW   docs/analysis/base-station-adr149/README.md: > reduce the size?"* with measured numbers and one admission.
+
+#307  new=99  stale=25  -> MIXED
+    NEW   tests/test_wing_board_gates.py: """lib_footprint_issues is expected (generated footprints, no registered library).
+    NEW   tests/test_wing_board_gates.py: Anything else -- short, clearance, crossing, mask bridge, silk -- is a defect."""
+    STALE tests/test_wing_board_gates.py (0.92)
+          PR : kinds = set(re.findall(r"\[([a-z_]+)\]", text))
+          TGT: kinds = sorted(set(re.findall(r"\[([a-z_]+)\]", text)))
+    NEW   tests/test_wing_board_gates.py: bad = kinds - {"lib_footprint_issues"}
+
+#186  new=142  stale=4  -> MIXED
+    STALE docs/RFA1b-FOLLOWUP-650KBPS-ZEROS-2026-10-14.md (0.98)
+          PR : (`docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md`) refines this verdict: the deaf
+          TGT: (`docs/rfa/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md`) refines this verdict: the deaf
+    NEW   docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: # RFA-1c — LR2021 re-calibration after a rate change (260→650 deafness)
+    NEW   docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: Card: **t_0393892c** (RFA-1c: re-calibrate LR2021 after every bitrate change).
+    NEW   docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: Branch: `feat/rfa1c-recal-on-rate-change`. Parent evidence:
+
+#701  new=106  stale=99  -> MIXED
+    NEW   .github/workflows/ci-host-tests.yml: # RF HANDOFF GATE (2026-11-30). The operator's constraint: no laid-out RF copper, all RF
+    NEW   .github/workflows/ci-host-tests.yml: # work handed off to purchased modules.
+    NEW   .github/workflows/ci-host-tests.yml: # This runs in pcb-pipeline and not in the `test` workflow because the gate imports
+    NEW   .github/workflows/ci-host-tests.yml: # pcbnew. In the `test` job it correctly REFUSED ("No module named 'pcbnew'") -- which is
+
+#707  new=106  stale=101  -> MIXED
+    NEW   .github/workflows/ci-host-tests.yml: # RF HANDOFF GATE (2026-11-30). The operator's constraint: no laid-out RF copper, all RF
+    NEW   .github/workflows/ci-host-tests.yml: # work handed off to purchased modules.
+    NEW   .github/workflows/ci-host-tests.yml: # This runs in pcb-pipeline and not in the `test` workflow because the gate imports
+    NEW   .github/workflows/ci-host-tests.yml: # pcbnew. In the `test` job it correctly REFUSED ("No module named 'pcbnew'") -- which is
+

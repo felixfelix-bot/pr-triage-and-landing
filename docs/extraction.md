@@ -4,6 +4,13 @@ Closing a superseded PR is only safe if the part that is *not* superseded is
 preserved. This is the step most implementations skip, and skipping it turns a
 tidy-up into data loss.
 
+> **Read this first: a missing line is not automatically a valuable line.**
+> Measured on a real backlog, **six of the first six** bucket-B PRs sampled had
+> residue that was exclusively the *older* wording of text the target had since
+> refined or decided. Extracting it would have reverted a fix. See
+> "Stale vs new residue" below — it is the difference between recovering work and
+> undoing it.
+
 ## The failure this prevents
 
 A PR at 98 % is one commit away from being worthless — but that 2 % is often the
@@ -13,6 +20,36 @@ re-derives it from scratch, or worse, never finds it.
 
 Measured case: a PR whose every added line was already on the target, except a
 single 30-character assertion. That one line was the entire value.
+
+## Stale vs new residue — decide this BEFORE extracting
+
+"A line absent from the target" has two completely different meanings:
+
+| Meaning | Example (measured) | Correct action |
+|---|---|---|
+| **Never applied** | a test that was never merged | extract it |
+| **Superseded** | `VIA_D = max(0.50, VIA_DRILL + 0.25)` where target has `+ 2.0 * ring + 0.04` | **close, do not extract** |
+
+Real examples from one backlog, all of which would have *reverted* work:
+
+- `--window-pad default=5.0` where the target has `12.0`
+- `**Status:** PROPOSED — awaiting operator decision` where the target has
+  `ACCEPTED — operator decision 2026-11-03`
+- `E28-2G4M27SX_UserManual_v1.0.pdf` where the target has `v1.2.pdf`
+- `print("-- 6. NOT answered here")` where the target has `7.` (a renumber)
+
+**Test:** for each residue line, find the closest line in the target's copy of
+the same file (`difflib.SequenceMatcher` ratio). A high similarity plus a
+difference means the target has a *newer revision of the same statement* — the
+residue is stale, not missing. No close match means genuinely new.
+
+`scripts/stale-residue.py` does this and prints both texts side by side, so the
+judgement is visible rather than asserted. **Never extract without running it.**
+The similarity score is a hint: read the two lines and decide.
+
+Old PRs are the dangerous case, because the target has had longer to move past
+them. A 99 %-present PR from four months ago is more likely to be stale-only than
+an 80 %-present PR from last week.
 
 ## Procedure
 

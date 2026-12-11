@@ -258,6 +258,36 @@ backlog; it has relabelled it.
 
 ---
 
+## 16. Assumed any absent line is valuable residue
+
+**What happened.** The extraction method's premise was: if a line is not on the
+target, extract it. Measured on the first six bucket-B PRs, **all six** had
+residue that was exclusively the *older* wording of a line the target had since
+refined — so extraction would have reverted a fix in every single case:
+
+| PR | Residue | Target |
+|---|---|---|
+| #360 | `VIA_D = max(0.50, VIA_DRILL + 0.25)` | `max(0.50, VIA_DRILL + 2.0 * ring + 0.04)` |
+| #465 | `--window-pad default=5.0` | `default=12.0` |
+| #461 | `**Status:** PROPOSED — awaiting operator decision` | `ACCEPTED — operator decision 2026-11-03` |
+| #350 | `E28-2G4M27SX_UserManual_v1.0.pdf` | `v1.2.pdf` |
+| #207 | `print("-- 6. NOT answered here")` | `print("-- 7. …")` |
+| #348 | "a route-completion trial now gates sign-off" | "that is the defect" + "Accepted — effective immediately" |
+
+**Root cause.** "Absent from target" was treated as one condition. It is two: the
+line was never applied, or it was **superseded** by a better line. Older PRs are
+worst, because the target has had longer to move past them — a 99 %-present PR
+from four months ago is the *most* likely to be stale-only.
+
+**Check.** `scripts/stale-residue.py`: for each residue line, find the closest
+line in the target's copy of the same file (`difflib` ratio) and print both. High
+similarity + a difference ⇒ stale. No close match ⇒ new.
+
+**Reusable rule.** "Missing" and "outdated" look identical in a diff. Never
+extract a line without asking what the target says in its place.
+
+---
+
 ## The meta-lesson
 
 Twelve of these fifteen are the same defect in different clothes: **a component
