@@ -34,17 +34,31 @@ target=$(git rev-parse origin/main)
 head=$(git rev-parse refs/pull/<n>/head)
 
 for path in $(git -C <repo> diff --name-status "$target...$head" | cut -f2); do
+    # One `git show` per FILE, not per line, and a size guard.
+    # This loop used to call `git show` inside a per-line `while read`, which is
+    # O(added_lines) subprocesses: measured, it runs for HOURS on a 300 000-line
+    # PR and never finishes. grep -vxF does the same comparison in one pass.
+    target_body=$(git -C <repo> show "$target:$path" 2>/dev/null) || continue
+    [ "$(printf '%s' "$target_body" | wc -l)" -gt 60000 ] && {
+        printf 'SKIP %s: >60000 lines, extract by hand\n' "$path" >&2; continue; }
+
     git -C <repo> diff "$target...$head" -- "$path" \
       | grep '^+' | grep -v '^+++' | cut -c2- \
-      | while read -r line; do
-          git -C <repo> show "$target:$path" 2>/dev/null | grep -qxF -- "$line" \
-            || printf '%s\t%s\n' "$path" "$line"
-        done
+      | grep -vxF -- "$target_body" \
+      | sed "s|^|$path\t|"
 done
 ```
 
 Anything printed is residue. Anything not printed is already there — do not
 re-add it.
+
+**Two properties of that loop that matter more than it looks:**
+
+1. **`grep -vxF` is a whole-line, fixed-string comparison** — not a substring
+   test. `grep -F` alone would match a shorter line inside a longer one, which is
+   the containment bug that makes a *moved* line look landed.
+2. **A file larger than the guard is skipped and named.** Do not silently scan
+   part of it: an unmeasured remainder that is not announced reads as "clean".
 
 ### 3. Re-apply only the residue
 
