@@ -25,6 +25,15 @@ import subprocess
 import sys
 import time
 
+# Above this file size (bytes) a per-line scan is skipped and the file is
+# reported as "not line-compared". Measured: three consolidation PRs with
+# 300 000-line diffs stalled the whole scan for 25+ minutes.
+MAX_LINE_SCAN_BYTES = 2_000_000
+# Per-PR cap on lines scanned, because a PR can spread 2 million added lines over
+# many nominally small files. Above this the PR is reported as partially scanned;
+# it is never presented as if the ratio covered every line.
+MAX_LINE_SCAN_PER_PR = 60_000
+
 
 def run(*a):
     r = subprocess.run(a, capture_output=True)
@@ -109,25 +118,45 @@ def main():
                      f"{sha}..{target}")[1].strip() or "-1"
 
         added = present = 0
+        oversized = []
+        pr_scanned = 0
         if not args.fast:
             for path in changed:
+                # Size guard: a 300k-line diff costs minutes per file and tells us
+                # nothing a blob comparison has not already told us. Above the cap
+                # we report the file as "not line-compared" instead of pretending
+                # we know its ratio.
+                sz = run("git", "-C", wt, "cat-file", "-s", f"{sha}:{path}")
+                if sz[0] == 0 and int(sz[1].strip() or 0) > MAX_LINE_SCAN_BYTES:
+                    oversized.append(path)
+                    continue
+                # Per-PR budget as well: #690 measured 1 992 718 added lines spread
+                # over many small files, so a per-file cap alone does not bound it.
+                if pr_scanned > MAX_LINE_SCAN_PER_PR:
+                    oversized.append(path)
+                    continue
                 lines = run("git", "-C", wt, "diff", f"{target}...{sha}",
                             "--", path)[1]
                 a = [x[1:].strip() for x in lines.splitlines()
                      if x.startswith("+") and not x.startswith("+++")]
                 a = [x for x in a if len(x) > 20]
+                pr_scanned += len(a)
                 added += len(a)
                 if path in tgt_blobs:
                     body = run("git", "-C", wt, "show", f"{target}:{path}")[1]
                     present += sum(1 for x in a if x in body)
 
         m = meta[n]
+        if not args.fast:
+            print(f"  ..#{n} added={added} present={present}"
+                  f" oversized={len(oversized)}", file=sys.stderr)
         rows.append({
             "n": n, "sha": sha[:10], "behind": int(behind),
             "files": len(changed), "differing": len(differing),
             # exact: no residue may be rounded away
             "landed": bool(changed) and not differing,
             "added": added, "on_target": present,
+            "oversized": oversized,
             "ratio": (present / added) if added else None,
             "created": m.get("createdAt", "")[:10],
             "title": (m.get("title") or "")[:70],
@@ -150,7 +179,8 @@ def main():
 
     buckets = {
         "A  fully landed -> close": [r for r in rows
-                                     if r.get("added") and r["on_target"] == r["added"]],
+                                     if r.get("added") and not r.get("oversized")
+                                     and r["on_target"] == r["added"]],
         "B  70-99% -> extract residue": [r for r in rows
                                          if r.get("added") and r["on_target"] < r["added"]
                                          and r["ratio"] >= 0.70],
@@ -159,11 +189,18 @@ def main():
         "D  <30% -> genuine review": [r for r in rows
                                       if r.get("added") and r["ratio"] < 0.30],
     }
+    partial = [r for r in rows if r.get("oversized")]
     for k, v in buckets.items():
         print(f"\n{k}: {len(v)}")
         for r in sorted(v, key=lambda x: -(x["ratio"] or 0))[:15]:
             print(f"    #{r['n']:<6} {100*(r['ratio'] or 0):5.1f}%  behind={r['behind']:<6}"
                   f" {r['created']}  {r['title']}")
+    if partial:
+        print(f"\nPARTIALLY SCANNED (skip-guard hit; ratio is NOT the whole PR): "
+              f"{len(partial)}")
+        for r in partial:
+            print(f"    #{r['n']:<6} skipped {len(r['oversized'])} file(s),"
+                  f" diffing {r['added']} lines only")
     print("\nReminder: bucket A may be closed; B needs extraction BEFORE closing.")
 
 

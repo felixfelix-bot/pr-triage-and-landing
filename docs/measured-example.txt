@@ -1,0 +1,82 @@
+felixfelix-bot/balloon-fresh  target c6e86d828b  open 119
+
+A  fully landed -> close: 1
+    #710    100.0%  behind=106    2026-12-05  consolidation: pr/bridge-core-parity -> master
+
+B  70-99% -> extract residue: 60
+    #387     99.9%  behind=714    2026-11-02  consolidation: pr/lora1280-interactive-merged -> master
+    #428     99.9%  behind=764    2026-11-03  consolidation: pr/root-file-tidy -> master
+    #301     99.9%  behind=747    2026-10-26  fix(hub): antenna volumes anchored at real pads; withdraw a bogus coll
+    #704     99.9%  behind=121    2026-12-05  consolidation: pr/adr137-enforce -> master
+    #193     99.8%  behind=1186   2026-10-15  consolidation: pr/rfa1b-pram-results -> master
+    #207     99.8%  behind=1084   2026-10-16  consolidation: pr/wing-mass-from-measured-cells -> master
+    #350     99.5%  behind=735    2026-10-27  consolidation: docs/e28-bench-plan -> master
+    #465     99.4%  behind=665    2026-11-04  consolidation: pr/solar-applied -> master
+    #698     99.4%  behind=146    2026-12-05  consolidation: docs/monetisation-strategies -> master
+    #360     99.4%  behind=724    2026-10-27  consolidation: docs/router-09-diagnosis -> master
+    #348     99.3%  behind=725    2026-10-27  consolidation: docs/adr-140-route-trial -> master
+    #186     99.0%  behind=1177   2026-10-15  consolidation: feat/rfa1c-recal-on-rate-change -> master
+    #231     98.9%  behind=1011   2026-10-19  consolidation: pr/envelope-gap -> master
+    #461     98.8%  behind=657    2026-11-04  consolidation: pr/adr-dru-edge-terminating -> master
+    #701     98.8%  behind=135    2026-12-05  consolidation: hw/base-station-routed -> master
+
+C  30-70% -> review/extract: 11
+    #306     68.3%  behind=754    2026-10-26  consolidation: docs/wing-fab-test -> master
+    #354     66.7%  behind=737    2026-10-27  consolidation: docs/ebyte-answers -> master
+    #312     65.6%  behind=755    2026-10-26  consolidation: fix/wing-footprints -> master
+    #364     59.8%  behind=726    2026-10-27  consolidation: feat/lora1280-swap -> master
+    #120     56.0%  behind=1267   2026-10-12  consolidation: kanban/t_74f49709 -> master
+    #308     50.0%  behind=751    2026-10-26  consolidation: feat/hub-2land-routing -> master
+    #814     48.9%  behind=5      2026-12-11  fix(netlist): remove phantom ETH_REFCLK and make the LoRa2021 footprin
+    #190     47.3%  behind=2039   2026-10-15  consolidation: pr/hub-array-carrier -> master
+    #725     38.3%  behind=163    2026-12-05  consolidation: pr/resolve-land-pitch -> master
+    #60      38.1%  behind=1362   2026-10-12  consolidation: adr063/hub-overhang -> master
+    #714     32.0%  behind=149    2026-12-05  consolidation: pr/erc-wiring-clean -> master
+
+D  <30% -> genuine review: 47
+    #112     26.1%  behind=1362   2026-10-12  consolidation: fix/hub-render-fidelity -> master
+    #559     25.0%  behind=332    2026-11-11  docs(base-station): ADR-149 -- re-scope to a control board, RF becomes
+    #102     23.7%  behind=1362   2026-10-12  consolidation: feat/board-view-renderer -> master
+    #404      9.2%  behind=2039   2026-11-03  consolidation: autonomous/mesh-baseline -> master
+    #420      9.2%  behind=2039   2026-11-03  consolidation: pcbprog/base-d14-freeze -> master
+    #144      9.1%  behind=2039   2026-10-12  consolidation: task/t_80a4ae44 -> master
+    #154      8.8%  behind=1190   2026-10-12  consolidation: wt/t_8494294f -> master
+    #141      8.7%  behind=1938   2026-10-12  consolidation: pr/029-dual-band-flight-board -> master
+    #191      8.6%  behind=1125   2026-10-15  consolidation: pr/measured-panel-masses -> master
+    #421      4.1%  behind=1190   2026-11-03  consolidation: pr/e80-cvm-p1-phase1 -> master
+    #567      3.8%  behind=216    2026-11-12  fix(v10): three real defects behind the «pre-existing» connectivity fa
+    #400      2.5%  behind=684    2026-11-02  fix(ci): close three fail-open holes in the board-check gate
+    #812      1.5%  behind=1008   2026-12-11  RFA-1a: land ELRS-aligned LR2021 init deltas — CALIBRATE 0x5F->0x7F, s
+    #570      0.8%  behind=346    2026-11-12  consolidation: feat/pressure-rig -> master
+    #104      0.6%  behind=1190   2026-10-12  consolidation: feat/hub-routing-v9 -> master
+
+PARTIALLY SCANNED (skip-guard hit; ratio is NOT the whole PR): 27
+    #60     skipped 1 file(s), diffing 2431 lines only
+    #104    skipped 167 file(s), diffing 62510 lines only
+    #181    skipped 170 file(s), diffing 62510 lines only
+    #182    skipped 178 file(s), diffing 62693 lines only
+    #183    skipped 184 file(s), diffing 62772 lines only
+    #184    skipped 172 file(s), diffing 62645 lines only
+    #387    skipped 1 file(s), diffing 1553 lines only
+    #416    skipped 646 file(s), diffing 60206 lines only
+    #455    skipped 53 file(s), diffing 65600 lines only
+    #468    skipped 53 file(s), diffing 65609 lines only
+    #469    skipped 69 file(s), diffing 60010 lines only
+    #689    skipped 2 file(s), diffing 43511 lines only
+    #690    skipped 4947 file(s), diffing 62215 lines only
+    #691    skipped 4946 file(s), diffing 62215 lines only
+    #692    skipped 4942 file(s), diffing 62215 lines only
+    #693    skipped 4943 file(s), diffing 62215 lines only
+    #694    skipped 4831 file(s), diffing 62141 lines only
+    #729    skipped 2 file(s), diffing 43830 lines only
+    #730    skipped 2 file(s), diffing 43830 lines only
+    #731    skipped 4946 file(s), diffing 62215 lines only
+    #732    skipped 4946 file(s), diffing 62215 lines only
+    #733    skipped 4942 file(s), diffing 62215 lines only
+    #734    skipped 4942 file(s), diffing 62215 lines only
+    #735    skipped 4832 file(s), diffing 62491 lines only
+    #736    skipped 4832 file(s), diffing 62491 lines only
+    #737    skipped 4946 file(s), diffing 62262 lines only
+    #738    skipped 4946 file(s), diffing 62262 lines only
+
+Reminder: bucket A may be closed; B needs extraction BEFORE closing.
