@@ -10,11 +10,24 @@
    "differing": 31,
    "landed": false,
    "added": 2431,
-   "on_target": 926,
+   "on_target": 841,
    "oversized": [
     "tracker/hardware/renders/adr063/hub_board_v9_contact_sheet.png"
    ],
-   "ratio": 0.3809132044426162,
+   "residue": [
+    "PROGRESS.md: x1 ADR-063 implementation: changed v9 generator default to 60x60 mm and c",
+    "PROGRESS.md: x1 3D/render gate: 8 fixed views + contact sheet rendered with /usr/share",
+    "PROGRESS.md: x1 Verification: KiCad DRC report generated (134 violations, 157 unconnec",
+    "PROGRESS.md: x1 Consultation: requested spatial verdict from contact sheet; verdict sa",
+    "REPORT.md: x1 # ADR-063 implementation report",
+    "REPORT.md: x1 Implemented ADR-063 in `tracker/hardware/build_hub_board_v9.py` and re",
+    "REPORT.md: x1 `tracker/hardware/hub_board_v9.kicad_pcb` at the provisional component",
+    "REPORT.md: x1 of 60.0 x 60.0 mm. This is the measured component floor (39 placed com",
+    "REPORT.md: x1 2582 mm\u00b2 courtyard demand); the array is no longer used to size the PC",
+    "REPORT.md: x1 PVA1/PVA2 remain DNP mechanical carrier datums on F.Cu, rotated 90 deg"
+   ],
+   "residue_count": 1552,
+   "ratio": 0.3459481694775812,
    "created": "2026-10-12",
    "title": "consolidation: adr063/hub-overhang -> master"
   },
@@ -28,6 +41,19 @@
    "added": 46,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "PROGRESS.md: x1 2026-10-06: derived dual-LR simultaneous-flow, footprint, harmonic, pi",
+    "REPORT.md: x1 Task: t_53b0268f \u2014 V9-DUAL-LR evaluation",
+    "REPORT.md: x1 Delivered `docs/V9-DUAL-LR-DESIGN-MEMO.md`, a short ADR-029 amendment/",
+    "REPORT.md: x1 It also preserves the operator-ratified SX1280 decision and costs/miti",
+    "REPORT.md: x1 Verification: `git diff --check` passed on the clean detached origin/m",
+    "REPORT.md: x1 1. Commit the memo + PROGRESS.md + REPORT.md on an isolated balloon-fr",
+    "REPORT.md: x1 2. Push the observed commit to origin and ngit.",
+    "REPORT.md: x1 3. Optionally attach/link the committed memo to the kanban card.",
+    "REPORT.md: x1 4. Obtain the required conducted harmonic/desense measurement before c",
+    "docs/V9-DUAL-LR-DESIGN-MEMO.md: x1 # V9-DUAL-LR design memo \u2014 two LR2021 modules (868 uplink + 2.4 GHz do"
+   ],
+   "residue_count": 46,
    "ratio": 0.0,
    "created": "2026-10-12",
    "title": "consolidation: docs/v9-dual-lr -> master"
@@ -40,9 +66,22 @@
    "differing": 17,
    "landed": false,
    "added": 1478,
-   "on_target": 351,
+   "on_target": 330,
    "oversized": [],
-   "ratio": 0.2374830852503383,
+   "residue": [
+    "docs/analysis/board-render-views.md: x1 # Multi-angle board render views (tooling)",
+    "docs/analysis/board-render-views.md: x1 Reproduce command (from repo root, ~50\u201370 s per view on a loaded box, ",
+    "docs/analysis/board-render-views.md: x1 5\u201310 min for 8 views + contact sheet):",
+    "docs/analysis/board-render-views.md: x1 python3 scripts/render_board_views.py tracker/hardware/hub_board_v9.ki",
+    "docs/analysis/board-render-views.md: x1 python3 scripts/render_board_views.py tracker/hardware/wing_board/wing",
+    "docs/analysis/board-render-views.md: x1 Each run writes `<board>_<view>.png` for every view plus a single labe",
+    "docs/analysis/board-render-views.md: x1 `<board>_contact_sheet.png` and a `<board>_manifest.json` (sha256 + by",
+    "docs/analysis/board-render-views.md: x1 per file) into a `renders/` dir beside the board (override: second pos",
+    "docs/analysis/board-render-views.md: x1 The operator asked to *\"render the board from multiple different angle",
+    "docs/analysis/board-render-views.md: x1 that it is easier to reason about.\"* A single top or isometric render "
+   ],
+   "residue_count": 1005,
+   "ratio": 0.2232746955345061,
    "created": "2026-10-12",
    "title": "consolidation: feat/board-view-renderer -> master"
   },
@@ -224,6 +263,19 @@
     "tracker/hardware/throughify_hub_v9_plane_vias.py",
     "tracker/hardware/throughify_inplace.py"
    ],
+   "residue": [
+    "Makefile: x1 # KiCad inspection targets (see kicad-make-targets.mk)",
+    "Makefile: x1 -include kicad-make-targets.mk",
+    "ansible/README.md: x1 ## KiCad inspection workstation (kicad-workstation.yml)",
+    "ansible/README.md: x1 Installs everything needed to **inspect** (and generate) the boards on",
+    "ansible/README.md: x1 Ubuntu box \u2014 not just the KiCad GUI.",
+    "ansible/README.md: x1 make kicad-setup                 # install on this machine (idempotent",
+    "ansible/README.md: x1 make kicad-setup TARGET=cobrador # install on a remote host",
+    "ansible/README.md: x1 make kicad-setup-dry             # --check --diff, no changes",
+    "ansible/README.md: x1 make kicad-check                 # verify the capability matrix, chang",
+    "ansible/README.md: x1 What \"the way we need it\" means \u2014 five capabilities, all verified by t"
+   ],
+   "residue_count": 61010,
    "ratio": 0.005967045272756359,
    "created": "2026-10-12",
    "title": "consolidation: feat/hub-routing-v9 -> master"
@@ -236,9 +288,22 @@
    "differing": 16,
    "landed": false,
    "added": 1394,
-   "on_target": 364,
+   "on_target": 340,
    "oversized": [],
-   "ratio": 0.2611190817790531,
+   "residue": [
+    "docs/3d-model-coverage-hub.md: x1 > `--check` exits 1 if this file is stale; `--remeasure` re-measures",
+    "docs/3d-model-coverage-hub.md: x1 > library .step heights from `/usr/share/kicad/3dmodels/`.",
+    "docs/3d-model-coverage-hub.md: x1 A render of this board was **misleading twice**, and each time the ope",
+    "docs/3d-model-coverage-hub.md: x1 (or a vision model) correctly read a defect that was in the render, no",
+    "docs/3d-model-coverage-hub.md: x1 1. **Empty render.** Every model reference pointed at `${KICAD9_3DMODE",
+    "docs/3d-model-coverage-hub.md: x1 with the library uninstalled: 0 of 32 references resolved, and a visio",
+    "docs/3d-model-coverage-hub.md: x1 model reported components that were only silkscreen text.",
+    "docs/3d-model-coverage-hub.md: x1 2. **2.54x oversize models.** The repo-local models that replaced them",
+    "docs/3d-model-coverage-hub.md: x1 authored in raw millimetres, but KiCad reads a VRML coordinate as",
+    "docs/3d-model-coverage-hub.md: x1 **2.54 mm per unit** - so the 78.55 x 38.90 x 0.21 mm solar cell rende"
+   ],
+   "residue_count": 907,
+   "ratio": 0.24390243902439024,
    "created": "2026-10-12",
    "title": "consolidation: fix/hub-render-fidelity -> master"
   },
@@ -250,9 +315,22 @@
    "differing": 24,
    "landed": false,
    "added": 2659,
-   "on_target": 1489,
+   "on_target": 1468,
    "oversized": [],
-   "ratio": 0.5599849567506582,
+   "residue": [
+    "PROGRESS.md: x1 3D branch merges landed \u2192 status: merged hub/wing/renderer, self-conta",
+    "REPORT.md: x1 Merged `feat/3d-models-hub`, `feat/3d-models-wing`, and `feat/board-vi",
+    "REPORT.md: x1 Replaced all `${KICAD9_3DMODEL_DIR}` references in the hub board with ",
+    "REPORT.md: x1 Verified `/usr/bin/python3.14` imports pcbnew (KiCad 9.0.8).",
+    "REPORT.md: x1 Rendered hub board with:",
+    "REPORT.md: x1 `kicad-cli pcb render -D KIPRJMOD=$PWD -o tracker/hardware/hub_board/r",
+    "REPORT.md: x1 Render exists, is a 1568x984 RGBA PNG, sha256 `6bce44b94b170d05e6eca83",
+    "REPORT.md: x1 Push observed to `origin/kanban/t_74f49709`.",
+    "docs/analysis/board-render-views.md: x1 # Multi-angle board render views (tooling)",
+    "docs/analysis/board-render-views.md: x1 Reproduce command (from repo root, ~50\u201370 s per view on a loaded box, "
+   ],
+   "residue_count": 1041,
+   "ratio": 0.5520872508461828,
    "created": "2026-10-12",
    "title": "consolidation: kanban/t_74f49709 -> master"
   },
@@ -266,6 +344,19 @@
    "added": 282,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "tests/test_route_hub_v9_rules.py: x1 #!/usr/bin/env python3",
+    "tests/test_route_hub_v9_rules.py: x1 \"\"\"Tests for the DSN rules patch that makes FreeRouting converge on th",
+    "tests/test_route_hub_v9_rules.py: x1 WHY THESE TESTS EXIST -- the 2026-10-12 routing history, measured:",
+    "tests/test_route_hub_v9_rules.py: x1 run 1: clearance 0.02 mm -> routed 97->16 unrouted but 753 DRC violati",
+    "tests/test_route_hub_v9_rules.py: x1 (501 clearance + 202 hole_clearance \"actual 0.0000 mm\" -- tracks",
+    "tests/test_route_hub_v9_rules.py: x1 threaded straight through neighbouring pads)",
+    "tests/test_route_hub_v9_rules.py: x1 run 2: clearance 0.25 mm, smd_smd exemption DROPPED -> router stalled ",
+    "tests/test_route_hub_v9_rules.py: x1 pass 2 (96 unrouted, 134 violations). The castellated wing pads",
+    "tests/test_route_hub_v9_rules.py: x1 (J_W1..J_W4) touch by design -- Felix's castellated-pad convention --",
+    "tests/test_route_hub_v9_rules.py: x1 and KiCad's exporter writes a dedicated `(clearance 50 (type smd_smd))"
+   ],
+   "residue_count": 276,
    "ratio": 0.0,
    "created": "2026-10-12",
    "title": "consolidation: pr/hub-routing-v9 -> master"
@@ -280,6 +371,19 @@
    "added": 119,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "PROGRESS-redbaseline-relay-failover.md: x1 # PROGRESS \u2014 RED baseline for relay-failover tests (verdict_transport)",
+    "PROGRESS-redbaseline-relay-failover.md: x1 Repo: balloon-e80bench",
+    "PROGRESS-redbaseline-relay-failover.md: x1 Task: capture the verbatim RED pytest baseline for the relay-failover",
+    "PROGRESS-redbaseline-relay-failover.md: x1 (NIP-59 kind-1059 gift-wrap publish) suite.",
+    "PROGRESS-redbaseline-relay-failover.md: x1 - Locate tests -> FAILOVER/RELAY/1059 code lives in firmware/e80-stm32",
+    "PROGRESS-redbaseline-relay-failover.md: x1 (no tools/tests/ subdir exists). Suite = test_verdict_transport.py. ->",
+    "PROGRESS-redbaseline-relay-failover.md: x1 - Suite state at current HEAD 658ac8b1 -> test module present AND verd",
+    "PROGRESS-redbaseline-relay-failover.md: x1 present => 50 passed (GREEN). The implementation already landed. -> DO",
+    "PROGRESS-redbaseline-relay-failover.md: x1 - Authored RED state = parent commit 522c001e (test file present, modu",
+    "PROGRESS-redbaseline-relay-failover.md: x1 Reproduced verbatim in isolated worktree (NOT /tmp): ~/worktrees/e80-r"
+   ],
+   "residue_count": 98,
    "ratio": 0.0,
    "created": "2026-10-12",
    "title": "consolidation: pr/pcb-drc-scorecard -> master"
@@ -294,6 +398,19 @@
    "added": 171,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "PROGRESS.md: x1 # Pin tie-off resolution \u2014 progress log",
+    "PROGRESS.md: x1 Branch: `pr/v8k-sch-board-sync`",
+    "PROGRESS.md: x1 Worktree: `/home/c03rad0r/worktrees/bf-pin-tieoffs`",
+    "PROGRESS.md: x1 Base (observed): `e28c21f63f20683ffa5d578e48d98efe76a1e0ec` (github, n",
+    "PROGRESS.md: x1 ## 2026-10-07 \u2014 resolved 7 floating-pin TODO(unverified) markers from ",
+    "PROGRESS.md: x1 - Confirmed the 7 markers in `build_flight_sch.py` DECLARED_GAP matche",
+    "PROGRESS.md: x1 U2.10/13/16/17, U3.15/VIO_SEL, U3.18/SAFEBOOT_N, U4.4.",
+    "PROGRESS.md: x1 - Sourced and cited three vendor documents:",
+    "PROGRESS.md: x1 - NiceRF LoRa2021 module datasheet V1.3 (bare Gen4 18-pad module) \u2014 pi",
+    "PROGRESS.md: x1 - Semtech LR2021/LR2022/LR2012 datasheet v2.2 \u2014 \u00a723.5 \"Unused Pins\", \u00a7"
+   ],
+   "residue_count": 199,
    "ratio": 0.0,
    "created": "2026-10-12",
    "title": "consolidation: pr/v8k-sch-board-sync -> master"
@@ -306,9 +423,22 @@
    "differing": 3,
    "landed": false,
    "added": 92,
-   "on_target": 8,
+   "on_target": 6,
    "oversized": [],
-   "ratio": 0.08695652173913043,
+   "residue": [
+    "PROGRESS.md: x1 2026-10-06 \u2014 Reconstructed ADR-029 D2b assumptions and identified F33 ",
+    "PROGRESS.md: x1 2026-10-06 \u2014 Added four-radio rail sum, duty-cycle assumptions, valid/",
+    "docs/POWER-BUDGET-V9-D2BE.md: x1 # v9 D2b(e) power budget: F33 + SX1280",
+    "docs/POWER-BUDGET-V9-D2BE.md: x1 Status: engineering budget, not a substitute for a load-step bench mea",
+    "docs/POWER-BUDGET-V9-D2BE.md: x1 This closes the missing rail sum in ADR-029 D2b(e). Currents marked `b",
+    "docs/POWER-BUDGET-V9-D2BE.md: x1 are deliberately conservative design limits; they must be replaced by ",
+    "docs/POWER-BUDGET-V9-D2BE.md: x1 values before flight.",
+    "docs/POWER-BUDGET-V9-D2BE.md: x1 ## Operating assumptions",
+    "docs/POWER-BUDGET-V9-D2BE.md: x1 * The four RF systems are: F33 sub-GHz port, F33 2.4 GHz port, discret",
+    "docs/POWER-BUDGET-V9-D2BE.md: x1 SX1280 ranging radio, and ESP32-S3 Wi-Fi/BT. The F33 has one supply bu"
+   ],
+   "residue_count": 86,
+   "ratio": 0.06521739130434782,
    "created": "2026-10-12",
    "title": "consolidation: pr/029-dual-band-flight-board -> master"
   },
@@ -322,6 +452,19 @@
    "added": 246,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "data/esp32_speed_test_results.csv: x1 timestamp,platform,tx_kbps,rx_kbps,tx_packets,rx_packets,packet_loss_p",
+    "data/esp32_speed_test_results.csv: x1 2026-07-27T22:06:20Z,esp32c3-gdma40mhz-flrc2600-2440mhz-fifo_tx-loop5,",
+    "data/esp32_speed_test_results.csv: x1 2026-07-27T22:06:20Z,esp32c3-gdma40mhz-flrc2600-2440mhz-fifo_tx-loop19",
+    "data/esp32_speed_test_results.csv: x1 2026-07-27T22:06:20Z,esp32c3-gdma40mhz-flrc2600-2440mhz-fast_rx-loop2,",
+    "data/esp32_speed_test_results.csv: x1 2026-07-27T22:06:20Z,esp32c3-gdma40mhz-flrc2600-2440mhz-fast_rx-loop3,",
+    "data/esp32_speed_test_results.csv: x1 2026-07-27T22:06:20Z,esp32c3-gdma40mhz-flrc2600-2440mhz-fast_rx-loop4,",
+    "data/esp32_speed_test_results.csv: x1 2026-06-18T18:09:42Z,esp32c3-polling18mhz-flrc2600-868mhz-raw-spi-tx-r",
+    "data/esp32_speed_test_results.csv: x1 2026-07-16T17:20:00Z,rp2040-arduino12mhz-flrc2600-2440mhz-raw-spi-base",
+    "docs/ESP32-SPEED-TEST-RESULTS-2026-07-27.md: x1 # ESP32-C3 GDMA Speed Test Results \u2014 2026-07-27",
+    "docs/ESP32-SPEED-TEST-RESULTS-2026-07-27.md: x1 **Task:** ESP32-SPEED-3 (kanban `t_f55c4dd2`) \u00b7 **Branch:** `speed-sus"
+   ],
+   "residue_count": 244,
    "ratio": 0.0,
    "created": "2026-10-12",
    "title": "consolidation: speed-sustained-sweep -> master"
@@ -336,6 +479,19 @@
    "added": 52,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "PROGRESS.md: x1 2026-10-06: selected MS5607-02BA03 cost pick and replaced stale BMP280",
+    "REPORT.md: x1 # Task report: V9 barometer",
+    "REPORT.md: x1 Implemented and pushed commit 8425fe2 on branch task/t_c5287075.",
+    "REPORT.md: x1 - Replaced all `BMP280` references in `tracker/hardware/SCHEMATIC-PLAN",
+    "REPORT.md: x1 - Kept the I2C mapping on GPIO20/GPIO21.",
+    "REPORT.md: x1 - Added custom footprint `balloon:MS56xx_LGA-8_5.0x3.0mm_P0.8mm` under",
+    "REPORT.md: x1 Fresh verification run:",
+    "REPORT.md: x1 - Structural Python check: PASS (8 pads, expected footprint name, 5.0 ",
+    "REPORT.md: x1 - `kicad-cli fp export svg --fp MS56xx_LGA-8_5.0x3.0mm_P0.8mm --output",
+    "REPORT.md: x1 - `git diff --check`: PASS."
+   ],
+   "residue_count": 66,
    "ratio": 0.0,
    "created": "2026-10-12",
    "title": "consolidation: task/t_c5287075 -> master"
@@ -348,9 +504,22 @@
    "differing": 5,
    "landed": false,
    "added": 2175,
-   "on_target": 199,
+   "on_target": 161,
    "oversized": [],
-   "ratio": 0.09149425287356322,
+   "residue": [
+    "PROGRESS.md: x1 V1-FAST LED row reconciled with app_main.cpp LED_GPIO=18; GPIO9 boot-s",
+    "REPORT.md: x1 # Task Report: t_80a4ae44",
+    "REPORT.md: x1 - Updated `tracker/hardware/PINOUT_VERIFICATION.md` V1-FAST table.",
+    "REPORT.md: x1 - GPIO9 LED row is now obsolete/do-not-populate and documents the boot",
+    "REPORT.md: x1 - GPIO18 is identified as the current firmware LED pin, matching `app_",
+    "REPORT.md: x1 - Checked all sibling V1-FAST radio rows against `app_main.cpp`: SCK 6",
+    "REPORT.md: x1 - V2-ADC table was not modified.",
+    "REPORT.md: x1 - Verification: `PYTHON=/usr/bin/python3 make test-unit` \u2014 33 passed.",
+    "REPORT.md: x1 - `git diff --check` passed.",
+    "REPORT.md: x1 - Commit: d082b418662f1099d049c4f1551c105f0c5b0c55."
+   ],
+   "residue_count": 2022,
+   "ratio": 0.07402298850574712,
    "created": "2026-10-12",
    "title": "consolidation: task/t_80a4ae44 -> master"
   },
@@ -364,6 +533,19 @@
    "added": 101,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "PROGRESS.md: x1 # PROGRESS \u2014 CONFIG_ENABLE_* symbol enumeration",
+    "PROGRESS.md: x1 Task: enumerate deduped CONFIG_ENABLE_* symbols + occurrence counts. R",
+    "PROGRESS.md: x1 - finding: HEAD of ~/repos/balloon-fresh is pcbprog/base-d14-freeze @ ",
+    "PROGRESS.md: x1 - finding: autonomous/mesh-baseline = fb368093d9efb44dd521b52eb71ed47c",
+    "PROGRESS.md: x1 - finding: 12 distinct CONFIG_ENABLE_* symbols at tracker/firmware sco",
+    "PROGRESS.md: x1 - finding: isolated worktree created at ~/worktrees/task-enable-symbol",
+    "PROGRESS.md: x1 - finding: literal `grep -rhoE ... | sort -u` and `... | sort | uniq -",
+    "PROGRESS.md: x1 REMAINING: none (report written).",
+    "REPORT.md: x1 # REPORT \u2014 CONFIG_ENABLE_* symbol enumeration (tracker/firmware)",
+    "REPORT.md: x1 ## Refs (recorded verbatim)"
+   ],
+   "residue_count": 98,
    "ratio": 0.0,
    "created": "2026-10-12",
    "title": "consolidation: worker-heavy/enable-symbols -> master"
@@ -378,6 +560,19 @@
    "added": 209,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "PROGRESS.md: x1 # PROGRESS \u2014 test_relay_pipeline.c mock/stand-in contract analysis",
+    "PROGRESS.md: x1 Task: analyze mock implementation in tracker/firmware/main/test/test_r",
+    "PROGRESS.md: x1 Branch (read): autonomous/mesh-baseline @ fb36809",
+    "PROGRESS.md: x1 Worktree: ~/worktrees/t_relaymocks (branch worker-heavy/relay-mock-con",
+    "PROGRESS.md: x1 Mode: READ-ONLY analysis of source; artifacts written are the delivera",
+    "PROGRESS.md: x1 - Located file: tracker/firmware/main/test/test_relay_pipeline.c (637 ",
+    "PROGRESS.md: x1 - Confirmed the mock/stand-in = mock_queue_t ring buffer + app_task_pr",
+    "PROGRESS.md: x1 - Verified target file byte-identical between ~/repos/balloon-fresh an",
+    "PROGRESS.md: x1 - KEY FINDING: header comment (lines 116-121) claims app_task.cpp uses",
+    "PROGRESS.md: x1 - KEY FINDING: test decodes PAY with `> 0`, app_task.cpp line 120 acce"
+   ],
+   "residue_count": 208,
    "ratio": 0.0,
    "created": "2026-10-12",
    "title": "consolidation: worker-heavy/relay-mock-contract -> master"
@@ -390,9 +585,22 @@
    "differing": 5,
    "landed": false,
    "added": 675,
-   "on_target": 628,
+   "on_target": 627,
    "oversized": [],
-   "ratio": 0.9303703703703704,
+   "residue": [
+    "docs/ADR-range-sync-cvm.md: x1 `load_env_secrets()` reads `CVM_RX_NSEC`/`CVM_RX_HEX` (+ `CVM_CLIENT_*",
+    "docs/ADR-range-sync-cvm.md: x1 alias) and `CVM_SERVER_NSEC`/`CVM_SERVER_HEX`, the CLI parser exposes ",
+    "docs/ADR-range-sync-cvm.md: x1 Tests: `tools/test_cvm_armed_publisher.py` (29 cases, no `nostr_sdk`",
+    "firmware/e80-stm32-bench/Makefile: x1 cd $(TOOLDIR)/tools && $(PYTHON) -m pytest test_e80_range_split.py tes",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 **Live-bus wiring (RX side) now ships** as `tools/cvm_armed_publisher.",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 The TX side still has no relay subscriber CLI in the shipped tool, so ",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 field a GO TX must run `--armed-file`** with the ARMED relayed by hand",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 TX half of this wiring lands (P3). The RP2/allowed-npub hardening in t",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 lands with that TX wiring: until then a GO TX must not be assumed to b",
+    "firmware/e80-stm32-bench/tools/cvm_armed_publisher.py: x1 * relay failover set: nostr.mom, relay.primal.net, nos.lol,"
+   ],
+   "residue_count": 48,
+   "ratio": 0.9288888888888889,
    "created": "2026-10-12",
    "title": "consolidation: wt/t_0049ed58-rxarmed -> master"
   },
@@ -404,9 +612,22 @@
    "differing": 5,
    "landed": false,
    "added": 1469,
-   "on_target": 1422,
+   "on_target": 1421,
    "oversized": [],
-   "ratio": 0.9680054458815521,
+   "residue": [
+    "docs/ADR-range-sync-cvm.md: x1 `load_env_secrets()` reads `CVM_RX_NSEC`/`CVM_RX_HEX` (+ `CVM_CLIENT_*",
+    "docs/ADR-range-sync-cvm.md: x1 alias) and `CVM_SERVER_NSEC`/`CVM_SERVER_HEX`, the CLI parser exposes ",
+    "docs/ADR-range-sync-cvm.md: x1 Tests: `tools/test_cvm_armed_publisher.py` (29 cases, no `nostr_sdk`",
+    "firmware/e80-stm32-bench/Makefile: x1 cd $(TOOLDIR)/tools && $(PYTHON) -m pytest test_e80_range_split.py tes",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 **Live-bus wiring (RX side) now ships** as `tools/cvm_armed_publisher.",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 The TX side still has no relay subscriber CLI in the shipped tool, so ",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 field a GO TX must run `--armed-file`** with the ARMED relayed by hand",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 TX half of this wiring lands (P3). The RP2/allowed-npub hardening in t",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 lands with that TX wiring: until then a GO TX must not be assumed to b",
+    "firmware/e80-stm32-bench/tools/cvm_armed_publisher.py: x1 * relay failover set: nostr.mom, relay.primal.net, nos.lol,"
+   ],
+   "residue_count": 48,
+   "ratio": 0.9673247106875426,
    "created": "2026-10-12",
    "title": "consolidation: wt/t_49192514-verdict -> master"
   },
@@ -420,6 +641,19 @@
    "added": 56,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "PROGRESS.md: x1 D3 amended from three to four external U.FL feeds; added 55x45 mm enve",
+    "REPORT.md: x1 Task t_5a10f700 report",
+    "REPORT.md: x1 Implemented ADR-029 D3 amendment in docs/adr/029-dual-band-flight-boar",
+    "REPORT.md: x1 - Explicitly defines four external U.FL landing zones: GNSS L1, F33 su",
+    "REPORT.md: x1 - Clarifies the ESP32-S3 -1U Wi-Fi/BT U.FL is module-integrated and no",
+    "REPORT.md: x1 - Added a 55 x 45 mm monospace placement feasibility sketch with four ",
+    "REPORT.md: x1 - Explicitly preserves the S3/Wi-Fi U.FL as the feed routed to the opp",
+    "REPORT.md: x1 - Updated \u00a72(e) from three to four perimeter U.FL zones.",
+    "REPORT.md: x1 Verification: git diff --check passed; targeted content grep passed.",
+    "REPORT.md: x1 Pushes observed: GitHub origin branch pr/v9-d3-four-ufl and ngit branc"
+   ],
+   "residue_count": 68,
    "ratio": 0.0,
    "created": "2026-10-12",
    "title": "consolidation: pr/v9-d3-four-ufl -> master"
@@ -432,9 +666,22 @@
    "differing": 6,
    "landed": false,
    "added": 2264,
-   "on_target": 199,
+   "on_target": 161,
    "oversized": [],
-   "ratio": 0.08789752650176678,
+   "residue": [
+    "PROGRESS.md: x1 2026-10-13: reconciled origin/main enclosure docs and auto-BOOTSEL geo",
+    "PROGRESS.md: x1 2026-10-13: drafted 13-item request with provenance and explicit MEASU",
+    "PROGRESS.md: x1 2026-10-13: posted upstream issue and independently read back OPEN iss",
+    "REPORT.md: x1 # REPORT \u2014 t_8494294f",
+    "REPORT.md: x1 Completed ISSUE-EF-4 auto-BOOTSEL interposer bench-case request.",
+    "REPORT.md: x1 - Reconciled the request source against `origin/main`; the routed inte",
+    "REPORT.md: x1 - Ran `python3 -m pytest tracker/hardware/auto_bootsel/tests/test_auto",
+    "REPORT.md: x1 - Drafted the full 13-item request with provenance, geometry-availabil",
+    "REPORT.md: x1 - Committed as `9a4d3e7` (`docs: draft auto-BOOTSEL enclosure request`",
+    "REPORT.md: x1 - Pushed to both `github` and `ngit` branch `wt/t_8494294f`; GitHub se"
+   ],
+   "residue_count": 2111,
+   "ratio": 0.071113074204947,
    "created": "2026-10-12",
    "title": "consolidation: wt/t_8494294f -> master"
   },
@@ -448,6 +695,19 @@
    "added": 250,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "PROGRESS.md: x1 # PROGRESS \u2014 tollgate proto call-site inventory (READ-ONLY recon)",
+    "PROGRESS.md: x1 - worktree: /home/c03rad0r/worktrees/tg-proto-scan  branch autonomous/",
+    "PROGRESS.md: x1 - finding: app_task.cpp:33 includes tollgate_payment_proto.h under CON",
+    "PROGRESS.md: x1 - finding: tollgate_payment_proto.h/.c exist in tree (header 8B packed",
+    "PROGRESS.md: x1 - finding: main/tollgate_payment_proto.c DEVICE (real) impl uses hdr->",
+    "PROGRESS.md: x1 - next: read main/test/test_relay_pipeline.c in full (BINDING mock)",
+    "PROGRESS.md: x1 - next: grep tree for tollgate_ TG_MSG_ TG_PROTO_ price_sats msg_type ",
+    "PROGRESS.md: x1 - finding: BOTH host suites compile+pass: test_tollgate_payment_proto ",
+    "PROGRESS.md: x1 - finding: empirical probed sizes \u2014 hdr=8, ack=14, pay=2048, nack=130;",
+    "PROGRESS.md: x1 - finding: app_main.cpp:627 is a THIRD encoder consumer (CLI tollgate_"
+   ],
+   "residue_count": 243,
    "ratio": 0.0,
    "created": "2026-10-13",
    "title": "consolidation: worker-heavy/tollgate-proto-inventory -> master"
@@ -460,9 +720,22 @@
    "differing": 13,
    "landed": false,
    "added": 4304,
-   "on_target": 3753,
+   "on_target": 3751,
    "oversized": [],
-   "ratio": 0.8719795539033457,
+   "residue": [
+    "PROGRESS-verify.md: x1 # PROGRESS \u2014 independent verification of keymaterial suite (card t_4c9",
+    "PROGRESS-verify.md: x1 Worktree : /home/c03rad0r/worktrees/keymat-verify",
+    "PROGRESS-verify.md: x1 Branch   : verify/keymat-verification-t_4c98fbe7  (pushed to github/ba",
+    "PROGRESS-verify.md: x1 Base     : remotes/github/pr/keymaterial-env-sole-source @ b201428e",
+    "PROGRESS-verify.md: x1 Status   : COMPLETE \u2014 all 6 briefed steps executed; verdict PASS w/ 4 ",
+    "PROGRESS-verify.md: x1 ## INPUT DISCREPANCY (material, found first)",
+    "PROGRESS-verify.md: x1 Briefed paths DO NOT EXIST anywhere on this filesystem (`find /`):",
+    "PROGRESS-verify.md: x1 tools/tests/conftest.py                  -> ABSENT",
+    "PROGRESS-verify.md: x1 tools/tests/test_keymaterial_env.py      -> ABSENT",
+    "PROGRESS-verify.md: x1 tools/tests/test_keymaterial_safety.py   -> ABSENT"
+   ],
+   "residue_count": 539,
+   "ratio": 0.8715148698884758,
    "created": "2026-10-14",
    "title": "consolidation: verify/keymat-verification-t_4c98fbe7 -> master"
   },
@@ -476,6 +749,19 @@
    "added": 460,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    ".githooks/pre-push: x1 # pre-push: block pushes that ADD secret-shaped content.",
+    ".githooks/pre-push: x1 # RANGE-SCOPED REWRITE. History of the previous two versions (both kep",
+    ".githooks/pre-push: x1 # failing pushes in production, in opposite directions):",
+    ".githooks/pre-push: x1 #   v1 scanned `git log -p --all` (the FULL history of EVERY ref, ~900",
+    ".githooks/pre-push: x1 #      refs here) on every push. A retired nsec has lived in remote",
+    ".githooks/pre-push: x1 #      history since 647865d2a936 (\"RadioLib integration...\", 2026-05-",
+    ".githooks/pre-push: x1 #      so every legitimate push re-matched it and required",
+    ".githooks/pre-push: x1 #      `git push --no-verify`.",
+    ".githooks/pre-push: x1 #   v2 was a perf rewrite of the same full-history walk (one pass, one",
+    ".githooks/pre-push: x1 #      `grep -f`) \u2014 but plain `grep -f` uses BRE semantics, which"
+   ],
+   "residue_count": 417,
    "ratio": 0.0,
    "created": "2026-10-14",
    "title": "consolidation: worker-balloon/nsec-hygiene -> master"
@@ -488,9 +774,22 @@
    "differing": 11,
    "landed": false,
    "added": 4147,
-   "on_target": 3753,
+   "on_target": 3751,
    "oversized": [],
-   "ratio": 0.904991560163974,
+   "residue": [
+    "firmware/e80-stm32-bench/Makefile: x1 cd $(TOOLDIR)/tools && $(PYTHON) -m pytest test_e80_range_split.py tes",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 only (`CVM_TX_*` + `CVM_SERVER_*`; the client key must differ from the",
+    "firmware/e80-stm32-bench/docs/RANGE-TEST-GUIDE.md: x1 key) and the RX publisher is allowlisted via `--rx-npub` / `CVM_RX_NPU",
+    "firmware/e80-stm32-bench/tools/cvm_armed_publisher.py: x1 * relay failover set: nostr.mom, relay.primal.net, nos.lol,",
+    "firmware/e80-stm32-bench/tools/cvm_armed_publisher.py: x1 relay2.contextvm.org, relay.nostr.band \u2014 ``relay.contextvm.org`` is DE",
+    "firmware/e80-stm32-bench/tools/cvm_armed_publisher.py: x1 #: Relay failover set (ADR \u00a72.2). relay.contextvm.org is DEAD \u2014 never ",
+    "firmware/e80-stm32-bench/tools/cvm_armed_publisher.py: x1 \"wss://relay.primal.net\",",
+    "firmware/e80-stm32-bench/tools/cvm_armed_publisher.py: x1 \"wss://relay2.contextvm.org\",",
+    "firmware/e80-stm32-bench/tools/cvm_armed_publisher.py: x1 \"wss://relay.nostr.band\",",
+    "firmware/e80-stm32-bench/tools/cvm_armed_publisher.py: x1 \"\"\"Ordered relay set + optional extras, dead relays filtered, deduped."
+   ],
+   "residue_count": 348,
+   "ratio": 0.9045092838196287,
    "created": "2026-10-14",
    "title": "consolidation: worker-heavy/keymaterial-env-tests -> master"
   },
@@ -675,6 +974,19 @@
     "tracker/hardware/throughify_hub_v9_plane_vias.py",
     "tracker/hardware/throughify_inplace.py"
    ],
+   "residue": [
+    "Makefile: x1 # KiCad inspection targets (see kicad-make-targets.mk)",
+    "Makefile: x1 -include kicad-make-targets.mk",
+    "ansible/README.md: x1 ## KiCad inspection workstation (kicad-workstation.yml)",
+    "ansible/README.md: x1 Installs everything needed to **inspect** (and generate) the boards on",
+    "ansible/README.md: x1 Ubuntu box \u2014 not just the KiCad GUI.",
+    "ansible/README.md: x1 make kicad-setup                 # install on this machine (idempotent",
+    "ansible/README.md: x1 make kicad-setup TARGET=cobrador # install on a remote host",
+    "ansible/README.md: x1 make kicad-setup-dry             # --check --diff, no changes",
+    "ansible/README.md: x1 make kicad-check                 # verify the capability matrix, chang",
+    "ansible/README.md: x1 What \"the way we need it\" means \u2014 five capabilities, all verified by t"
+   ],
+   "residue_count": 61010,
    "ratio": 0.005967045272756359,
    "created": "2026-10-15",
    "title": "consolidation: feat/lib-lorawan -> master"
@@ -868,6 +1180,19 @@
     "tracker/hardware/throughify_hub_v9_plane_vias.py",
     "tracker/hardware/throughify_inplace.py"
    ],
+   "residue": [
+    "Makefile: x1 # KiCad inspection targets (see kicad-make-targets.mk)",
+    "Makefile: x1 -include kicad-make-targets.mk",
+    "REPORT.md: x1 # Report \u2014 MeshCore-style mesh transport core (`firmware/lib/meshcore`",
+    "REPORT.md: x1 Task: implement and host-test a MeshCore-style mesh transport core (pa",
+    "REPORT.md: x1 framing, TTL flooding with duplicate suppression, ACK reliability,",
+    "REPORT.md: x1 fragmentation/reassembly) with a deterministic simulated mesh proving ",
+    "REPORT.md: x1 delivery, in the `feat/lib-meshcore` worktree, TDD with a proven count",
+    "REPORT.md: x1 Module path: `firmware/lib/meshcore/` (worktree `/home/c03rad0r/worktr",
+    "REPORT.md: x1 Host: `cobrador`. Toolchain: plain `g++` 15.2.0, C++17, no PlatformIO.",
+    "REPORT.md: x1 | `meshcodec.h` / `meshcodec.cpp` | L1 packet header codec: version, t"
+   ],
+   "residue_count": 61193,
    "ratio": 0.0059496275501252135,
    "created": "2026-10-15",
    "title": "consolidation: feat/lib-meshcore -> master"
@@ -1067,6 +1392,19 @@
     "tracker/hardware/throughify_hub_v9_plane_vias.py",
     "tracker/hardware/throughify_inplace.py"
    ],
+   "residue": [
+    "Makefile: x1 # KiCad inspection targets (see kicad-make-targets.mk)",
+    "Makefile: x1 -include kicad-make-targets.mk",
+    "REPORT-wing-board-t_8657bd7f.md: x1 # Report \u2014 t_8657bd7f",
+    "REPORT-wing-board-t_8657bd7f.md: x1 Implemented ADR-065 double-sided cells only; carrier remains solid. Th",
+    "REPORT-wing-board-t_8657bd7f.md: x1 RED evidence: `python3 -m pytest tests/test_wing_double_sided.py -q` i",
+    "REPORT-wing-board-t_8657bd7f.md: x1 Fab regeneration: `bash tracker/hardware/wing_board/export_wing_v9_ger",
+    "REPORT-wing-board-t_8657bd7f.md: x1 Not yet done: commit/push, full project quality gates, PR creation, an",
+    "REPORT.md: x1 # REPORT \u2014 L4 `mesh_meshtastic` transport layer",
+    "REPORT.md: x1 > **Note on this file's location.** `REPORT.md` in this worktree root ",
+    "REPORT.md: x1 > contained the deliverable of an **unrelated** task (a PCB wing-board"
+   ],
+   "residue_count": 61270,
    "ratio": 0.0059421398075575095,
    "created": "2026-10-15",
    "title": "consolidation: feat/lib-meshtastic -> master"
@@ -1254,6 +1592,19 @@
     "tracker/hardware/throughify_hub_v9_plane_vias.py",
     "tracker/hardware/throughify_inplace.py"
    ],
+   "residue": [
+    "Makefile: x1 # KiCad inspection targets (see kicad-make-targets.mk)",
+    "Makefile: x1 -include kicad-make-targets.mk",
+    "REPORT.md: x1 # REPORT \u2014 radio_core (L0): device-agnostic radio HAL",
+    "REPORT.md: x1 **Branch:** `feat/lib-radio-core`",
+    "REPORT.md: x1 **Worktree:** `cobrador:/home/c03rad0r/worktrees/lib-radio-core` (repo",
+    "REPORT.md: x1 **Subject:** `firmware/lib/radio_core/radio_core.cpp` + an SX1280 regi",
+    "REPORT.md: x1 descriptor, implemented against the FROZEN `radio_hal.h` contract.",
+    "REPORT.md: x1 > **NO HARDWARE WAS USED OR CLAIMED.** No radio is attached to the bui",
+    "REPORT.md: x1 > Every result below comes from a host fixture (`FakeSpi`: a register ",
+    "REPORT.md: x1 > BUSY flag). A fixture is not silicon. Nothing here proves the SX1280"
+   ],
+   "residue_count": 61145,
    "ratio": 0.005954186287812276,
    "created": "2026-10-15",
    "title": "consolidation: feat/lib-radio-core -> master"
@@ -1268,6 +1619,19 @@
    "added": 14860,
    "on_target": 14713,
    "oversized": [],
+   "residue": [
+    "docs/RFA1b-FOLLOWUP-650KBPS-ZEROS-2026-10-14.md: x1 (`docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md`) refines this verdict",
+    "docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: x1 # RFA-1c \u2014 LR2021 re-calibration after a rate change (260\u2192650 deafness",
+    "docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: x1 Card: **t_0393892c** (RFA-1c: re-calibrate LR2021 after every bitrate ",
+    "docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: x1 Branch: `feat/rfa1c-recal-on-rate-change`. Parent evidence:",
+    "docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: x1 `docs/RFA1b-FOLLOWUP-650KBPS-ZEROS-2026-10-14.md` (PR #163, merged int",
+    "docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: x1 by the consolidation commit d604f09e).",
+    "docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: x1 - **Code fix + host tests: DONE, green.** `make test-host` 24/24.",
+    "docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: x1 - **Acceptance interleave on the patched binary: NOT RUN \u2014 the only fl",
+    "docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: x1 is SWD and the SWD link is dead** (`Error: Error connecting DP: cannot",
+    "docs/RFA1c-RECAL-ON-RATE-CHANGE-2026-10-14.md: x1 IDR`, \u00a76, and the FLASH-QUEUE row for t_0393892c)."
+   ],
+   "residue_count": 147,
    "ratio": 0.9901076716016151,
    "created": "2026-10-15",
    "title": "consolidation: feat/rfa1c-recal-on-rate-change -> master"
@@ -1282,6 +1646,11 @@
    "added": 2,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "docs/coordination/FLASH-QUEUE.md: x1 | balloon-rfa | E80 x240-pair (TX arm) | RFA-1b PRAM experiment: flash",
+    "docs/coordination/FLASH-QUEUE.md: x1 | balloon-rfa | E80 x280-pair (RX arm) | RFA-1b: flash same fw+toggle "
+   ],
+   "residue_count": 2,
    "ratio": 0.0,
    "created": "2026-10-15",
    "title": "consolidation: pr/flash-queue-rfa1b -> master"
@@ -1294,9 +1663,22 @@
    "differing": 10,
    "landed": false,
    "added": 3839,
-   "on_target": 1815,
+   "on_target": 1775,
    "oversized": [],
-   "ratio": 0.47277936962750716,
+   "residue": [
+    "PROGRESS.md: x1 2026-10-12: materialized ADR-051/054/063/065 and hub overhang basis fr",
+    "PROGRESS.md: x1 2026-10-12: added explicit RIB_PITCH=TODO(bench), bench gate, 64.9/106",
+    "PROGRESS.md: x1 2026-10-12: model executed successfully; targeted ADR test path is abs",
+    "PROGRESS.md: x1 2026-10-12: fresh verification rerun after model edit \u2192 model passed, ",
+    "REPORT.md: x1 # REPORT \u2014 hub array carrier",
+    "REPORT.md: x1 Task: t_35cffc06, branch pr/hub-array-carrier.",
+    "REPORT.md: x1 Implemented the ADR-063 acceptance record dated 2026-10-11. The accept",
+    "REPORT.md: x1 Materialized and updated the existing hub overhang analysis/model. The",
+    "REPORT.md: x1 Corrected harvest language: ADR-065's 2x claim applies to a vertical w",
+    "REPORT.md: x1 Fresh verification: `python3 docs/analysis/hub_array_overhang_model.py"
+   ],
+   "residue_count": 2071,
+   "ratio": 0.46235998958061997,
    "created": "2026-10-15",
    "title": "consolidation: pr/hub-array-carrier -> master"
   },
@@ -1308,9 +1690,22 @@
    "differing": 10,
    "landed": false,
    "added": 301,
-   "on_target": 26,
+   "on_target": 24,
    "oversized": [],
-   "ratio": 0.08637873754152824,
+   "residue": [
+    "docs/BALLOON-WORK-SURVEY.md: x1 | E1 | ~~**M1** weigh empty balloon \u00b7 **M2** weigh one 52\u00d719 mm cell~~",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 **Owner:** Felix (operator) \u00b7 **Status:** M1 + M2 **MEASURED 2026-10-1",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 **Chaser:** cron job `balloon-human-measurements-nudge` (every 2 days,",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 **M1 (envelope) and M2 (solar cells) are now measured** \u2014 see the tabl",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 `docs/analysis/MEASURED-MASSES-2026-10-14.md` for the raw readings and",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 **M3 (a real 36\u2033 latex balloon) is still outstanding**; it is the one ",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 superpressure, so it remains the blocker on that decision.",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 The original brief: three physical measurements **cannot be retrieved ",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 checked the manufacturer page and the distributors; the masses are not",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 decide the achievable float altitude, so the flight plan is blocked on"
+   ],
+   "residue_count": 278,
+   "ratio": 0.07973421926910298,
    "created": "2026-10-15",
    "title": "consolidation: pr/measured-panel-masses -> master"
   },
@@ -1324,6 +1719,13 @@
    "added": 4,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "docs/RFA-LEARNINGS-2026-10-13.md: x1 **Cost-effective performance actions are ranked separately** in",
+    "docs/RFA-LEARNINGS-2026-10-13.md: x1 `docs/LINK-ECONOMICS-CUSTOM-SILICON-2026-10-13.md` (dB-per-Euro order:",
+    "docs/RFA-LEARNINGS-2026-10-13.md: x1 RFA-1a/1b, ELRS-style frame FEC, ground Yagi+LNA, 869.525 high-power s",
+    "docs/RFA-LEARNINGS-2026-10-13.md: x1 licensing footing). Custom silicon is explicitly parked there until th"
+   ],
+   "residue_count": 4,
    "ratio": 0.0,
    "created": "2026-10-15",
    "title": "consolidation: pr/rfa1-elrs-lr2021-diff -> master"
@@ -1338,6 +1740,15 @@
    "added": 3332,
    "on_target": 3326,
    "oversized": [],
+   "residue": [
+    "firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py: x1 return {\"proc\": proc, \"out\": remote_out, \"mark\": mark}",
+    "firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py: x1 pa_dbm: int = PA_DBM, freq_hz: int = FREQ_HZ) -> list[dict]:",
+    "firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py: x1 and the TX sequence counter persists across cells.\"\"\"",
+    "firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py: x1 config_id: int, pa_dbm: int = PA_DBM, freq_hz: int = FREQ_HZ) -> dict:",
+    "firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py: x1 tx_pre = run_ops(tx, pre_ops(br, \"TX\", arm, config_id, pa_dbm, freq_hz",
+    "firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py: x1 rx_bg = run_ops(rx, pre_ops(br, \"RX\", arm, config_id, pa_dbm, freq_hz)"
+   ],
+   "residue_count": 6,
    "ratio": 0.9981992797118847,
    "created": "2026-10-15",
    "title": "consolidation: pr/rfa1b-pram-results -> master"
@@ -1352,6 +1763,19 @@
    "added": 41,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 # HUMAN TODO \u2014 measurements and purchases only the operator can do",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 **Owner:** Felix (operator) \u00b7 **Status:** open items below \u00b7 **Chaser:",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 Two classes of item live here, both of which **cannot be retrieved fro",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 internet**: things that must be **measured** on real hardware (M-serie",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 things that must be **bought** (P-series). Each one blocks a documente",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 and the value recorded against it is the number the model consumes.",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 ## Purchases (P-series)",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 | # | Item | Why it matters | Value |",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 | **P1** | **XPS/\"Depron\"-class foam sheet, 3 mm** \u2014 one 70 \u00d7 100 cm s",
+    "docs/HUMAN-MEASUREMENTS-TODO.md: x1 ### P1 \u2014 the foam sheet, with the ladder in the same order"
+   ],
+   "residue_count": 41,
    "ratio": 0.0,
    "created": "2026-10-16",
    "title": "consolidation: pr/human-todo-p1 -> master"
@@ -1366,6 +1790,11 @@
    "added": 967,
    "on_target": 965,
    "oversized": [],
+   "residue": [
+    "docs/adr/INDEX.md: x1 | 117 | `117-wing-airframe-foam-selection.md` | Wing Airframe Is a Bou",
+    "docs/analysis/foam_airframe_selection.py: x1 print(\"-- 6. NOT answered here ---------------------------------------"
+   ],
+   "residue_count": 2,
    "ratio": 0.9979317476732161,
    "created": "2026-10-16",
    "title": "consolidation: pr/wing-mass-from-measured-cells -> master"
@@ -1380,6 +1809,19 @@
    "added": 705,
    "on_target": 1,
    "oversized": [],
+   "residue": [
+    "PROGRESS.md: x1 # PROGRESS \u2014 t_73c3244e (run 396)",
+    "PROGRESS.md: x1 - Orient: read card + prior run 235. Input `docs/lr2021-research/drive",
+    "PROGRESS.md: x1 - Board sweep (sqlite mode=ro): producer `t_c6dd8d63` archived, zero c",
+    "PROGRESS.md: x1 - Found manager ruling: `t_6d053fcd` archived `t_c6dd8d63` as supersed",
+    "PROGRESS.md: x1 - Inventoried `docs/lr2021-research/radiolib-master/` = 19 files, 18 r",
+    "PROGRESS.md: x1 - Wrote `verify/gen_drivers_addendum.py` + `verify/verify_drivers_frag",
+    "PROGRESS.md: x1 - Verifier 148/148 PASS after fixing parser bug (regex excluded digits",
+    "PROGRESS.md: x1 - Remote branch was rebased (`677c6f23`) vs local `3865151e` (non-ance",
+    "PROGRESS.md: x1 - Appended scope note recording the board ruling + wrote `verify/final",
+    "PROGRESS.md: x1 - Committed `49d4d76f`, pushed; remote head == local `49d4d76f` \u2192 stat"
+   ],
+   "residue_count": 648,
    "ratio": 0.0014184397163120568,
    "created": "2026-10-18",
    "title": "consolidation: pr/lr2021-drivers-manifest-fragment -> master"
@@ -1394,6 +1836,15 @@
    "added": 530,
    "on_target": 524,
    "oversized": [],
+   "residue": [
+    "docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md: x1 | | envelope dry `m` | gross lift `B` | boundary `m*` | in backfire re",
+    "docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md: x1 **Provenance:** these German statutory claims are carried from the sib",
+    "docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md: x1 sourced them from the consolidated statutes on `gesetze-im-internet.de",
+    "docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md: x1 EUR-Lex on **2026-10-07**. A third consultant pass is re-verifying \u00a7 2",
+    "docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md: x1 Nr. 4 lit. b and the SERA Anlage-2 text against the **live** consolida",
+    "docs/analysis/ENVELOPE-MATERIAL-GAP-ANALYSIS.md: x1 is corrected if it disagrees, and is marked below until it reports."
+   ],
+   "residue_count": 6,
    "ratio": 0.9886792452830189,
    "created": "2026-10-19",
    "title": "consolidation: pr/envelope-gap -> master"
@@ -1406,9 +1857,22 @@
    "differing": 6,
    "landed": false,
    "added": 4995,
-   "on_target": 4988,
+   "on_target": 4987,
    "oversized": [],
-   "ratio": 0.9985985985985986,
+   "residue": [
+    "docs/fab/status/HUB-AB-AND-ANTENNA-VOLUMES.md: x1 | `U_E28.9` | 2.4 GHz | **PROVISIONAL** | no SX1280 datasheet in repo ",
+    "docs/fab/status/antenna-volumes.json: x1 \"evidence\": \"TODO: no SX1280 datasheet committed; pad 9 assumed from p",
+    "docs/fab/status/antenna-volumes.json: x1 \"status\": \"PROVISIONAL\"",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (pad \"1\" smd roundrect",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (layers \"F.Cu\" \"F.Mask\" \"F.Paste\")",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (pad \"2\" smd roundrect",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (footprint \"Resistor_SMD:R_0402_1005Metric\"",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (uuid \"700621db-58e6-49d3-a0f9-efbaa56d792f\")",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (descr \"Resistor SMD 0402 (1005 Metric), square (rectangular) end term",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (property \"Reference\" \"R_F1\""
+   ],
+   "residue_count": 979,
+   "ratio": 0.9983983983983984,
    "created": "2026-10-26",
    "title": "fix(hub): antenna volumes anchored at real pads; withdraw a bogus coll"
   },
@@ -1420,9 +1884,21 @@
    "differing": 2,
    "landed": false,
    "added": 87,
-   "on_target": 79,
+   "on_target": 78,
    "oversized": [],
-   "ratio": 0.9080459770114943,
+   "residue": [
+    "docs/adr/137-no-rf-on-hub-antenna-at-module.md: x1 **Status:** Accepted (operator decision, 2026-10-25)",
+    "docs/adr/137-no-rf-on-hub-antenna-at-module.md: x1 **Rule: the hub carries NO RF design.** No controlled-impedance traces",
+    "docs/adr/137-no-rf-on-hub-antenna-at-module.md: x1 ### 2.3 Why \"avoid doing RF engineering\" is the correct engineering po",
+    "docs/adr/137-no-rf-on-hub-antenna-at-module.md: x1 - RF layout is not verifiable by the gates this repo has. DRC checks c",
+    "docs/adr/137-no-rf-on-hub-antenna-at-module.md: x1 not return-path continuity, not radiation. A 98.7 mm feed can pass eve",
+    "docs/adr/137-no-rf-on-hub-antenna-at-module.md: x1 the failure mode of subtly-wrong RF is silent and expensive, and no au",
+    "docs/adr/137-no-rf-on-hub-antenna-at-module.md: x1 catch it. Recording it as a rule prevents a future session from \"helpf",
+    "docs/adr/INDEX.md: x1 Generated from `docs/adr/`: **122** distinct",
+    "docs/adr/INDEX.md: x1 numbers, **122** numbered files, **1** non-conforming filenames."
+   ],
+   "residue_count": 9,
+   "ratio": 0.896551724137931,
    "created": "2026-10-26",
    "title": "consolidation: docs/adr-137-no-rf -> master"
   },
@@ -1436,6 +1912,19 @@
    "added": 353,
    "on_target": 241,
    "oversized": [],
+   "residue": [
+    "tracker/hardware/schematics/wing_interconnect/wing_interconnect.net: x1 (date \"2026-10-25T17:38:44+0100\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"1036d7a5-a57c-4336-b4b0-261398d97a78\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"0806a1b7-10f0-4450-95ac-e857b6f23aa6\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"100dbc84-d9ff-4cbd-967e-187206aca037\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"857e0c30-872b-465b-a664-8bdebc9da9b2\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"c3f736bc-488a-4e07-8a5c-ccbe14b7b6a9\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"33d54d45-aadf-461f-9ce4-3ac6f8d3a74b\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"b91e588c-c325-476a-96cf-aad6b918c500\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"eaa652dc-ecaa-495f-a8bc-4ea219611d84\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"94e87c53-bd4d-4b86-a821-fb633e9f21fc\")"
+   ],
+   "residue_count": 127,
    "ratio": 0.6827195467422096,
    "created": "2026-10-26",
    "title": "consolidation: docs/wing-fab-test -> master"
@@ -1450,6 +1939,19 @@
    "added": 603,
    "on_target": 479,
    "oversized": [],
+   "residue": [
+    "tests/test_wing_board_gates.py: x1 \"\"\"lib_footprint_issues is expected (generated footprints, no register",
+    "tests/test_wing_board_gates.py: x1 Anything else -- short, clearance, crossing, mask bridge, silk -- is a",
+    "tests/test_wing_board_gates.py: x1 kinds = set(re.findall(r\"\\[([a-z_]+)\\]\", text))",
+    "tests/test_wing_board_gates.py: x1 bad = kinds - {\"lib_footprint_issues\"}",
+    "tests/test_wing_board_gates.py: x1 assert not bad, \"DRC reported: %s\" % sorted(bad)",
+    "tracker/hardware/build_wing_interconnect.py: x1 # all pads of a ref share one origin; place the footprint at the first",
+    "tracker/hardware/build_wing_interconnect.py: x1 _, _, _, ox, oy, _, _ = rows[0]",
+    "tracker/hardware/build_wing_interconnect.py: x1 A(f'  (footprint \"wing_ic:{ref}\" (layer \"F.Cu\") (at {_f(ox)} {_f(oy)})",
+    "tracker/hardware/build_wing_interconnect.py: x1 # REFERENCE IS MANDATORY \u2014 on the FAB layer, not silk.",
+    "tracker/hardware/build_wing_interconnect.py: x1 # Measured: I removed this to fix 3 silk_overlap and that was a seriou"
+   ],
+   "residue_count": 124,
    "ratio": 0.7943615257048093,
    "created": "2026-10-26",
    "title": "consolidation: feat/foam-wing-3d -> master"
@@ -1462,9 +1964,22 @@
    "differing": 2,
    "landed": false,
    "added": 3785,
-   "on_target": 1891,
+   "on_target": 1861,
    "oversized": [],
-   "ratio": 0.49960369881109645,
+   "residue": [
+    "docs/adr/INDEX.md: x1 Generated from `docs/adr/`: **121** distinct",
+    "docs/adr/INDEX.md: x1 numbers, **121** numbered files, **1** non-conforming filenames.",
+    "tracker/hardware/hub_board_v10.kicad_pcb: x4 (footprint \"Connector_Coaxial:U.FL_Molex_MCRF_73412-0110_Vertical\"",
+    "tracker/hardware/hub_board_v10.kicad_pcb: x1 (xy 23.522741 50.664035) (xy 23.52274 50.664034) (xy 23.522739 50.6640",
+    "tracker/hardware/hub_board_v10.kicad_pcb: x1 (xy 23.522735 50.664032) (xy 23.449677 50.6495) (xy 23.449674 50.6495)",
+    "tracker/hardware/hub_board_v10.kicad_pcb: x1 (xy 22.911706 50.577011) (xy 22.9005 50.5255) (xy 22.9005 50.503858) (",
+    "tracker/hardware/hub_board_v10.kicad_pcb: x1 (xy 22.865893 50.396143) (xy 22.830473 50.334794) (xy 22.83047 50.3347",
+    "tracker/hardware/hub_board_v10.kicad_pcb: x1 (xy 22.765212 50.269531) (xy 22.757574 50.265121) (xy 22.709359 50.214",
+    "tracker/hardware/hub_board_v10.kicad_pcb: x1 (xy 22.722107 50.081081) (xy 22.751195 50.055878) (xy 22.750865 50.055",
+    "tracker/hardware/hub_board_v10.kicad_pcb: x1 (xy 22.757314 50.0505) (xy 22.8505 49.957314) (xy 22.916392 49.843186)"
+   ],
+   "residue_count": 1908,
+   "ratio": 0.4916776750330251,
    "created": "2026-10-26",
    "title": "consolidation: feat/hub-2land-routing -> master"
   },
@@ -1478,6 +1993,19 @@
    "added": 339,
    "on_target": 332,
    "oversized": [],
+   "residue": [
+    "docs/fab/status/HUB-AB-AND-ANTENNA-VOLUMES.md: x1 | `U_E28.9` | 2.4 GHz | **PROVISIONAL** | no SX1280 datasheet in repo ",
+    "docs/fab/status/antenna-volumes.json: x1 \"evidence\": \"TODO: no SX1280 datasheet committed; pad 9 assumed from p",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (xy 35.365892 15.9005) (xy 35.493186 15.866392) (xy 35.607314 15.8005)",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (xy 35.8005 15.465892) (xy 35.8005 15.334108) (xy 35.766392 15.206814)",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (xy 27.199502 13.492683) (xy 27.1995 13.492686) (xy 27.133608 13.60681",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (xy 0.5005 13.734108) (xy 0.5005 11.381902) (xy 1.7995 11.381902) (xy ",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (xy 1.909433 12.075996) (xy 2.016657 12.286433) (xy 2.155483 12.47751)",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (xy 2.612991 12.834002) (xy 2.724003 12.890566) (xy 2.724005 12.890566",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (xy 2.844412 12.929689) (xy 2.948631 12.963553) (xy 3.181903 13.0005) ",
+    "tracker/hardware/hub_board_v10.kicad_pcb: deletion not applied: (xy 3.651368 12.963553) (xy 3.875992 12.890568) (xy 4.086433 12.783343"
+   ],
+   "residue_count": 20,
    "ratio": 0.9793510324483776,
    "created": "2026-10-26",
    "title": "consolidation: fix/antenna-pads-and-gate -> master"
@@ -1492,6 +2020,19 @@
    "added": 326,
    "on_target": 214,
    "oversized": [],
+   "residue": [
+    "tests/test_wing_board_gates.py: deletion not applied: def test_drc_has_no_electrical_or_silk_violations():",
+    "tracker/hardware/build_wing_interconnect.py: deletion not applied: f'(effects (font (size {_f(SILK)} {_f(SILK)}) (thickness 0.15))))')",
+    "tracker/hardware/schematics/wing_interconnect/wing_interconnect.net: x1 (date \"2026-10-25T17:28:30+0100\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"092012e4-2506-484c-a92f-47b66db962e1\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"3deb62f6-73a8-46d9-bbdf-6408ddb0dc6d\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"b7392110-bb0a-487c-adbd-b9c12ebd8a45\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"618d662a-6c3e-43ab-ae43-8af5a7039f95\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"0292d2d0-c7e5-47ce-ac6b-fc944f4bb078\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"785a707d-a2d9-4593-91f1-0f2af907b8ef\")",
+    "tracker/hardware/wing_interconnect/wing_interconnect_v1.kicad_pcb: x1 (uuid \"8edf13a4-3df7-49bb-aa9b-cf92430d3133\")"
+   ],
+   "residue_count": 120,
    "ratio": 0.656441717791411,
    "created": "2026-10-26",
    "title": "consolidation: fix/wing-footprints -> master"
@@ -1506,6 +2047,18 @@
    "added": 126,
    "on_target": 121,
    "oversized": [],
+   "residue": [
+    "docs/fab/KICAD-PYTHON-ENV.md: x1 `AGENTS.md` is a protected agent-instruction file, so the correction i",
+    "docs/fab/KICAD-PYTHON-ENV.md: x1 AGENTS.md line needs an explicit operator edit (see \u00a74).",
+    "tests/test_wing_schematic_board_sync.py: x1 shutil.which(\"kicad-cli\") is None,",
+    "tests/test_wing_schematic_board_sync.py: x1 reason=\"kicad-cli not installed -- cannot verify schematic/board parit",
+    "tracker/hardware/check_schematic_parity.py: deletion not applied: rnets = registry_nets(reg)",
+    "tracker/hardware/check_schematic_parity.py: deletion not applied: notes.append(f\"G5 REGISTRY AGREEMENT: registry absent or 0 nets parsed",
+    "tracker/hardware/check_schematic_parity.py: deletion not applied: f\"not passed (a vacuous check must not look green)\")",
+    "tracker/hardware/check_schematic_parity.py: deletion not applied: say(\"   skip  G5 REGISTRY AGREEMENT: registry absent/empty -- SKIPPED,",
+    "tracker/hardware/schematics/wing_interconnect/wing_interconnect.net: x1 (date \"2026-10-25T17:06:30+0100\")"
+   ],
+   "residue_count": 9,
    "ratio": 0.9603174603174603,
    "created": "2026-10-26",
    "title": "consolidation: fix/wing-sync-and-agents -> master"
@@ -1520,6 +2073,19 @@
    "added": 209,
    "on_target": 197,
    "oversized": [],
+   "residue": [
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 **Status:** **Proposed** \u2014 a recommendation with one open question (\u00a78",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 ## 8. Open question \u2014 must be answered before the footprint is drawn",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 **Does `LoRa1280-TCXO` have an IPEX / u.FL connector, or only a solder",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 The pin table lists pin 9 as `ANT` \u2014 \"connect with 50 ohm coaxial ante",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 then attaching an antenna means **routing 50 \u03a9 from the pad to a conne",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 exactly the RF design **ADR-137 forbids**. The E28 was attractive part",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 **Gate:** confirm an IPEX/u.FL option (or a vendor pigtail) exists. If",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 recommendation is void and the choice returns to a module that has bot",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 vendor-stated ranging capability. Ask NiceRF directly \u2014 they are an ex",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 sales questions quickly."
+   ],
+   "residue_count": 12,
    "ratio": 0.9425837320574163,
    "created": "2026-10-27",
    "title": "consolidation: docs/adr-138-ranging -> master"
@@ -1534,6 +2100,19 @@
    "added": 209,
    "on_target": 197,
    "oversized": [],
+   "residue": [
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 **Status:** **Proposed** \u2014 a recommendation with one open question (\u00a78",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 ## 8. Open question \u2014 must be answered before the footprint is drawn",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 **Does `LoRa1280-TCXO` have an IPEX / u.FL connector, or only a solder",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 The pin table lists pin 9 as `ANT` \u2014 \"connect with 50 ohm coaxial ante",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 then attaching an antenna means **routing 50 \u03a9 from the pad to a conne",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 exactly the RF design **ADR-137 forbids**. The E28 was attractive part",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 **Gate:** confirm an IPEX/u.FL option (or a vendor pigtail) exists. If",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 recommendation is void and the choice returns to a module that has bot",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 vendor-stated ranging capability. Ask NiceRF directly \u2014 they are an ex",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 sales questions quickly."
+   ],
+   "residue_count": 12,
    "ratio": 0.9425837320574163,
    "created": "2026-10-27",
    "title": "consolidation: docs/adr-139-non-pa-sx1280 -> master"
@@ -1548,6 +2127,19 @@
    "added": 112,
    "on_target": 101,
    "oversized": [],
+   "residue": [
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 **Status:** **Proposed** \u2014 a recommendation with one open question (\u00a78",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 ## 8. Open question \u2014 must be answered before the footprint is drawn",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 **Does `LoRa1280-TCXO` have an IPEX / u.FL connector, or only a solder",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 The pin table lists pin 9 as `ANT` \u2014 \"connect with 50 ohm coaxial ante",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 then attaching an antenna means **routing 50 \u03a9 from the pad to a conne",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 exactly the RF design **ADR-137 forbids**. The E28 was attractive part",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 **Gate:** confirm an IPEX/u.FL option (or a vendor pigtail) exists. If",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 recommendation is void and the choice returns to a module that has bot",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 vendor-stated ranging capability. Ask NiceRF directly \u2014 they are an ex",
+    "docs/adr/139-v10-2g4-site-non-pa-sx1280-recommendation.md: x1 sales questions quickly."
+   ],
+   "residue_count": 11,
    "ratio": 0.9017857142857143,
    "created": "2026-10-27",
    "title": "consolidation: docs/adr-139 -> master"
@@ -1562,6 +2154,10 @@
    "added": 140,
    "on_target": 139,
    "oversized": [],
+   "residue": [
+    "docs/adr/INDEX.md: x1 | 140 | `140-placement-approval-requires-route-trial.md` | Placement i"
+   ],
+   "residue_count": 1,
    "ratio": 0.9928571428571429,
    "created": "2026-10-27",
    "title": "consolidation: docs/adr-140-route-trial -> master"
@@ -1576,6 +2172,10 @@
    "added": 196,
    "on_target": 195,
    "oversized": [],
+   "residue": [
+    "docs/fab/status/E28-DIMENSIONS-RESOLVED.md: x1 pdftoppm -png -r 400 -f 6 -l 6 docs/modules/e28-2g4m27sx/E28-2G4M27SX_"
+   ],
+   "residue_count": 1,
    "ratio": 0.9948979591836735,
    "created": "2026-10-27",
    "title": "consolidation: docs/e28-bench-plan -> master"
@@ -1588,9 +2188,22 @@
    "differing": 2,
    "landed": false,
    "added": 120,
-   "on_target": 80,
+   "on_target": 79,
    "oversized": [],
-   "ratio": 0.6666666666666666,
+   "residue": [
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 # Provenance \u2014 E28-2G4M27SX_UserManual_v1.0.pdf",
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 | path | `docs/modules/e28-2g4m27sx/E28-2G4M27SX_UserManual_v1.0.pdf` ",
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 | **sha256** | `0a8bc8afb33bc4ed47edb9e52af2f55b1e87c9adbbbc27e859a694",
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 | size | 948 204 bytes |",
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 | PDF version | 1.7 |",
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 | first added to this repo | commit `a9626dd4` (feat(v10): two-sided b",
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 ## Origin (verified 2026-10-26)",
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 - **Official source:** <https://www.cdebyte.com/pdf-down.aspx?id=1671>",
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 - **Product page:** <https://www.cdebyte.com/products/E28-2G4M27SX/1>",
+    "docs/modules/e28-2g4m27sx/PROVENANCE.md: x1 - The copy fetched from that URL on 2026-10-26 is **byte-identical** t"
+   ],
+   "residue_count": 41,
+   "ratio": 0.6583333333333333,
    "created": "2026-10-27",
    "title": "consolidation: docs/ebyte-answers -> master"
   },
@@ -1604,6 +2217,19 @@
    "added": 158,
    "on_target": 120,
    "oversized": [],
+   "residue": [
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 Part: **E28-2G4M27SX** (Ebyte, SX1280-based, 2.4 GHz, 27 dBm)",
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 Our document: `E28-2G4M27SX_UserManual_v1.0.pdf`, Chapter 3 pin table ",
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 We have designed this module onto a carrier board. Our carrier leaves ",
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 (`TX_EN`) unconnected**. Your manual's pin table (\u00a73) reads:",
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 **Our concern:** if the LNA and PA are not enabled, the module may tra",
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 all, and receive with poor sensitivity. That would look like an RF or ",
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 pin-strapping problem, so we want to get it right before we build.",
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 1. **Do pins 8 (`RX_EN`) and 9 (`TX_EN`) have internal pull-up or pull",
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 E28-2G4M27SX?** If yes, what value and to which rail?",
+    "docs/fab/status/EBYTE-QUESTION-e28-enables.md: x1 2. **If both pins are left floating (no external connection), are the "
+   ],
+   "residue_count": 38,
    "ratio": 0.759493670886076,
    "created": "2026-10-27",
    "title": "consolidation: docs/ebyte-question -> master"
@@ -1618,6 +2244,11 @@
    "added": 343,
    "on_target": 341,
    "oversized": [],
+   "residue": [
+    "tracker/hardware/route_lora1280_independent.py: x1 VIA_D = max(0.50, VIA_DRILL + 0.25)",
+    "tracker/hardware/route_lora1280_independent.py: x1 order = list(NETS) if att == 0 else rng.sample(NETS, len(NETS))"
+   ],
+   "residue_count": 2,
    "ratio": 0.9941690962099126,
    "created": "2026-10-27",
    "title": "consolidation: docs/router-09-diagnosis -> master"
@@ -1632,6 +2263,13 @@
    "added": 145,
    "on_target": 141,
    "oversized": [],
+   "residue": [
+    "tracker/hardware/route_lora1280_ripup.py: x1 order = HARD_FIRST + [n for n in NETS if n not in HARD_FIRST]",
+    "tracker/hardware/route_lora1280_ripup.py: x1 failed = [n for n in NETS if n not in runs]",
+    "tracker/hardware/route_lora1280_ripup.py: x1 print(f\"final {len(runs)}/{len(NETS)}: {sorted(runs)}\")",
+    "tracker/hardware/route_lora1280_ripup.py: x1 missing = [n for n in NETS if n not in runs]"
+   ],
+   "residue_count": 4,
    "ratio": 0.9724137931034482,
    "created": "2026-10-27",
    "title": "consolidation: feat/lora1280-ripup -> master"
@@ -1646,6 +2284,19 @@
    "added": 1041,
    "on_target": 623,
    "oversized": [],
+   "residue": [
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 # LoRa1280 escape-corridor study \u2014 placement is NOT the blocker",
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 Status: **measured 2026-10-26. Refutes the previous conclusion.** The ",
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 /usr/bin/python3 tracker/hardware/tmp_probes/corridor_study_lora1280.p",
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 Rasterise copper obstacles per layer (tracks as segments, vias and pad",
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 the board's 0.20 mm minimum clearance) and march a **2.0 mm-wide corri",
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 row's midpoint in the four cardinal directions, up to 16 mm. Zones are",
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 re-clear around new copper on refill, so counting them would report \"b",
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 ## Result \u2014 the part has room in every direction",
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 row 1-8  midpoint (53.00, 60.95)   span 14.00 mm",
+    "docs/analysis/LORA1280-ESCAPE-CORRIDOR-STUDY.md: x1 NORTH  B.Cu 16.00 CLEAR   F.Cu  1.75"
+   ],
+   "residue_count": 689,
    "ratio": 0.5984630163304515,
    "created": "2026-10-27",
    "title": "consolidation: feat/lora1280-swap -> master"
@@ -1658,9 +2309,22 @@
    "differing": 5,
    "landed": false,
    "added": 98,
-   "on_target": 91,
+   "on_target": 90,
    "oversized": [],
-   "ratio": 0.9285714285714286,
+   "residue": [
+    "docs/fab/status/antenna-volumes.json: x1 \"evidence\": \"E28 user manual v1.0 line 216 (IPEX/PCB, ~50 ohm) + 16-pi",
+    "docs/fab/status/antenna-volumes.json: deletion not applied: \"status\": \"PROVISIONAL\"",
+    "tracker/hardware/reserve_antenna_volume.py: x1 evidence=\"E28 user manual v1.0 line 216 (IPEX/PCB, ~50 ohm) + 16-pin t",
+    "tracker/hardware/reserve_antenna_volume.py: x1 \"antenna pin (pdftotext). Connector POSITION needs the Ch.3 mechanical",
+    "tracker/hardware/reserve_antenna_volume.py: x1 \"drawing; anchor is the module body, not a pad\",",
+    "tracker/hardware/reserve_antenna_volume.py: x1 if port[\"pin\"] is None:",
+    "tracker/hardware/reserve_antenna_volume.py: x1 # module-integrated antenna: no pad to anchor at. Use the module body ",
+    "tracker/hardware/reserve_antenna_volume.py: x1 # nearest a board edge and say so -- the connector's real position nee",
+    "tracker/hardware/reserve_antenna_volume.py: x1 # mechanical drawing.",
+    "tracker/hardware/reserve_antenna_volume.py: deletion not applied: p = pads.get(port[\"pin\"])"
+   ],
+   "residue_count": 13,
+   "ratio": 0.9183673469387755,
    "created": "2026-10-27",
    "title": "consolidation: fix/e28-enable-and-ipex -> master"
   },
@@ -1674,6 +2338,16 @@
    "added": 114,
    "on_target": 112,
    "oversized": [],
+   "residue": [
+    "tracker/hardware/route_lora1280_independent.py: x1 VIA_D = max(0.50, VIA_DRILL + 0.25)",
+    "tracker/hardware/route_lora1280_independent.py: x1 order = list(NETS) if att == 0 else rng.sample(NETS, len(NETS))",
+    "tracker/hardware/route_lora1280_independent.py: deletion not applied: def mark(self, lay, x0, y0, x1, y1):",
+    "tracker/hardware/route_lora1280_independent.py: deletion not applied: g.mark(lay, x0 - CLEAR, y0 - CLEAR, x1 + CLEAR, y1 + CLEAR)",
+    "tracker/hardware/route_lora1280_independent.py: deletion not applied: r = t.GetWidth() / 2.0 / MM + CLEAR",
+    "tracker/hardware/route_lora1280_independent.py: deletion not applied: for k in range(1, len(run)):",
+    "tracker/hardware/route_lora1280_independent.py: deletion not applied: la, ia, ja = run[k - 1]"
+   ],
+   "residue_count": 7,
    "ratio": 0.9824561403508771,
    "created": "2026-10-27",
    "title": "consolidation: fix/router-retraction -> master"
@@ -1686,9 +2360,22 @@
    "differing": 6,
    "landed": false,
    "added": 15571,
-   "on_target": 14205,
+   "on_target": 14134,
    "oversized": [],
-   "ratio": 0.9122728148481151,
+   "residue": [
+    "ansible/pcb-workstation.yml: deletion not applied: ansible.builtin.apt_repository:",
+    "docs/boards/base-station.svg: x1 <title>SVG Image created as base-station.svg date 2026/10/29 12:29:00 ",
+    "docs/boards/hub-v9.svg: x1 <title>SVG Image created as hub-v9.svg date 2026/10/29 12:28:58 </titl",
+    "docs/boards/wing-v9.svg: x1 <title>SVG Image created as wing-v9.svg date 2026/10/29 12:28:59 </tit",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"0e969139-7dd2-4a4c-86dd-8913930d3e1c\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"0ec30427-935a-49a6-ada2-7c77d9a64bf4\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"2f6ebf58-9966-43aa-a2b4-41de2599e84a\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"3f700836-8e3e-4938-ae05-4bd760283a00\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"457e46b9-0473-4f58-a885-56852ae7cb95\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"576520f6-9596-43ca-be32-8cb8460b8228\")"
+   ],
+   "residue_count": 1428,
+   "ratio": 0.9077130563226511,
    "created": "2026-10-30",
    "title": "consolidation: docs/interactive-routing-runbook -> master"
   },
@@ -1700,9 +2387,22 @@
    "differing": 1,
    "landed": false,
    "added": 1164,
-   "on_target": 955,
+   "on_target": 946,
    "oversized": [],
-   "ratio": 0.820446735395189,
+   "residue": [
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"05d9835a-7e2c-46b9-8d31-7959c144a19b\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"0c4bb36f-1fdd-46c4-9a70-50c8aa967962\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"128580cf-f5cc-4589-8319-bbdd8cfcb4ee\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"1523ba76-b309-4e94-b6b7-941badbf4c45\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"18d2588f-2415-48fd-98a0-797956dff18c\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"1c13011d-c2af-4488-a2e8-047555efe52a\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"23e327a0-7c91-438c-9ec0-07d92b9526d8\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"2d0b2092-36fc-4a0f-8290-8654bddf3751\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"31432b58-cfe6-4a2f-b02f-c1d8d12fb556\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"34966dcb-0de3-4319-9576-04b368197994\")"
+   ],
+   "residue_count": 315,
+   "ratio": 0.8127147766323024,
    "created": "2026-11-02",
    "title": "consolidation: feat/board-nets -> master"
   },
@@ -1714,9 +2414,22 @@
    "differing": 1,
    "landed": false,
    "added": 10996,
-   "on_target": 10386,
+   "on_target": 10360,
    "oversized": [],
-   "ratio": 0.9445252819206984,
+   "residue": [
+    "ansible/pcb-workstation.yml: deletion not applied: ansible.builtin.apt_repository:",
+    "ansible/pcb-workstation.yml: deletion not applied: ansible.builtin.debug:",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"05d9835a-7e2c-46b9-8d31-7959c144a19b\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"0c4bb36f-1fdd-46c4-9a70-50c8aa967962\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"128580cf-f5cc-4589-8319-bbdd8cfcb4ee\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"1523ba76-b309-4e94-b6b7-941badbf4c45\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"18d2588f-2415-48fd-98a0-797956dff18c\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"1c13011d-c2af-4488-a2e8-047555efe52a\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"23e327a0-7c91-438c-9ec0-07d92b9526d8\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"2d0b2092-36fc-4a0f-8290-8654bddf3751\")"
+   ],
+   "residue_count": 1120,
+   "ratio": 0.9421607857402692,
    "created": "2026-11-02",
    "title": "consolidation: feat/route-board-nets -> master"
   },
@@ -1728,9 +2441,22 @@
    "differing": 1,
    "landed": false,
    "added": 10349,
-   "on_target": 9433,
+   "on_target": 9397,
    "oversized": [],
-   "ratio": 0.911489032756788,
+   "residue": [
+    "ansible/pcb-workstation.yml: deletion not applied: ansible.builtin.apt_repository:",
+    "ansible/pcb-workstation.yml: deletion not applied: ansible.builtin.debug:",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"8f35590d-82c4-4973-99ad-352d3dc1e800\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"04b57cc6-c2f0-4e79-93f6-a6f3c4c5b16c\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"091b3315-3e2b-4b9a-9c2a-e89080de7fed\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"165f6181-cba8-4680-99b5-a2e62ec4c41d\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"17a5d7d8-e2f5-4a71-b785-f1561abe284e\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"26e2e0a8-cc6a-4df6-a9ea-cc9c1bafbb7e\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"2b3c8ba8-bed0-4611-a0c1-5cda35444917\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: x1 (uuid \"35d487cf-3b9b-46b8-93f0-7c041d5b719c\")"
+   ],
+   "residue_count": 1349,
+   "ratio": 0.9080104357908977,
    "created": "2026-11-02",
    "title": "consolidation: fix/kicad-tested -> master"
   },
@@ -1746,6 +2472,19 @@
    "oversized": [
     "docs/modules/max-m10s/MAX-M10S_DataSheet_UBX-20035208.pdf"
    ],
+   "residue": [
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (start 16.649999 51.65)",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (start 14.95 8.049999)",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (uuid \"404c1811-e4ed-405a-8eab-8441ebc73879\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (uuid \"c2b223f6-8fbb-4475-936e-829cc7ef3962\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (uuid \"ca5d1591-39a2-4f7b-9806-be3e0f9b48b7\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (uuid \"eca1acf5-9a3f-440e-b704-3e0088840ee4\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (uuid \"f75c5f9a-b893-496d-9cd0-0750df83983d\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (uuid \"217bee71-76af-4c7c-9494-1e13f57f5578\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (uuid \"11a59af1-4f11-4a9c-b089-517919bac0c1\")",
+    "tracker/hardware/hub_board_v10_lora1280_7of9.kicad_pcb: deletion not applied: (uuid \"3ac623f3-c702-4a5b-87be-7cabb12bb34d\")"
+   ],
+   "residue_count": 276,
    "ratio": 0.9993560849967804,
    "created": "2026-11-02",
    "title": "consolidation: pr/lora1280-interactive-merged -> master"
@@ -1758,9 +2497,22 @@
    "differing": 6,
    "landed": false,
    "added": 122,
-   "on_target": 3,
+   "on_target": 2,
    "oversized": [],
-   "ratio": 0.02459016393442623,
+   "residue": [
+    ".github/workflows/ci-host-tests.yml: x1 # -o xfail_strict=true: an unexpected xpass must be a FAILURE. Without",
+    ".github/workflows/ci-host-tests.yml: x1 # it a non-strict xpass emits a bare <testcase> that the JUnit gate",
+    ".github/workflows/ci-host-tests.yml: x1 # below cannot tell from a genuine pass.",
+    ".github/workflows/ci-host-tests.yml: x1 -o xfail_strict=true \\",
+    ".github/workflows/ci-host-tests.yml: x1 # FAIL CLOSED. The four behavioural checks SKIPPED on master whenever ",
+    ".github/workflows/ci-host-tests.yml: x1 # binding was absent, which is how a green tick covered a no-op. A ski",
+    ".github/workflows/ci-host-tests.yml: x1 # here is a missing check, not a pass.",
+    ".github/workflows/ci-host-tests.yml: deletion not applied: # FAIL CLOSED. The four behavioural checks used to skip silently when ",
+    ".github/workflows/ci-host-tests.yml: deletion not applied: # binding was missing, which is how four real failures hid behind a gr",
+    ".github/workflows/ci-host-tests.yml: deletion not applied: # tick. A skip here is a missing check, not a pass."
+   ],
+   "residue_count": 153,
+   "ratio": 0.01639344262295082,
    "created": "2026-11-02",
    "title": "fix(ci): close three fail-open holes in the board-check gate"
   },
@@ -1772,9 +2524,22 @@
    "differing": 2,
    "landed": false,
    "added": 2163,
-   "on_target": 199,
+   "on_target": 161,
    "oversized": [],
-   "ratio": 0.09200184928340269,
+   "residue": [
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"031e544f-5f2b-41dd-a9c7-5249d9b952de\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"39abc6fc-c2ec-47c6-8e69-08a4a23b985e\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"40b744f2-b5ef-47e4-ba5d-22a4b85c261a\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"cda5bb60-224e-41c9-8d61-325f4b27fdf6\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"8e8a648a-0f97-4060-bab9-8347aff63d52\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"cdf68d9a-4623-42a0-81f7-454bee8ecb4f\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"1a900e22-9b52-4cab-8585-d81771e81683\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"6f9948a6-e130-4a23-b1b3-1712659242b1\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"0648dc5a-a212-4aac-8068-7eadcee119d2\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"f054644f-5bc7-4fd4-96a6-7aac50de63c9\")"
+   ],
+   "residue_count": 2009,
+   "ratio": 0.0744336569579288,
    "created": "2026-11-03",
    "title": "consolidation: autonomous/mesh-baseline -> master"
   },
@@ -1788,6 +2553,11 @@
    "added": 73,
    "on_target": 71,
    "oversized": [],
+   "residue": [
+    "docs/adr/INDEX.md: x1 | 140 | `140-placement-approval-requires-route-trial.md` | Placement i",
+    "docs/adr/INDEX.md: x1 | 141 | `141-drill-minimum-020-fab-limit.md` | Drill minimum is 0.20 m"
+   ],
+   "residue_count": 2,
    "ratio": 0.9726027397260274,
    "created": "2026-11-03",
    "title": "consolidation: docs/adr-141-and-d3 -> master"
@@ -2449,6 +3219,19 @@
     "firmware/e80-stm32-bench/tools/rfa1b_pram_matrix.py",
     "firmware/e80-stm32-bench/tools/test_rfa1b_pram_matrix.py"
    ],
+   "residue": [
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 Activate a Python virtual environment for the current PowerShell sessi",
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 Pushes the python executable for a virtual environment to the front of",
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 $Env:PATH environment variable and sets the prompt to signify that you",
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 in a Python virtual environment. Makes use of the command line switche",
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 well as the `pyvenv.cfg` file values present in the virtual environmen",
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 Path to the directory that contains the virtual environment to activat",
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 default value for this is the parent of the directory that the Activat",
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 script is located within.",
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 The prompt prefix to display when this virtual environment is activate",
+    "firmware/e80-stm32-bench/tools/.venv/bin/Activate.ps1: x1 default, this prompt is the name of the virtual environment folder (Ve"
+   ],
+   "residue_count": 55674,
    "ratio": 6.643856094077002e-05,
    "created": "2026-11-03",
    "title": "consolidation: feat/rfa1c-detour-automation -> master"
@@ -2461,9 +3244,22 @@
    "differing": 2,
    "landed": false,
    "added": 2163,
-   "on_target": 199,
+   "on_target": 161,
    "oversized": [],
-   "ratio": 0.09200184928340269,
+   "residue": [
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"031e544f-5f2b-41dd-a9c7-5249d9b952de\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"39abc6fc-c2ec-47c6-8e69-08a4a23b985e\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"40b744f2-b5ef-47e4-ba5d-22a4b85c261a\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"cda5bb60-224e-41c9-8d61-325f4b27fdf6\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"8e8a648a-0f97-4060-bab9-8347aff63d52\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"cdf68d9a-4623-42a0-81f7-454bee8ecb4f\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"1a900e22-9b52-4cab-8585-d81771e81683\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"6f9948a6-e130-4a23-b1b3-1712659242b1\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"0648dc5a-a212-4aac-8068-7eadcee119d2\")",
+    "tracker/hardware/output/v1_fast_routed.kicad_pcb: x1 (uuid \"f054644f-5bc7-4fd4-96a6-7aac50de63c9\")"
+   ],
+   "residue_count": 2009,
+   "ratio": 0.0744336569579288,
    "created": "2026-11-03",
    "title": "consolidation: pcbprog/base-d14-freeze -> master"
   },
@@ -2477,6 +3273,19 @@
    "added": 49,
    "on_target": 2,
    "oversized": [],
+   "residue": [
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 # R1 item 1 \u2014 validate_armed is SELF-CONTAINED.",
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 # The Gate-2.5 fix brief is explicit: cvm_sync.validate_armed must NOT",
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 # from cvm_tx_listener, because that module is a sibling deliverable a",
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 # import would create a merge-order dependency (cvm_sync could not be ",
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 # or tested until the listener landed). These tests PIN that property ",
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 # later \"DRY the validators up\" refactor cannot silently reintroduce i",
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 _SELF_CONTAINMENT_SNIPPET = (",
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 \"import sys, importlib.abc\\n\"",
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 \"class _Block(importlib.abc.MetaPathFinder):\\n\"",
+    "firmware/e80-stm32-bench/tools/test_cvm_sync.py: x1 \"    def find_spec(self, name, path=None, target=None):\\n\""
+   ],
+   "residue_count": 47,
    "ratio": 0.04081632653061224,
    "created": "2026-11-03",
    "title": "consolidation: pr/e80-cvm-p1-phase1 -> master"
@@ -2489,9 +3298,22 @@
    "differing": 8,
    "landed": false,
    "added": 7470,
-   "on_target": 6455,
+   "on_target": 6349,
    "oversized": [],
-   "ratio": 0.8641231593038822,
+   "residue": [
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_coverage.json: x1 {\"meta\": {\"format\": 3, \"version\": \"7.17.0\", \"timestamp\": \"2026-10-31T0",
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_validation.json: x1 \"candidate_board_sha256\": \"2b3c5ac265500bf9095525f3c1cabe76bba4b13da14",
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_validation.json: x1 \"via_uuid\": \"1ec837f8-4628-4b07-a8d6-47faf950ccc6\",",
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_validation.json: x105 \"retained_fraction\": 1.0,",
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_validation.json: x1 \"retained_fraction\": 0.9998345884198379,",
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_validation.json: x1 \"candidate_board_sha256\": \"e352b1960426e89b4e22a1524ac835ed2bd1b44b89e",
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_validation.json: x1 \"via_uuid\": \"b9627ab1-7c50-46ec-9b74-f3372b961b9f\",",
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_validation.json: x1 \"retained_fraction\": 0.9998345883947717,",
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_validation.json: x1 \"symmetric_difference_mm2\": 0.7914966184423867",
+    "docs/analysis/hub-zone-islands-v2-20261030/endpoint_validation.json: x1 \"candidate_board_sha256\": \"fe822e904ad1e4862392248294b1bb6dcb3af8d6f8e"
+   ],
+   "residue_count": 361,
+   "ratio": 0.8499330655957162,
    "created": "2026-11-03",
    "title": "consolidation: pr/hub-zone-islands-v2 -> master"
   },
@@ -2505,6 +3327,19 @@
    "added": 142,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 # PCB completion roadmap \u2014 release lane and bounded investigations",
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 Updated: 2026-11-02. Status: planning only; **not a fabrication releas",
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 ## Authority and scope",
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 This is a hub-specific completion/investigation checklist subordinate ",
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 [program board completion plan](../plans/PROGRAM-BOARD-COMPLETION-PLAN",
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 not a competing program roadmap or a new board specification. The prog",
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 owns program-wide priorities; this checklist supplies bounded hub task",
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 Its historical machine snapshot must not be read as live readiness evi",
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 parameter registry (`docs/ssot/parameters.json`) and applicable accept",
+    "docs/fab/PCB-COMPLETION-ROADMAP.md: x1 remain authoritative. Existing production gates and routing-method res"
+   ],
+   "residue_count": 142,
    "ratio": 0.0,
    "created": "2026-11-03",
    "title": "consolidation: pr/pcb-bounded-investigations-20261102 -> master"
@@ -2517,9 +3352,16 @@
    "differing": 8,
    "landed": false,
    "added": 2582,
-   "on_target": 2579,
+   "on_target": 2578,
    "oversized": [],
-   "ratio": 0.9988381099922541,
+   "residue": [
+    "docs/boards/base-station.svg: x1 <title>SVG Image created as base-station.svg date 2026/10/25 03:32:42 ",
+    "docs/boards/hub-v9.svg: x1 <title>SVG Image created as hub-v9.svg date 2026/10/25 03:32:41 </titl",
+    "docs/boards/wing-v9.svg: x1 <title>SVG Image created as wing-v9.svg date 2026/10/25 03:32:41 </tit",
+    "tests/test_root_layout.py: x1 \"AGENTS.md\", \"README.md\", \"PROGRESS.md\","
+   ],
+   "residue_count": 4,
+   "ratio": 0.9984508133230054,
    "created": "2026-11-03",
    "title": "consolidation: pr/root-file-tidy -> master"
   },
@@ -2587,6 +3429,19 @@
     "tests/test_adr142_socket_edge_tracks.py",
     "tracker/hardware/check_socket_edge_tracks.py"
    ],
+   "residue": [
+    "docs/analysis/u1-c10-left-20261103/PROGRESS.md: x1 # Copy-only bounded routing experiment",
+    "docs/analysis/u1-c10-left-20261103/PROGRESS.md: x1 Source SHA256 7be7bb4f12473156b0ceba5c722c0b840b885fb3eff873ce66fde364",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 # U1/C10 bounded left-route experiment \u2014 NOT SOLVED",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 Three bounded F.Cu MISO left-waypoint trials preserve the exact extern",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | refilled artifact | opens | warnings | non-connectivity errors | MIS",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 |---|---:|---:|---:|---|---|---|",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | baseline |42|24|0|yes|no|no|",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | trial-01 |42|24|0|yes|no|no|",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | trial-02 |42|24|0|yes|no|no|",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | trial-03 |41|24|0|yes|no|no|"
+   ],
+   "residue_count": 49613,
    "ratio": 0.00035060975609756096,
    "created": "2026-11-03",
    "title": "Experiment/handoff: U1 C10 left routing, not jointly solved"
@@ -2601,6 +3456,19 @@
    "added": 186,
    "on_target": 167,
    "oversized": [],
+   "residue": [
+    "docs/adr/142-wing-socket-edge-exemption-does-not-extend-to-tracks.md: x1 **Status:** **ACCEPTED** \u2014 operator ruling 2026-11-03 (\"accept and con",
+    "docs/adr/142-wing-socket-edge-exemption-does-not-extend-to-tracks.md: x1 **No rule file has been edited, and none should be.**",
+    "docs/adr/INDEX.md: x1 | 142 | `142-wing-socket-edge-exemption-does-not-extend-to-tracks.md` ",
+    "docs/analysis/hub-solar-route/REG-RADE.md: x1 landing.** That is a design question, not a routing one. **It is now d",
+    "docs/analysis/hub-solar-route/REG-RADE.md: x1 ADR-142, Accepted 2026-11-03:**",
+    "docs/analysis/hub-solar-route/REG-RADE.md: x1 - **(a)** extend the `.kicad_dru` exemption to tracks terminating on `",
+    "docs/analysis/hub-solar-route/REG-RADE.md: x1 **REFUSED, and measured impossible.** No condition form reaches a trac",
+    "docs/analysis/hub-solar-route/REG-RADE.md: x1 socket edge, not even a conditionless waiver (`dru_edge_form_sweep.py`",
+    "docs/analysis/hub-solar-route/REG-RADE.md: x1 track items waived 0 of 4 in every one including the blanket rule).",
+    "docs/analysis/hub-solar-route/REG-RADE.md: x1 **deferred to a v11 interface review.** It would work, but buys nothin"
+   ],
+   "residue_count": 27,
    "ratio": 0.8978494623655914,
    "created": "2026-11-04",
    "title": "consolidation: pr/adr-142-accepted -> master"
@@ -2615,6 +3483,11 @@
    "added": 170,
    "on_target": 168,
    "oversized": [],
+   "residue": [
+    "docs/adr/142-wing-socket-edge-exemption-does-not-extend-to-tracks.md: x1 **Status:** PROPOSED \u2014 awaiting operator decision. **No rule file has ",
+    "docs/adr/INDEX.md: x1 | 142 | `142-wing-socket-edge-exemption-does-not-extend-to-tracks.md` "
+   ],
+   "residue_count": 2,
    "ratio": 0.9882352941176471,
    "created": "2026-11-04",
    "title": "consolidation: pr/adr-dru-edge-terminating -> master"
@@ -2627,9 +3500,22 @@
    "differing": 4,
    "landed": false,
    "added": 19351,
-   "on_target": 18952,
+   "on_target": 18896,
    "oversized": [],
-   "ratio": 0.9793809105472585,
+   "residue": [
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 sha256 `894274a0d430dc52a69942f01410b335888b48cd703766b087bcf7aba34fb1",
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 unconnected items     86 -> 83       (3 net-level gaps closed)",
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 Three do not, and the reason is geometric, not tuning \u2014 see \u00a74.",
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 | net | pair | result |",
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 | `/W2_SOLAR_N` | `D_BP2.2` \u2194 `J_W2.4` | **ROUTED** \u2014 5 segs, 22.198 m",
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 | `/W2_SOLAR_N` | `J_W3.1` \u2194 `D_BP3.1` | **ROUTED** \u2014 3 segs, 10.050 m",
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 | `/W3_SOLAR_N` | `J_W3.4` \u2194 `D_BP3.2` | **ROUTED** \u2014 1 seg, 3.265 mm ",
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 | `/W1_SOLAR_N` | `D_BP1.2` \u2194 `J_W1.4` | **ROUTED** \u2014 3 segs, 9.663 mm",
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 | `/W1_SOLAR_N` | `J_W1.4` \u2194 `D_BP2.1` | **ROUTED** \u2014 4 segs, 50.746 m",
+    "docs/analysis/hub-solar-route/FINDINGS.md: x1 | `/W3_SOLAR_N` | `J_W4.1` \u2194 `D_BP4.1` | **BLOCKED** \u2014 see \u00a74 |"
+   ],
+   "residue_count": 451,
+   "ratio": 0.9764870032556457,
    "created": "2026-11-04",
    "title": "consolidation: pr/hub-solar-audit -> master"
   },
@@ -2643,6 +3529,12 @@
    "added": 542,
    "on_target": 539,
    "oversized": [],
+   "residue": [
+    "docs/analysis/solar-8land-verify/apply_solar_routes.py: x1 ap.add_argument(\"--window-pad\", type=float, default=5.0)",
+    "docs/analysis/solar-8land-verify/apply_solar_routes.py: x1 applied, skipped = [], []",
+    "docs/analysis/solar-8land-verify/route_solar_bitmap.py: x1 ap.add_argument(\"--window-pad\", type=float, default=5.0)"
+   ],
+   "residue_count": 3,
    "ratio": 0.9944649446494465,
    "created": "2026-11-04",
    "title": "consolidation: pr/solar-applied -> master"
@@ -2657,6 +3549,19 @@
    "added": 567,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 # Solar-gap audit \u2014 is the \"not board-fixable\" verdict right?",
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 **Question (operator-authorised):** `docs/analysis/hub-solar-gaps/FIND",
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 `J_W<->bypass-diode` gaps cannot be closed by board copper, and lists ",
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 without choosing. This audit tests that verdict directly, and answers ",
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 > **Are the 9 gaps a copper problem at all?**",
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 **Answer: the earlier verdict does not hold. These gaps ARE closable b",
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 2-layer A* with one via finds real, rule-compliant paths \u2014 **3 of 9 pr",
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 pair the earlier finding called impossible. The earlier conclusion was",
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 (\"a via cannot connect an SMD pad\"), and that argument is false: a stu",
+    "docs/analysis/hub-solar-audit/FINDINGS.md: x1 every route on this board changes layer."
+   ],
+   "residue_count": 561,
    "ratio": 0.0,
    "created": "2026-11-04",
    "title": "consolidation: pr/solar-gap-audit -> master"
@@ -2725,6 +3630,19 @@
     "tests/test_adr142_socket_edge_tracks.py",
     "tracker/hardware/check_socket_edge_tracks.py"
    ],
+   "residue": [
+    "docs/analysis/u1-c10-left-20261103/PROGRESS.md: x1 # Copy-only bounded routing experiment",
+    "docs/analysis/u1-c10-left-20261103/PROGRESS.md: x1 Source SHA256 7be7bb4f12473156b0ceba5c722c0b840b885fb3eff873ce66fde364",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 # U1/C10 bounded left-route experiment \u2014 NOT SOLVED",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 Three bounded F.Cu MISO left-waypoint trials preserve the exact extern",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | refilled artifact | opens | warnings | non-connectivity errors | MIS",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 |---|---:|---:|---:|---|---|---|",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | baseline |42|24|0|yes|no|no|",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | trial-01 |42|24|0|yes|no|no|",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | trial-02 |42|24|0|yes|no|no|",
+    "docs/analysis/u1-c10-left-20261103/REPORT.md: x1 | trial-03 |41|24|0|yes|no|no|"
+   ],
+   "residue_count": 49621,
    "ratio": 0.00035056166074776325,
    "created": "2026-11-05",
    "title": "PCB: manual U1/C10 routing"
@@ -2809,6 +3727,19 @@
     "tests/test_adr142_socket_edge_tracks.py",
     "tracker/hardware/check_socket_edge_tracks.py"
    ],
+   "residue": [
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 # Bounded C10 routing attempt \u2014 REJECTED / no route found",
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 No legal joint routing candidate was found within this bounded search.",
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 Exact source: `/home/c08r4d0r/reports/pr468-verification-853f648c/conn",
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 `route.py` imports the frozen graph_kernel.py at the supplied verifica",
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 Power search: F.Cu escape from U1.2 to an off-pad through-via site ove",
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 This restricted topology/grid failure is **not proof of routing imposs",
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 ## Native result after refill",
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 KiCad/pcbnew 9.0.9; `ZONE_FILLER.Fill` then SaveBoard. Matching .kicad",
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 | Metric | Baseline | Attempt |",
+    "docs/analysis/pr468-c10-bounded/REPORT.md: x1 | Unconnected native records | 41 | 41 |"
+   ],
+   "residue_count": 46530,
    "ratio": 0.0003832694550908182,
    "created": "2026-11-06",
    "title": "consolidation: pr/pr468-c10-bounded-evidence -> master"
@@ -2821,9 +3752,22 @@
    "differing": 32,
    "landed": false,
    "added": 1451,
-   "on_target": 6,
+   "on_target": 4,
    "oversized": [],
-   "ratio": 0.004135079255685734,
+   "residue": [
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: x1 G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.9-9.0.9~ubuntu24.04.1*",
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: x1 G04 #@! TF.CreationDate,2026-11-09T21:54:10+01:00*",
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: x1 G04 #@! TF.ProjectId,regen,72656765-6e2e-46b6-9963-61645f706362,rev?*",
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: x1 G04 #@! TF.SameCoordinates,Original*",
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: x1 G04 #@! TF.FileFunction,Glue,Bot*",
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: x1 G04 #@! TF.FilePolarity,Positive*",
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: x1 G04 Created by KiCad (PCBNEW 9.0.9-9.0.9~ubuntu24.04.1) date 2026-11-0",
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: deletion not applied: %TF.GenerationSoftware,KiCad,Pcbnew,9.0.9-9.0.9~ubuntu24.04.1*%",
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: deletion not applied: %TF.CreationDate,2026-11-08T20:34:49+01:00*%",
+    "docs/analysis/bulk-route-20261107/fab-11opens/board-B_Adhesive.gba: deletion not applied: %TF.ProjectId,board,626f6172-642e-46b6-9963-61645f706362,rev?*%"
+   ],
+   "residue_count": 1278,
+   "ratio": 0.0027567195037904893,
    "created": "2026-11-09",
    "title": "fix(fab): the package on master was built from a different board"
   },
@@ -2837,6 +3781,19 @@
    "added": 7405,
    "on_target": 2,
    "oversized": [],
+   "residue": [
+    "docs/fab/BASE-STATION-PLACEMENT.md: x1 **RESOLVED 2026-11-11 \u2014 55 \u00d7 40 mm ADOPTED.** The netlist grew from 44",
+    "docs/fab/BASE-STATION-PLACEMENT.md: x1 measurement, so the candidates were re-run against the real netlist. *",
+    "docs/fab/BASE-STATION-PLACEMENT.md: x1 0 ERROR-severity violations and 0 silkscreen violations**, and is 36.8",
+    "docs/fab/BASE-STATION-PLACEMENT.md: x1 comparison point. The floor is the *silkscreen*, not the parts: 52 \u00d7 3",
+    "docs/fab/BASE-STATION-PLACEMENT.md: x1 53 (`OVERFLOW 0`) but push designators onto `Edge.Cuts`, because AGENT",
+    "docs/fab/BASE-STATION-PLACEMENT.md: x1 0.80 mm \u2014 the JLCPCB minimum \u2014 which needs edge margin the packer does",
+    "docs/fab/BASE-STATION-PLACEMENT.md: x1 measured and claims **0 mm\u00b2**: only 3 of 53 parts are movable under \u00a71",
+    "docs/fab/BASE-STATION-PLACEMENT.md: x1 Detail and reproduce commands: `docs/fab/BASE-STATION-UNROUTED-CLEAN.m",
+    "docs/fab/BASE-STATION-UNROUTED-CLEAN.md: x1 # BASE STATION \u2014 from 143 violations to an electrically clean, UN-ROUT",
+    "docs/fab/BASE-STATION-UNROUTED-CLEAN.md: x1 **Date:** 2026-11-11 \u00b7 **Worktree:** `~/worktrees/pr-base-clean` \u00b7 **B"
+   ],
+   "residue_count": 5356,
    "ratio": 0.0002700877785280216,
    "created": "2026-11-11",
    "title": "fix(base-station): 143 -> 0 electrical errors; board regenerated from "
@@ -2851,6 +3808,19 @@
    "added": 37,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "docs/fab/v10-order-3d/README.md: x1 # Balloon hub board v10 \u2014 JLCPCB order",
+    "docs/fab/v10-order-3d/README.md: x1 **Ordered from JLCPCB: 10 assembled boards, double-sided PCBA.**",
+    "docs/fab/v10-order-3d/README.md: x1 This page shows the board as it will arrive. The renders are generated",
+    "docs/fab/v10-order-3d/README.md: x1 produced the shipped fabrication and assembly data \u2014 not from a concep",
+    "docs/fab/v10-order-3d/README.md: x1 ## 3D render \u2014 top side",
+    "docs/fab/v10-order-3d/README.md: x1 ![v10 hub board, top side, 3D isometric render](top-iso.png)",
+    "docs/fab/v10-order-3d/README.md: x1 19 components are fitted by JLCPCB on this side. The two tall blue par",
+    "docs/fab/v10-order-3d/README.md: x1 capacitors; the black headers are the programming and power-monitor co",
+    "docs/fab/v10-order-3d/README.md: x1 ## 3D render \u2014 bottom side",
+    "docs/fab/v10-order-3d/README.md: x1 ![v10 hub board, bottom side, 3D isometric render](bottom-iso.png)"
+   ],
+   "residue_count": 37,
    "ratio": 0.0,
    "created": "2026-11-11",
    "title": "docs(fab): shareable 3D renders of the ordered v10 hub board"
@@ -2863,9 +3833,22 @@
    "differing": 19,
    "landed": false,
    "added": 1206,
-   "on_target": 301,
+   "on_target": 290,
    "oversized": [],
-   "ratio": 0.24958540630182421,
+   "residue": [
+    "docs/adr/149-base-station-control-board-rescope.md: x1 ## Open question that blocks the final BOM",
+    "docs/adr/149-base-station-control-board-rescope.md: x1 **The SX1276 breakout is 3.3 V logic only.** The `RP2040` is 3.3 V, so",
+    "docs/adr/149-base-station-control-board-rescope.md: x1 compatible \u2014 but the board's 5 V rail and the module's `VIN` tolerance",
+    "docs/adr/149-base-station-control-board-rescope.md: x1 Feeding 5 V to a 3.3 V-only breakout destroys it. This must be settled",
+    "docs/adr/INDEX.md: x1 | 149 | `149-base-station-control-board-rescope.md` | The base station",
+    "docs/fab/base_station/BOM-RESCOPE.md: x1 ## Open item that blocks the final BOM",
+    "docs/fab/base_station/BOM-RESCOPE.md: x1 **The RFM96W breakout is 3.3 V logic only.** The RP2040 is 3.3 V, so S",
+    "docs/fab/base_station/BOM-RESCOPE.md: x1 board's 5 V rail and the module's `VIN` tolerance must be reconciled *",
+    "docs/fab/base_station/BOM-RESCOPE.md: x1 Applying 5 V to a 3.3 V-only breakout destroys it. This ADR does not a",
+    "tracker/hardware/base_station/BOOT-CORE-EVIDENCE.md: x1 # Boot-core capture candidate \u2014 not a booted board or layout release"
+   ],
+   "residue_count": 1007,
+   "ratio": 0.24046434494195687,
    "created": "2026-11-11",
    "title": "docs(base-station): ADR-149 -- re-scope to a control board, RF becomes"
   },
@@ -2877,9 +3860,22 @@
    "differing": 9,
    "landed": false,
    "added": 53,
-   "on_target": 2,
+   "on_target": 1,
    "oversized": [],
-   "ratio": 0.03773584905660377,
+   "residue": [
+    "docs/boards/base-station.svg: x1 <title>SVG Image created as base-station.svg date 2026/11/12 01:03:14 ",
+    "docs/boards/hub-v9.svg: x1 <title>SVG Image created as hub-v9.svg date 2026/11/12 01:03:12 </titl",
+    "docs/boards/wing-v9.svg: x1 <title>SVG Image created as wing-v9.svg date 2026/11/12 01:03:13 </tit",
+    "tests/test_v10_connectivity.py: x1 U_E28) had every clearance verdict skipped when the side came from",
+    "tests/test_v10_connectivity.py: x1 pad.GetLayer(), which reports F_Cu even for back-side pads.",
+    "tests/test_v10_connectivity.py: x1 CORRECTED 2026-11-11: this test used to require ANT2 and ANT3 in the l",
+    "tests/test_v10_connectivity.py: x1 deleted ANT1..ANT4** -- the U.FL connectors and their feed copper were",
+    "tests/test_v10_connectivity.py: x1 the radios attach their antennas AT the module, so there is no RF on t",
+    "tests/test_v10_connectivity.py: x1 was therefore asserting that parts exist which the design intentionall",
+    "tests/test_v10_connectivity.py: x1 failed on a board that is correct. The regression's INTENT is \"back-si"
+   ],
+   "residue_count": 84,
+   "ratio": 0.018867924528301886,
    "created": "2026-11-12",
    "title": "fix(v10): three real defects behind the \u00abpre-existing\u00bb connectivity fa"
   },
@@ -2893,6 +3889,19 @@
    "added": 982,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "docs/adr/132-wing-per-cell-bypass-interconnect-board.md: x1 > **CORRECTION 2026-11-10 \u2014 the size in the paragraph above is STALE.*",
+    "docs/adr/132-wing-per-cell-bypass-interconnect-board.md: x1 > (`wing_interconnect_v1.kicad_pcb`, `Edge.Cuts` centreline): **34.60 ",
+    "docs/adr/132-wing-per-cell-bypass-interconnect-board.md: x1 > The generator derives the width from the pad extents \u2014 *\"pads end at",
+    "docs/adr/132-wing-per-cell-bypass-interconnect-board.md: x1 > because the original 44 mm outline left **11 mm of the right-hand si",
+    "docs/adr/132-wing-per-cell-bypass-interconnect-board.md: x1 > Mass therefore improves: **0.62 g/wing, 2.50 g for four** (was 0.79 ",
+    "docs/adr/132-wing-per-cell-bypass-interconnect-board.md: x1 > The BOARD is correct; this record's figure is stale. Fab bundle and ",
+    "docs/adr/132-wing-per-cell-bypass-interconnect-board.md: x1 > `docs/fab/wing-interconnect-order/README.md`. Everything else in thi",
+    "docs/adr/134-wing-tab-two-pin-dead-copper-removal.md: x1 > **CORRECTION 2026-11-10 \u2014 the size in the paragraph above is STALE.*",
+    "docs/adr/134-wing-tab-two-pin-dead-copper-removal.md: x1 > (`wing_interconnect_v1.kicad_pcb`, `Edge.Cuts` centreline): **34.60 ",
+    "docs/adr/134-wing-tab-two-pin-dead-copper-removal.md: x1 > The generator derives the width from the pad extents \u2014 *\"pads end at"
+   ],
+   "residue_count": 962,
    "ratio": 0.0,
    "created": "2026-11-12",
    "title": "consolidation: feat/flight-route2 -> master"
@@ -2907,6 +3916,19 @@
    "added": 241,
    "on_target": 2,
    "oversized": [],
+   "residue": [
+    "docs/fab/pressure-rig/SPEC.md: x1 # SPEC \u2014 Balloon pre-stretch pressure rig board (v1)",
+    "docs/fab/pressure-rig/SPEC.md: x1 **Status:** SPEC, 2026-11-10. Nothing built yet. No board, netlist or ",
+    "docs/fab/pressure-rig/SPEC.md: x1 **Operator directive:** *\"design around the esp32-s3, not c3\"* and *\"p",
+    "docs/fab/pressure-rig/SPEC.md: x1 just run the pump to maintain the pressure without needing a release v",
+    "docs/fab/pressure-rig/SPEC.md: x1 ## What this board does",
+    "docs/fab/pressure-rig/SPEC.md: x1 Reads balloon pressure and holds a target pressure by switching a pump",
+    "docs/fab/pressure-rig/SPEC.md: x1 envelope leaks, so pressure control is one-directional: pump ON when b",
+    "docs/fab/pressure-rig/SPEC.md: x1 +12V \u2500\u2500[Q1 MOSFET]\u2500\u2500 Pump \u2500\u2500 GND",
+    "docs/fab/pressure-rig/SPEC.md: x1 ESP32-S3 \u2500\u2500gate\u2500\u2500 (3V3 logic)",
+    "docs/fab/pressure-rig/SPEC.md: x1 I2C \u2500\u2500 BMP280 (pressure + temperature)"
+   ],
+   "residue_count": 239,
    "ratio": 0.008298755186721992,
    "created": "2026-11-12",
    "title": "consolidation: feat/pressure-rig -> master"
@@ -2921,6 +3943,19 @@
    "added": 1648,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "docs/adr/074-two-flight-board-variants-licence-free-replication.md: x1 > **EXTENDED by ADR-089 (2026-11-25).** The variant set gains a THIRD ",
+    "docs/adr/074-two-flight-board-variants-licence-free-replication.md: x1 > flight variant** (F33 TX + ONE LR2021 RX + ESP32, `U_C`/ranging site",
+    "docs/adr/074-two-flight-board-variants-licence-free-replication.md: x1 > pogo programming pads \u2014 `docs/adr/089-vnext-minimal-flight-variant.m",
+    "docs/adr/074-two-flight-board-variants-licence-free-replication.md: x1 > variants, its invariants (ground sized for the low-power board; F33 ",
+    "docs/adr/074-two-flight-board-variants-licence-free-replication.md: x1 > its gating of the F33 flight are **unchanged**. Scoped supersessions",
+    "docs/adr/074-two-flight-board-variants-licence-free-replication.md: x1 > MINIMAL variant are listed in ADR-089 \u00a73.",
+    "docs/adr/089-vnext-minimal-flight-variant.md: x1 # ADR-089 \u2014 vnext MINIMAL flight variant: F33 TX + one LR2021 RX, pogo",
+    "docs/adr/089-vnext-minimal-flight-variant.md: x1 > Numbered **089** on 2026-11-25 by `scripts/adr_next_number.py` (whic",
+    "docs/adr/089-vnext-minimal-flight-variant.md: x1 > number at or above 044; 089\u2013099 are free, the 100\u2013152 range is occup",
+    "docs/adr/089-vnext-minimal-flight-variant.md: x1 > and later records). Verified before writing: `scripts/adr_next_numbe"
+   ],
+   "residue_count": 1345,
    "ratio": 0.0,
    "created": "2026-11-28",
    "title": "consolidation: pr/vnext-minimal-docs -> master"
@@ -2933,12 +3968,25 @@
    "differing": 87,
    "landed": false,
    "added": 43511,
-   "on_target": 40289,
+   "on_target": 40232,
    "oversized": [
     "docs/assets/lr2021/CE-RED_Certification/G-NiceRF LoRa Wireless Module LoRa2021-868  CE-RED/8427EU011624E G-NiceRF LoRa Wireless Module Test report_EN 301 489.pdf",
     "docs/assets/lr2021/LoRa2021-assets-2.zip"
    ],
-   "ratio": 0.9259497598308474,
+   "residue": [
+    ".github/workflows/test.yml: x1 run: pip install pytest pyserial",
+    ".github/workflows/test.yml: x1 - name: Run all tests",
+    ".github/workflows/test.yml: x1 run: python -m pytest tests/ -v --tb=short",
+    ".gitignore: x1 **/managed_components/",
+    ".gitignore: x1 # hermes-orchestration handover (not committed)",
+    ".gitignore: x1 # Generated/build artifacts",
+    "AGENTS.md: x1 ESP32-C3 + NiceRF LoRa2021 (Semtech LR2021 Gen 4) pico balloon tracker",
+    "AGENTS.md: x1 1. **Tracker** (`tracker/`): Single balloon telemetry, position report",
+    "AGENTS.md: x1 2. **Mesh Stack** (`mesh-stack/`): Multi-balloon relay network for int",
+    "AGENTS.md: x1 - The custom LR2021 driver in `tracker/firmware/components/lr2021/` is"
+   ],
+   "residue_count": 3189,
+   "ratio": 0.9246397462710579,
    "created": "2026-12-05",
    "title": "consolidation: archive/feat-rp2040-flrc-rx -> master"
   },
@@ -2950,7 +3998,7 @@
    "differing": 447,
    "landed": false,
    "added": 62215,
-   "on_target": 59320,
+   "on_target": 59316,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -7900,7 +8948,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9534678132283212,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2668,
+   "ratio": 0.9534035200514346,
    "created": "2026-12-05",
    "title": "consolidation: archive/pr-giftwrap-deterministic -> master"
   },
@@ -7912,7 +8973,7 @@
    "differing": 449,
    "landed": false,
    "added": 62215,
-   "on_target": 59320,
+   "on_target": 59316,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -12861,7 +13922,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9534678132283212,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2668,
+   "ratio": 0.9534035200514346,
    "created": "2026-12-05",
    "title": "consolidation: archive/pr-relay-failover-publisher -> master"
   },
@@ -12873,7 +13947,7 @@
    "differing": 445,
    "landed": false,
    "added": 62215,
-   "on_target": 59320,
+   "on_target": 59316,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -17818,7 +18892,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9534678132283212,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2668,
+   "ratio": 0.9534035200514346,
    "created": "2026-12-05",
    "title": "consolidation: archive/wt-t_c155a13b-legacy-boundary-guard -> master"
   },
@@ -17830,7 +18917,7 @@
    "differing": 446,
    "landed": false,
    "added": 62215,
-   "on_target": 59320,
+   "on_target": 59316,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -22776,7 +23863,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9534678132283212,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2668,
+   "ratio": 0.9534035200514346,
    "created": "2026-12-05",
    "title": "consolidation: archive/wt-t_c589f7e6-recon -> master"
   },
@@ -22788,7 +23888,7 @@
    "differing": 424,
    "landed": false,
    "added": 62141,
-   "on_target": 59320,
+   "on_target": 59316,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -27622,7 +28722,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9546032410163982,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2594,
+   "ratio": 0.9545388712766129,
    "created": "2026-12-05",
    "title": "consolidation: archive/wt-t_1e462ff7-range-check-go-join -> master"
   },
@@ -27634,9 +28747,16 @@
    "differing": 1,
    "landed": false,
    "added": 360,
-   "on_target": 358,
+   "on_target": 356,
    "oversized": [],
-   "ratio": 0.9944444444444445,
+   "residue": [
+    "docs/MONETISATION-STRATEGIES.md: x1 ### 3.6 Latency embargo / tiered release",
+    "docs/MONETISATION-STRATEGIES.md: x1 Release delayed data free (credibility, academic goodwill, model-train",
+    "docs/MONETISATION-STRATEGIES.md: x1 sell real-time. This is a legitimate and common model and it composes ",
+    "docs/MONETISATION-STRATEGIES.md: x1 above. Worth adopting as *policy* regardless of which product wins."
+   ],
+   "residue_count": 4,
+   "ratio": 0.9888888888888889,
    "created": "2026-12-05",
    "title": "consolidation: docs/monetisation-strategies -> master"
   },
@@ -27648,9 +28768,22 @@
    "differing": 5,
    "landed": false,
    "added": 18382,
-   "on_target": 18160,
+   "on_target": 18116,
    "oversized": [],
-   "ratio": 0.9879229681209879,
+   "residue": [
+    ".github/workflows/ci-host-tests.yml: x1 # RF HANDOFF GATE (2026-11-30). The operator's constraint: no laid-out",
+    ".github/workflows/ci-host-tests.yml: x1 # work handed off to purchased modules.",
+    ".github/workflows/ci-host-tests.yml: x1 # This runs in pcb-pipeline and not in the `test` workflow because the",
+    ".github/workflows/ci-host-tests.yml: x1 # pcbnew. In the `test` job it correctly REFUSED (\"No module named 'pc",
+    ".github/workflows/ci-host-tests.yml: x1 # the right behaviour and also the reason it cannot live there. A gate",
+    ".github/workflows/ci-host-tests.yml: x1 # that cannot run it will either refuse forever or be silenced; both a",
+    ".github/workflows/ci-host-tests.yml: x1 # putting it where KiCad exists.",
+    ".github/workflows/ci-host-tests.yml: x1 # Two steps: the real board must PASS, and the control must FAIL. A gr",
+    ".github/workflows/ci-host-tests.yml: x1 # proves nothing -- that is the lesson the repo already wrote down as ",
+    ".github/workflows/ci-host-tests.yml: x1 - name: RF handoff gate (blocking)"
+   ],
+   "residue_count": 206,
+   "ratio": 0.9855293221629855,
    "created": "2026-12-05",
    "title": "consolidation: hw/base-station-routed -> master"
   },
@@ -27664,6 +28797,13 @@
    "added": 73,
    "on_target": 69,
    "oversized": [],
+   "residue": [
+    "docs/adr/089-application-mcu-esp32-s3.md: x1 - **Pin budget changes vs C3.** An S3 has more GPIO than a C3, which m",
+    "docs/adr/089-application-mcu-esp32-s3.md: x1 site-C question (ADR-119): the four `/U_C_*` control nets currently da",
+    "docs/adr/089-application-mcu-esp32-s3.md: x1 no U1 GPIO is assigned to them. An S3 has the pins; the assignment is ",
+    "docs/adr/089-application-mcu-esp32-s3.md: x1 no longer pin-starved. This does not close that item \u2014 it removes one "
+   ],
+   "residue_count": 4,
    "ratio": 0.9452054794520548,
    "created": "2026-12-05",
    "title": "consolidation: pr/adr089-s3 -> master"
@@ -27678,6 +28818,15 @@
    "added": 4105,
    "on_target": 4099,
    "oversized": [],
+   "residue": [
+    "docs/adr/INDEX.md: x1 | 90 | `090-enforce-adr137-no-board-rf.md` | **Enforces ADR-137**, whi",
+    "docs/analysis/base-station-adr149/base_station_routed_final.kicad_pcb: x5 (net 29 \"VIN_GS_PROT\")",
+    "docs/analysis/base-station-adr149/base_station_routed_final.kicad_pcb: deletion not applied: (property \"Datasheet\" \"\"",
+    "docs/analysis/base-station-adr149/base_station_routed_final.kicad_pcb: deletion not applied: (property \"Description\" \"\"",
+    "docs/analysis/base-station-adr149/base_station_routed_final.kicad_pcb: deletion not applied: (fp_text user \"${REFERENCE}\"",
+    "docs/analysis/base-station-adr149/base_station_routed_final.kicad_pcb: deletion not applied: (layers \"F.Cu\" \"F.Mask\" \"F.Paste\")"
+   ],
+   "residue_count": 6,
    "ratio": 0.9985383678440926,
    "created": "2026-12-05",
    "title": "consolidation: pr/adr137-enforce -> master"
@@ -27692,6 +28841,19 @@
    "added": 2086,
    "on_target": 1976,
    "oversized": [],
+   "residue": [
+    "docs/analysis/base-station-adr149/README.md: x1 # Base station: ADR-149 implemented, and *why* the board was wasting a",
+    "docs/analysis/base-station-adr149/README.md: x1 > **STATUS: MEASUREMENT + PARTIAL IMPLEMENTATION. Not orderable, not r",
+    "docs/analysis/base-station-adr149/README.md: x1 > This document answers the operator's question *\"why so much wasted s",
+    "docs/analysis/base-station-adr149/README.md: x1 > reduce the size?\"* with measured numbers and one admission.",
+    "docs/analysis/base-station-adr149/README.md: x1 **Date:** 2026-11-30 \u00b7 **Board:** `tracker/hardware/base_station/base_",
+    "docs/analysis/base-station-adr149/README.md: x1 **Lens:** area, packing, mechanical buildability. **Not covered:** rou",
+    "docs/analysis/base-station-adr149/README.md: x1 1. **The wasted area was not one cause \u2014 it was three, and the biggest",
+    "docs/analysis/base-station-adr149/README.md: x1 Measured, in order of size:",
+    "docs/analysis/base-station-adr149/README.md: x1 - **The RF chain dictated a 50 mm height that nothing else needed.** R",
+    "docs/analysis/base-station-adr149/README.md: x1 ADR-149 D2/D3 had already retired collapses the height requirement. Th"
+   ],
+   "residue_count": 110,
    "ratio": 0.947267497603068,
    "created": "2026-12-05",
    "title": "consolidation: pr/base-route -> master"
@@ -27704,25 +28866,24 @@
    "differing": 5,
    "landed": false,
    "added": 4460,
-   "on_target": 4236,
+   "on_target": 4192,
    "oversized": [],
-   "ratio": 0.9497757847533632,
+   "residue": [
+    ".github/workflows/ci-host-tests.yml: x1 # RF HANDOFF GATE (2026-11-30). The operator's constraint: no laid-out",
+    ".github/workflows/ci-host-tests.yml: x1 # work handed off to purchased modules.",
+    ".github/workflows/ci-host-tests.yml: x1 # This runs in pcb-pipeline and not in the `test` workflow because the",
+    ".github/workflows/ci-host-tests.yml: x1 # pcbnew. In the `test` job it correctly REFUSED (\"No module named 'pc",
+    ".github/workflows/ci-host-tests.yml: x1 # the right behaviour and also the reason it cannot live there. A gate",
+    ".github/workflows/ci-host-tests.yml: x1 # that cannot run it will either refuse forever or be silenced; both a",
+    ".github/workflows/ci-host-tests.yml: x1 # putting it where KiCad exists.",
+    ".github/workflows/ci-host-tests.yml: x1 # Two steps: the real board must PASS, and the control must FAIL. A gr",
+    ".github/workflows/ci-host-tests.yml: x1 # proves nothing -- that is the lesson the repo already wrote down as ",
+    ".github/workflows/ci-host-tests.yml: x1 - name: RF handoff gate (blocking)"
+   ],
+   "residue_count": 208,
+   "ratio": 0.9399103139013453,
    "created": "2026-12-05",
    "title": "consolidation: pr/base-routed -> master"
-  },
-  {
-   "n": 710,
-   "sha": "86a87d5117",
-   "behind": 106,
-   "files": 9,
-   "differing": 1,
-   "landed": false,
-   "added": 299,
-   "on_target": 299,
-   "oversized": [],
-   "ratio": 1.0,
-   "created": "2026-12-05",
-   "title": "consolidation: pr/bridge-core-parity -> master"
   },
   {
    "n": 714,
@@ -27732,9 +28893,22 @@
    "differing": 4,
    "landed": false,
    "added": 147,
-   "on_target": 47,
+   "on_target": 46,
    "oversized": [],
-   "ratio": 0.3197278911564626,
+   "residue": [
+    ".github/workflows/ci-host-tests.yml: x1 # kicad does NOT depend on kicad-symbols, and --no-install-recommends ",
+    ".github/workflows/ci-host-tests.yml: x1 # build_flight_sch.py reads /usr/share/kicad/symbols/*.kicad_sym direc",
+    ".github/workflows/ci-host-tests.yml: x1 # this package it dies with FileNotFoundError: '/usr/share/kicad/symbo",
+    ".github/workflows/ci-host-tests.yml: x1 # -- which surfaced only as \"GATE 6: generator exit 1/1\" until the gat",
+    ".github/workflows/ci-host-tests.yml: x1 # print the generator's stderr. Measured 2026-11-30 in run 46340113838",
+    ".github/workflows/ci-host-tests.yml: x1 # Symbols only: ~10 MB. NOT kicad-packages3d, which is 4.6 GB and whic",
+    ".github/workflows/ci-host-tests.yml: x1 - name: Install KiCad symbol libraries (the generator reads them direc",
+    ".github/workflows/ci-host-tests.yml: x1 sudo apt-get install -y --no-install-recommends kicad-symbols",
+    ".github/workflows/ci-host-tests.yml: x1 test -f /usr/share/kicad/symbols/Mechanical.kicad_sym \\",
+    ".github/workflows/ci-host-tests.yml: x1 || { echo \"FAIL: kicad-symbols installed but Mechanical.kicad_sym is a"
+   ],
+   "residue_count": 101,
+   "ratio": 0.3129251700680272,
    "created": "2026-12-05",
    "title": "consolidation: pr/erc-wiring-clean -> master"
   },
@@ -27746,9 +28920,22 @@
    "differing": 1,
    "landed": false,
    "added": 328,
-   "on_target": 316,
+   "on_target": 315,
    "oversized": [],
-   "ratio": 0.9634146341463414,
+   "residue": [
+    "docs/business-model-measurement-escrow.md: x1 (default **14 days**); at expiry the key material is published and the",
+    "docs/business-model-measurement-escrow.md: x1 \"release_after\": \"<t + 14d>\", \"k\": 3, \"n\": 5, \"shard_custodians\": [...",
+    "docs/business-model-measurement-escrow.md: x1 **[D] 14 days is chosen, not arbitrary:** it is long enough to be wort",
+    "docs/business-model-measurement-escrow.md: x1 model assimilation cycle (operational value decays fast), and short en",
+    "docs/business-model-measurement-escrow.md: x1 still has research and validation value. It also keeps the commitment ",
+    "docs/business-model-measurement-escrow.md: x1 buyer can plausibly plan around it.",
+    "docs/business-model-measurement-escrow.md: x1 **[D] The reason this model can exist at all:** there is **no airtime ",
+    "docs/business-model-measurement-escrow.md: x1 for Iridium or their own satellite capacity; a licence-exempt ISM flee",
+    "docs/business-model-measurement-escrow.md: x1 cheap-fleet data pool is even conceivable.",
+    "docs/business-model-measurement-escrow.md: x1 | Commercial | 14-day exclusive window, real-time API | \u20ac2,500\u201310,000/"
+   ],
+   "residue_count": 13,
+   "ratio": 0.9603658536585366,
    "created": "2026-12-05",
    "title": "consolidation: pr/escrow-and-law -> master"
   },
@@ -27762,6 +28949,19 @@
    "added": 10,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 # PRINT WHY. The gate used to return only an exit code, so a failing g",
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 # produced \"build exit=1/1\" and nothing else -- the cause was invisibl",
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 # had to be guessed at. A gate that reports a number instead of a reas",
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 # every diagnosis an inference. Measured 2026-11-30: this cost a wrong",
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 # (\"Python 3.14\") that reproduced as rc=0 locally on 3.14.7.",
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 print(\"   GENERATOR FAILED rc=%d\" % r.returncode)",
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 for line in (r.stderr or \"\").strip().splitlines()[-12:]:",
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 print(\"      %s\" % line[:200])",
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 for line in (r.stdout or \"\").strip().splitlines()[-4:]:",
+    "tracker/hardware/schematics/flight_board/check_sch_gates.py: x1 print(\"      out: %s\" % line[:200])"
+   ],
+   "residue_count": 10,
    "ratio": 0.0,
    "created": "2026-12-05",
    "title": "consolidation: pr/fix-gate6-diagnose -> master"
@@ -27776,6 +28976,19 @@
    "added": 148,
    "on_target": 123,
    "oversized": [],
+   "residue": [
+    "docs/analysis/radio-site-reduction.md: x1 plan), ADR-029 \u00a74 (pin budget), ADR-089 (MCU).",
+    "docs/analysis/radio-site-reduction.md: x1 5. **But \"only the essential parts\" would also delete the thing that m",
+    "docs/analysis/radio-site-reduction.md: x1 node.** See \u00a73: `U_LORA1280` is 2.719 cm\u00b2 and is the 433 MHz path. Del",
+    "docs/analysis/radio-site-reduction.md: x1 and much larger decision than deleting `U_C`.",
+    "docs/analysis/radio-site-reduction.md: x1 **Recommendation: delete the `U_C` site (footprint only). Do NOT delet",
+    "docs/analysis/radio-site-reduction.md: x1 pass.** The first is a pure win \u2014 3.176 cm\u00b2, 6 ERC errors, zero parts.",
+    "docs/analysis/radio-site-reduction.md: x1 | site | part | footprint | courtyard | pads | role |",
+    "docs/analysis/radio-site-reduction.md: x1 | `U3` | `LR2021_BARE` | 21.8 \u00d7 15.6 mm | **3.176 cm\u00b2** | 18 | small L",
+    "docs/analysis/radio-site-reduction.md: x1 | `U_C` | `LR2021_BARE` | 21.8 \u00d7 15.6 mm | **3.176 cm\u00b2** | 18 | small ",
+    "docs/analysis/radio-site-reduction.md: x1 | `U2` | `F33_2G4` | 39.69 \u00d7 21.69 mm | **8.547 cm\u00b2** | 18 | big F33 +"
+   ],
+   "residue_count": 25,
    "ratio": 0.831081081081081,
    "created": "2026-12-05",
    "title": "consolidation: pr/radio-reduction -> master"
@@ -27790,6 +29003,19 @@
    "added": 256,
    "on_target": 98,
    "oversized": [],
+   "residue": [
+    "docs/analysis/check_footprint_matches_part.py: x1 def load_footprint_by_text(mod_path):",
+    "docs/analysis/check_footprint_matches_part.py: x1 \"\"\"Parse a .kicad_mod as text - no pcbnew needed.",
+    "docs/analysis/check_footprint_matches_part.py: x1 Why this exists: CI has no pcbnew, so load_footprint() returns None an",
+    "docs/analysis/check_footprint_matches_part.py: x1 gate FAILED with \"footprint could not be loaded\". That is the wrong ve",
+    "docs/analysis/check_footprint_matches_part.py: x1 an unrunnable check must REFUSE (exit 2), and on a host that can read ",
+    "docs/analysis/check_footprint_matches_part.py: x1 as text there is no reason to refuse at all. A .kicad_mod is S-express",
+    "docs/analysis/check_footprint_matches_part.py: x1 text; pad positions, sizes, drills and the courtyard are all parseable",
+    "docs/analysis/check_footprint_matches_part.py: x1 Returns the same dict shape as load_footprint(), or None if unparseabl",
+    "docs/analysis/check_footprint_matches_part.py: x1 txt = open(mod_path, encoding=\"utf-8\", errors=\"replace\").read()",
+    "docs/analysis/check_footprint_matches_part.py: x1 for m in re.finditer(r'\\(pad\\s+\"[^\"]*\"\\s+\\w+\\s+[\\w_]+\\s*(.*?)\\(layers'"
+   ],
+   "residue_count": 206,
    "ratio": 0.3828125,
    "created": "2026-12-05",
    "title": "consolidation: pr/resolve-land-pitch -> master"
@@ -27804,6 +29030,19 @@
    "added": 96,
    "on_target": 69,
    "oversized": [],
+   "residue": [
+    "AGENTS.md: x1 ### Rule 8: A gate that discards its subprocess's stderr is not a diag",
+    "AGENTS.md: x1 When a gate runs a tool and the tool fails, **print the tool's own err",
+    "AGENTS.md: x1 check that reports `rc=1` and nothing else turns every diagnosis into ",
+    "AGENTS.md: x1 and inference is how a wrong cause gets committed to.",
+    "AGENTS.md: x1 Measured 2026-11-30, GATE 6 of `check_sch_gates.py` reported `build ex",
+    "AGENTS.md: x1 root causes were asserted from that single integer. **Two were wrong:*",
+    "AGENTS.md: x1 | asserted cause | verdict |",
+    "AGENTS.md: x1 | \"the generator fails on Python 3.14\" | **wrong** \u2014 rc=0 on 3.14.7, f",
+    "AGENTS.md: x1 | \"pinning the job to `ubuntu-24.04` fixes it\" | **wrong and harmful**",
+    "AGENTS.md: x1 | `FileNotFoundError: /usr/share/kicad/symbols/Mechanical.kicad_sym` |"
+   ],
+   "residue_count": 27,
    "ratio": 0.71875,
    "created": "2026-12-05",
    "title": "consolidation: pr/rule8-and-s3 -> master"
@@ -27816,12 +29055,25 @@
    "differing": 88,
    "landed": false,
    "added": 43830,
-   "on_target": 40302,
+   "on_target": 40241,
    "oversized": [
     "docs/assets/lr2021/CE-RED_Certification/G-NiceRF LoRa Wireless Module LoRa2021-868  CE-RED/8427EU011624E G-NiceRF LoRa Wireless Module Test report_EN 301 489.pdf",
     "docs/assets/lr2021/LoRa2021-assets-2.zip"
    ],
-   "ratio": 0.9195071868583162,
+   "residue": [
+    ".github/workflows/test.yml: x1 run: pip install pytest pyserial",
+    ".github/workflows/test.yml: x1 - name: Run all tests",
+    ".github/workflows/test.yml: x1 run: python -m pytest tests/ -v --tb=short",
+    ".gitignore: x1 **/managed_components/",
+    ".gitignore: x1 # hermes-orchestration handover (not committed)",
+    ".gitignore: x1 # Generated/build artifacts",
+    "AGENTS.md: x1 ESP32-C3 + NiceRF LoRa2021 (Semtech LR2021 Gen 4) pico balloon tracker",
+    "AGENTS.md: x1 1. **Tracker** (`tracker/`): Single balloon telemetry, position report",
+    "AGENTS.md: x1 2. **Mesh Stack** (`mesh-stack/`): Multi-balloon relay network for int",
+    "AGENTS.md: x1 - The custom LR2021 driver in `tracker/firmware/components/lr2021/` is"
+   ],
+   "residue_count": 3488,
+   "ratio": 0.9181154460415241,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-feat-rp2040-flrc-rx-20261128 -> master"
   },
@@ -27833,12 +29085,25 @@
    "differing": 88,
    "landed": false,
    "added": 43830,
-   "on_target": 40302,
+   "on_target": 40241,
    "oversized": [
     "docs/assets/lr2021/CE-RED_Certification/G-NiceRF LoRa Wireless Module LoRa2021-868  CE-RED/8427EU011624E G-NiceRF LoRa Wireless Module Test report_EN 301 489.pdf",
     "docs/assets/lr2021/LoRa2021-assets-2.zip"
    ],
-   "ratio": 0.9195071868583162,
+   "residue": [
+    ".github/workflows/test.yml: x1 run: pip install pytest pyserial",
+    ".github/workflows/test.yml: x1 - name: Run all tests",
+    ".github/workflows/test.yml: x1 run: python -m pytest tests/ -v --tb=short",
+    ".gitignore: x1 **/managed_components/",
+    ".gitignore: x1 # hermes-orchestration handover (not committed)",
+    ".gitignore: x1 # Generated/build artifacts",
+    "AGENTS.md: x1 ESP32-C3 + NiceRF LoRa2021 (Semtech LR2021 Gen 4) pico balloon tracker",
+    "AGENTS.md: x1 1. **Tracker** (`tracker/`): Single balloon telemetry, position report",
+    "AGENTS.md: x1 2. **Mesh Stack** (`mesh-stack/`): Multi-balloon relay network for int",
+    "AGENTS.md: x1 - The custom LR2021 driver in `tracker/firmware/components/lr2021/` is"
+   ],
+   "residue_count": 3488,
+   "ratio": 0.9181154460415241,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-feat-rp2040-flrc-rx-redacted-20261128 -> m"
   },
@@ -27850,7 +29115,7 @@
    "differing": 446,
    "landed": false,
    "added": 62215,
-   "on_target": 59320,
+   "on_target": 59316,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -32799,7 +34064,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9534678132283212,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2668,
+   "ratio": 0.9534035200514346,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-t_c4c43d76-giftwrap-det-20261128 -> master"
   },
@@ -32811,7 +34089,7 @@
    "differing": 445,
    "landed": false,
    "added": 62215,
-   "on_target": 59322,
+   "on_target": 59318,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -37760,7 +39038,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9534999598167645,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2666,
+   "ratio": 0.9534356666398779,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-t_c4c43d76-giftwrap-det-clean-20261128 -> "
   },
@@ -37772,7 +39063,7 @@
    "differing": 446,
    "landed": false,
    "added": 62215,
-   "on_target": 59320,
+   "on_target": 59316,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -42717,7 +44008,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9534678132283212,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2668,
+   "ratio": 0.9534035200514346,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-t_f623b10c-verify-20261128 -> master"
   },
@@ -42729,7 +44033,7 @@
    "differing": 445,
    "landed": false,
    "added": 62215,
-   "on_target": 59322,
+   "on_target": 59318,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -47674,7 +48978,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9534999598167645,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2666,
+   "ratio": 0.9534356666398779,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-t_f623b10c-verify-clean-20261128 -> master"
   },
@@ -47686,7 +49003,7 @@
    "differing": 430,
    "landed": false,
    "added": 62491,
-   "on_target": 59320,
+   "on_target": 59316,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -52521,7 +53838,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9492566929637868,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2940,
+   "ratio": 0.9491926837464595,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-t_1e462ff7-20261128 -> master"
   },
@@ -52533,7 +53863,7 @@
    "differing": 429,
    "landed": false,
    "added": 62491,
-   "on_target": 59322,
+   "on_target": 59318,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -57368,7 +58698,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9492886975724504,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2938,
+   "ratio": 0.9492246883551232,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-t_1e462ff7-clean-20261128 -> master"
   },
@@ -57380,7 +58723,7 @@
    "differing": 449,
    "landed": false,
    "added": 62262,
-   "on_target": 59320,
+   "on_target": 59316,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -62329,7 +63672,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9527480646301114,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2715,
+   "ratio": 0.9526838199865086,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-t_120db4f6-relayfailover-20261128 -> maste"
   },
@@ -62341,7 +63697,7 @@
    "differing": 448,
    "landed": false,
    "added": 62262,
-   "on_target": 59322,
+   "on_target": 59318,
    "oversized": [
     "captures/e28-rf-liveness-20260924T064830Z.json",
     "data/power-sweep-20260723.csv",
@@ -67290,7 +68646,20 @@
     "v3-regression-20260823-135828.csv",
     "v_c3_flight-erc.rpt"
    ],
-   "ratio": 0.9527801869519129,
+   "residue": [
+    ".githooks/pre-commit: x1 # pre-commit: block commits containing secret patterns.",
+    ".githooks/pre-commit: x1 # REWRITTEN 2026-10-08. The previous version ran `git diff --cached --",
+    ".githooks/pre-commit: x1 # inside a per-file x per-pattern loop, i.e. (N_files x N_patterns) su",
+    ".githooks/pre-commit: x1 # spawns. On a 128-file merge that exceeded 9 MINUTES and had to be ki",
+    ".githooks/pre-commit: x1 # a merge commit reverting a branch is routinely 100+ files, so this f",
+    ".githooks/pre-commit: x1 # exactly when it mattered most. It also blocked the merge train outri",
+    ".githooks/pre-commit: x1 # This version runs ONE grep per file (with all patterns via -f), whic",
+    ".githooks/pre-commit: x1 # factor of N_patterns cheaper, and scans only ADDED lines (`^+`), so ",
+    ".githooks/pre-commit: x1 # a secret is no longer misreported as adding one. Detection is equiva",
+    ".githooks/pre-commit: x1 # stricter; cost is O(N_files) instead of O(N_files x N_patterns)."
+   ],
+   "residue_count": 2713,
+   "ratio": 0.95271594230831,
    "created": "2026-12-05",
    "title": "consolidation: salvage/dq05-t_120db4f6-relayfailover-clean-20261128 ->"
   },
@@ -67304,6 +68673,19 @@
    "added": 65,
    "on_target": 1,
    "oversized": [],
+   "residue": [
+    "docs/lr2021-spi-protocol-reference.md: x1 - blocks_to_calibrate is a bitfield (datasheet Rev 2.1 Table 6-28):",
+    "docs/lr2021-spi-protocol-reference.md: x1 bit7 rfu | bit6 PA_OFF | bit5 MU | bit4 rfu | bit3 AAF | bit2 PLL | bi",
+    "docs/lr2021-spi-protocol-reference.md: x1 - All DEFINED bits = 0x6F. 0x7F additionally sets rfu bit 4, which is ",
+    "docs/lr2021-spi-protocol-reference.md: x1 ExpressLRS ships (LR2021.cpp:147) and what this repo's own E80 bench r",
+    "docs/lr2021-spi-protocol-reference.md: x1 on the same silicon (firmware/e80-stm32-bench/src/radio_bench.c:266).",
+    "docs/lr2021-spi-protocol-reference.md: x1 - 0x5F is NOT \"all defined bits\": it CLEARS bit 5 (MU) and sets rfu bi",
+    "docs/lr2021-spi-protocol-reference.md: x1 The earlier \"0x5F, bit 5 undefined\" note was inverted \u2014 see RFA-1a /",
+    "docs/lr2021-spi-protocol-reference.md: x1 docs/RFA-LEARNINGS-2026-10-13.md.",
+    "docs/lr2021-spi-protocol-reference.md: x1 - `{0x01, 0x22, 0x7F}`  (was `{0x01, 0x22, 0x5F}`)",
+    "docs/lr2021-spi-protocol-reference.md: x1 | CALIBRATE | 0x7F (all defined + rfu4, as ELRS) | 0x6F (defined bits "
+   ],
+   "residue_count": 77,
    "ratio": 0.015384615384615385,
    "created": "2026-12-11",
    "title": "RFA-1a: land ELRS-aligned LR2021 init deltas \u2014 CALIBRATE 0x5F->0x7F, s"
@@ -67316,9 +68698,22 @@
    "differing": 9,
    "landed": false,
    "added": 689,
-   "on_target": 337,
+   "on_target": 334,
    "oversized": [],
-   "ratio": 0.48911465892597966,
+   "residue": [
+    ".githooks/pre-commit: x1 # PAD EXISTENCE (2026-12-11). A netlist node may name a pad the footpr",
+    ".githooks/pre-commit: x1 # v2 base station this was `ETH_REFCLK` on U_MCU pad 43 (the ESP32-S3 ",
+    ".githooks/pre-commit: x1 # two radios' lib_id resolved to no declared library at all -- neither",
+    ".githooks/pre-commit: x1 # because a pad with no net and a net with no pad are both invisible t",
+    ".githooks/pre-commit: x1 # WHY IT IS HERE AND NOT ONLY IN pre-commit-board-gates.py: this file ",
+    ".githooks/pre-commit: x1 # points at, and it never called that script. A gate wired only into a",
+    ".githooks/pre-commit: x1 # gate nobody runs. Both halves are exercised by tests/test_netlist_pa",
+    ".githooks/pre-commit: x1 # `git commit` control.",
+    ".githooks/pre-commit: x1 PAD_GATE=\"$ROOT/scripts/git-hooks/pre-commit-netlist-pads.py\"",
+    ".githooks/pre-commit: x1 if [ ! -f \"$PAD_GATE\" ]; then"
+   ],
+   "residue_count": 372,
+   "ratio": 0.4847605224963715,
    "created": "2026-12-11",
    "title": "fix(netlist): remove phantom ETH_REFCLK and make the LoRa2021 footprin"
   },
@@ -67332,6 +68727,19 @@
    "added": 760,
    "on_target": 0,
    "oversized": [],
+   "residue": [
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 # Board mass reduction \u2014 measured audit, v10 carrier",
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 Method: `tracker/hardware/tmp_probes/board_mass_audit.py <board>`, rea",
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 under `/usr/bin/python3`. Every number below is produced by that comma",
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 /usr/bin/python3 tracker/hardware/tmp_probes/board_mass_audit.py track",
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 Constants stated rather than assumed: FR4 `1.85 g/cm\u00b3`, copper `8.96 g",
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 `35 \u00b5m` on every layer. **Inner-layer copper may be 17.5 \u00b5m** \u2014 the bo",
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 declare it, so every copper figure here is an upper bound. Copper area",
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 `GetFilledArea()` of real zones plus real track length \u00d7 width, not fr",
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 ## 1. The 27.05 g figure, decomposed",
+    "docs/analysis/base-v2-pinmap-fix/board-mass-audit.md: x1 | quantity | value | source |"
+   ],
+   "residue_count": 748,
    "ratio": 0.0,
    "created": "2026-12-11",
    "title": "board mass audit: measured, not illustrative \u2014 21.77 g bare board, thi"
