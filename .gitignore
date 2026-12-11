@@ -1,0 +1,4 @@
+# Generated
+__pycache__/
+*.pyc
+disposition.json
