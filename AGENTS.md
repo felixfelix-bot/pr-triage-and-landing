@@ -24,7 +24,29 @@ this work. It exists because the same mistakes get made repeatedly:
 Never read a diff first. Compute, from git objects, what of it already exists at
 the destination. Only PRs that survive that filter deserve reading.
 
-The measurement that does most of the work:
+**Ask the cheapest decisive question first: is this commit already merged?**
+
+```
+git patch-id --stable < <(git show <pr-head> --format=)     # the PR's diff
+# then look for that patch-id among the target's recent commits
+```
+
+This is strictly stronger than comparing lines. If the PR's exact diff is
+already a commit on the target — squashed, reworded, or as-is — the PR cannot
+hold unique work, whatever a line comparison says. Text comparison fails on
+*superseded* files: it reports lines as "missing" when they are simply the older
+revision of a line the target has since improved, which makes a dead PR look
+like fresh work.
+
+Measured: one PR looked like **110 lines of new work** by every text measure; its
+patch-id was already on the target. On the same backlog, **26 of 118 open PRs**
+were already merged this way, including three that were duplicates of one another
+(one commit, three PRs).
+
+Only when patch-id and ancestry both say "not merged" is the line measurement
+worth running.
+
+The measurement that does the rest of the work:
 
 ```
 # fraction of a PR's substantive added lines that are already on the target
@@ -44,7 +66,17 @@ able to round a residue away.
 
 ## Three tiers, three different tools
 
-Do not treat a backlog as one list.
+Do not treat a backlog as one list. Ask in this order, stopping at the first
+decisive answer:
+
+| # | Question | Evidence | Action |
+|---|---|---|---|
+| 1 | Is the commit already on the target? | `git patch-id`, ancestry | **close**, nothing to extract |
+| 2 | Is every added line already there, with no deletion unapplied? | multiset equality per path | **close** with proof |
+| 3 | Is the absent residue *newer* than the target, or older? | `stale-residue.py` similarity | older → **close**; newer → extract |
+| 4 | How much is genuinely new? | ratio of present to added | B/C/D → review or extract |
+
+Only steps 4 for PRs that reach it deserves a human reading a diff.
 
 | Tier | Signal | Correct action |
 |---|---|---|
@@ -238,8 +270,11 @@ A PR is finished when **one** of these is true, and the evidence is in the PR:
 | `docs/periodic-runner.md` | Cron/watchdog design and pitfalls |
 | `docs/testing-resources.md` | How to declare lab/hardware for the agent |
 | `docs/failure-catalogue.md` | Every mistake made building this, and its check |
+| `scripts/commit-identity.py` | patch-id / ancestry check — run this FIRST |
+| `scripts/close-by-commit-identity.py` | Close PRs whose commit is already merged |
 | `scripts/disposition.py` | Compute buckets for every open PR |
 | `scripts/close-superseded.py` | Close the provably-landed ones, with proof |
+| `scripts/stale-residue.py` | Classify residue as stale (superseded) or new |
 
 ## Licence
 
