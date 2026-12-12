@@ -68,6 +68,19 @@ def main():
         nums = [r["n"] for r in d["rows"] if not r.get("landed")]
 
     print(f"{args.repo}  target {target[:10]}  indexing last {args.depth} commits...")
+    # A too-shallow index answers "not merged" about commits it never looked at.
+    # Measured: depth 1200 reported 4 already-merged PRs as not-merged; depth
+    # 2000 found 9. So the depth is reported on every line that depends on it,
+    # and reaching the end of the walked range is called out as a warning.
+    rc, total = run("git", "-C", wt, "rev-list", "--count", target)
+    total_n = int(total.strip()) if rc == 0 else 0
+    if args.depth < total_n:
+        print(f"WARNING: target has {total_n} commits; index covers only the "
+              f"newest {args.depth}. A 'NOT MERGED' verdict below is NOT "
+              f"conclusive for older commits. Re-run with --depth {total_n} "
+              f"before closing anything.")
+    else:
+        print(f"index covers the whole history ({total_n} commits)")
     # one pass: build target patch-id index
     rc, log = run("git", "-C", wt, "log", target, f"-{args.depth}",
                   "--format=%H")
