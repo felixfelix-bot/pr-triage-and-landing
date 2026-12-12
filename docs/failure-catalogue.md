@@ -288,9 +288,41 @@ extract a line without asking what the target says in its place.
 
 ---
 
+## 17. Treated a shared tip commit as a shared PR
+
+**What happened.** Four PRs (#732/#734/#736/#738) reported the same tip
+patch-id `2a91b1238f`, and I concluded they were duplicates and that three should
+be closed. **That was wrong.** A single credential-scrub commit had been applied
+to all four salvage branches, so they share a tip while carrying completely
+different content:
+
+| PR | files changed | insertions | branch-diff patch-id |
+|---|---|---|---|
+| #732 | 5 082 | 3 974 542 | `225c02556451` |
+| #734 | 5 078 | 3 972 725 | `8007f7873125` |
+| #736 | 4 970 | 3 942 317 | `5bc32d48d99b` |
+| #738 | 5 082 | 3 974 379 | `137139f79c71` |
+
+None contains another (`merge-base --is-ancestor` false). Closing three would
+have destroyed roughly 4 million lines of work across unrelated salvage branches.
+
+**Root cause.** `git show <ref> | git patch-id` answers *"was this commit
+applied?"* — a question about one commit. It says nothing about *"is this branch
+the same branch?"*. Using it for deduplication substitutes one question for
+another that happens to share a word.
+
+**Check.** Compare the **full branch diff**: `git diff <target>...<ref> | git
+patch-id --stable`. Group on that, never on the tip. If tip commits match but
+branch diffs differ, print "not duplicates, keeping all" — do not proceed.
+
+**Reusable rule.** "Same commit" ≠ "same PR". Before closing anything as a
+duplicate, prove the *content* is the same, not just the last step.
+
+---
+
 ## The meta-lesson
 
-Twelve of these fifteen are the same defect in different clothes: **a component
+Fourteen of these seventeen are the same defect in different clothes: **a component
 reporting success about something it did not verify.** Clean merge, complete
 ledger, empty backlog, passing gate, verified claim, correct ratio.
 
