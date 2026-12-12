@@ -13,6 +13,7 @@ import argparse
 import re
 import subprocess
 import sys
+import time
 
 MERGED_RE = re.compile(r"^#(\d+)\s+MERGED AS ([0-9a-f]{7,40})")
 
@@ -77,12 +78,18 @@ def main():
         if rc != 0:
             print(f"  COMMENT FAILED #{n}: {out[:120]} — NOT closing")
             continue
-        rc2, _ = run("gh", "pr", "close", str(n), "--repo", args.repo)
+        rc2, err2 = run("gh", "pr", "close", str(n), "--repo", args.repo)
+        if rc2 != 0:
+            # Retry once: a transient 502/502-level failure is not a refusal, and
+            # a PR left half-done (commented, still open) is worse than a retry.
+            time.sleep(2)
+            rc2, err2 = run("gh", "pr", "close", str(n), "--repo", args.repo)
         if rc2 == 0:
             closed.append(n)
             print(f"  CLOSED #{n} (merged as {sha[:10]})")
         else:
-            print(f"  COMMENT OK but CLOSE FAILED #{n}")
+            print(f"  COMMENT OK but CLOSE FAILED #{n} after retry: {err2[:120]}")
+            print(f"    -> still open; re-run this script to finish it")
 
     print(f"\nclosed {len(closed)}: {closed}")
 
