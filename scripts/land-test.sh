@@ -82,8 +82,12 @@ red=0
 for n in ${PRS//,/ }; do
   echo "----- PR #$n"
   git reset -q --hard "$BASE" || { echo "  RESET-FAIL"; red=$((red+1)); continue; }
-  # untracked build artefacts from a previous PR must not leak into this one
-  git clean -qfd -e .venv -e node_modules -e vendor 2>/dev/null
+  # untracked build artefacts from a previous PR must not leak into this one.
+  # The patterns are GLOBS on purpose: `-e .venv` left `.venv312` to be
+  # deleted, so with a venv named `.venv312` every PR after the first returned
+  # 127 (command not found) while the baseline was green. Measured 2026-12-12
+  # on PRTA: 8/8 "red" with an empty failure list, entirely self-inflicted.
+  git clean -qfd -e '.venv*' -e node_modules -e vendor -e __pycache__ 2>/dev/null
 
   if ! git merge -q --no-edit --no-ff "refs/pr/$n" -m "land-test #$n" >/tmp/land-$n.log 2>&1; then
     echo "  CONFLICT ($(grep -c '^CONFLICT' /tmp/land-$n.log) file(s)) — cannot be judged without a rebase:"
@@ -98,10 +102,25 @@ for n in ${PRS//,/ }; do
   bash -c "$GATE" >/tmp/gate-$n.log 2>&1
   rc=$?
   echo "  merged=$MERGED gate_rc=$rc"
+  # 126/127 mean the gate command could not be invoked at all — a broken
+  # environment, not a broken PR. Reporting it per-PR hides the real cause and
+  # invents a verdict; abort the run instead.
+  if [ $rc -eq 126 ] || [ $rc -eq 127 ]; then
+    echo "  ABORT: gate command not executable (rc=$rc). The baseline passed but a"
+    echo "  merge removed the tool — check that your exclusions preserve it"
+    echo "  (e.g. a venv named .venv312 against an exclusion of -e .venv)."
+    head -3 /tmp/gate-$n.log | sed 's/^/    /'
+    exit 2
+  fi
   if [ $rc -ne 0 ]; then
     echo "  RED — first failures:"
     grep -E '^(---|FAIL|Error|ERROR)|\.go:[0-9]+|E   |assert' /tmp/gate-$n.log \
       | head -8 | sed 's/^/    /'
+    # a red with no recognisable failure line means the output format defeated
+    # the classifier; point at the log rather than imply it is understood.
+    if ! grep -qE '^(---|FAIL|Error|ERROR)|\.go:[0-9]+|E   |assert' /tmp/gate-$n.log; then
+      echo "    (no failure line matched — unclassified; see /tmp/gate-$n.log)"
+    fi
     red=$((red+1)); continue
   fi
   # a gate that produced no recognisable signal is not a pass

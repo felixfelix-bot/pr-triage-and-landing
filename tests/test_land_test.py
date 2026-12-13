@@ -157,6 +157,57 @@ def test_gate_that_cannot_report_on_the_base_is_a_baseline_failure(tmp_path):
     assert "----- PR #1" not in r.stdout
 
 
+def commit_gate(repo, body):
+    """A gate script must be COMMITTED — land-test cleans untracked files
+    between merges (correctly), so an untracked gate would delete itself."""
+    (repo / "gate.sh").write_text(body)
+    (repo / "gate.sh").chmod(0o755)
+    git(repo, "add", "gate.sh")
+    git(repo, "commit", "-q", "-m", "test gate")
+    head = git(repo, "rev-parse", "HEAD").stdout.strip()
+    # rebase the PR refs onto this new commit so they still merge cleanly
+    for n in ("1", "2"):
+        git(repo, "update-ref", f"refs/pr/{n}", f"refs/pr/{n}^{{commit}}")
+    return head
+
+
+def test_gate_command_losing_its_tool_aborts_instead_of_blaming_prs(tmp_path):
+    """rc 126/127 is a broken environment, not a red PR.
+
+    Measured: `git clean -e .venv` deleted a venv named `.venv312`, so every
+    PR after the baseline returned 127 (command not found) and the run
+    reported 8/8 red with an empty failure list.
+
+    The gate must be green on the target and only lose its tool after the
+    merge — otherwise the baseline check (correctly) stops the run first, and
+    the per-PR abort path would never be exercised.
+    """
+    repo = setup_repo(tmp_path)
+    commit_gate(repo,
+        "#!/bin/sh\n"
+        "# green on the bare target, reports 'tool missing' (127) once PR 1 merges\n"
+        "if [ -f added.txt ]; then echo 'sh: 1: tool-not-installed: not found'; exit 127; fi\n"
+        "echo 'ok 1 passed'\n")
+    r = run_script(repo, "1", gate="sh gate.sh")
+    assert r.returncode == 2, r.stdout
+    assert "ABORT" in r.stdout
+    assert "not executable" in r.stdout
+    # the PR that tripped it is not reported as RED — the run stops
+    assert "  RED" not in r.stdout
+
+
+def test_red_with_unrecognised_output_says_so(tmp_path):
+    """A failure the classifier cannot parse must not look understood."""
+    repo = setup_repo(tmp_path)
+    commit_gate(repo,
+        "#!/bin/sh\n"
+        "if [ -f added.txt ]; then echo 'something entirely unexpected'; exit 3; fi\n"
+        "echo 'ok 1 passed'\n")
+    r = run_script(repo, "1", gate="sh gate.sh")
+    assert r.returncode == 1, r.stdout
+    assert "unclassified" in r.stdout
+
+
 def test_worktree_is_restored_to_the_target_afterwards(tmp_path):
     repo = setup_repo(tmp_path)
     run_script(repo, "1,2")
