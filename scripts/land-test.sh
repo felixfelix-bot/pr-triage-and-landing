@@ -38,6 +38,37 @@ git rev-parse --verify --quiet "$TARGET" >/dev/null || {
 BASE=$(git rev-parse "$TARGET")
 echo "target=$TARGET base=$(git rev-parse --short "$BASE")"
 
+# BASELINE FIRST. A gate whose environment is wrong fails on the UNMODIFIED
+# target exactly as it fails on every PR — and a run that reports 7/7 red
+# because the host lacks a tag or a port is worse than no run: it manufactures
+# a red verdict for work nobody tested.
+#
+# Measured twice on 2026-12-12:
+#   * module-basic-go: gate ran `go test ./...` without `-tags testenv`, so the
+#     root package tried to bind :2121, which the host already held. All 7 PRs
+#     "red" in 0.01s. With the repo's own flags the base is green (41.5s).
+#   * PRTA: host python is 3.11, the repo needs 3.12 — an f-string in
+#     lib/cloud_lab/worker/conwrt_deploy.py is a SyntaxError on 3.11. All 8
+#     "red" before any PR code executed.
+echo "== baseline gate on the target (must be green before any PR is judged)"
+git checkout -q --detach "$BASE" || { echo "cannot detach at $BASE" >&2; exit 2; }
+bash -c "$GATE" >/tmp/land-baseline.log 2>&1
+baseline_rc=$?
+if [ $baseline_rc -ne 0 ]; then
+  echo "  BASELINE RED (rc=$baseline_rc) — the gate does not pass on the untouched"
+  echo "  target, so no PR verdict below would be attributable to the PR."
+  echo "  Fix the environment/gate command first. First failures:"
+  grep -E '^(---|FAIL|Error|ERROR)|\.go:[0-9]+|E   |SyntaxError' /tmp/land-baseline.log \
+    | head -8 | sed 's/^/    /'
+  exit 2
+fi
+if ! grep -qE 'ok |PASS|passed|Success' /tmp/land-baseline.log; then
+  echo "  BASELINE VOID — gate exited 0 on the target but printed no test signal."
+  echo "  A 'green' PR measured this way is unverified. Choose a gate that reports."
+  exit 2
+fi
+echo "  baseline GREEN — every verdict below is attributable to its PR"
+
 # DETACH FIRST. On an attached HEAD, `git reset --hard` moves the caller's
 # branch ref and `git merge` commits onto it — so land-test would rewrite the
 # very branch it is supposed to be testing against. Measured: the worktree was

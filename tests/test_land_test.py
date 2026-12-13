@@ -124,9 +124,37 @@ def test_void_gate_is_not_a_pass(tmp_path):
     """Exit 0 with no test signal must not be reported as green."""
     repo = setup_repo(tmp_path)
     r = run_script(repo, "1", gate="true")
-    # `true` prints nothing — no ok/PASS/passed line
+    # `true` prints nothing — no ok/PASS/passed line. Caught by the baseline
+    # check now, before any PR is merged.
     assert "VOID" in r.stdout
-    assert r.returncode != 0
+    assert r.returncode == 2
+
+
+def test_broken_environment_never_produces_pr_verdicts(tmp_path):
+    """A gate that fails on the untouched target must not judge any PR.
+
+    This is the 7/7-red failure: a missing build tag or a wrong interpreter
+    makes every PR look broken and manufactures verdicts for code that was
+    never executed. The run must stop with exit 2 and name it a baseline
+    problem, not a PR problem.
+    """
+    repo = setup_repo(tmp_path)
+    run_script(repo, "1", gate="true")  # warm nothing; independent check below
+    r = run_script(repo, "1,2", gate="sh -c 'echo FAIL: env broken; exit 1'")
+    assert r.returncode == 2, r.stdout
+    assert "BASELINE RED" in r.stdout
+    # crucially: no PR was judged
+    assert "----- PR #1" not in r.stdout
+    assert "----- PR #2" not in r.stdout
+
+
+def test_gate_that_cannot_report_on_the_base_is_a_baseline_failure(tmp_path):
+    """Exit 0 everywhere but no `ok`/`PASS` line is VOID at the baseline too."""
+    repo = setup_repo(tmp_path)
+    r = run_script(repo, "1", gate="true")
+    assert r.returncode == 2
+    assert "BASELINE VOID" in r.stdout
+    assert "----- PR #1" not in r.stdout
 
 
 def test_worktree_is_restored_to_the_target_afterwards(tmp_path):

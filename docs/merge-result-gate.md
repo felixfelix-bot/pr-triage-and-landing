@@ -61,12 +61,28 @@ Exit 0 when every tested PR is green; 1 when any is red, conflicting or void;
 
 | Rule | What went wrong without it |
 |---|---|
+| **Baseline first** | A gate whose environment is wrong fails on the *untouched* target exactly as it fails on every PR. Measured twice in one session: `go test ./...` without the repo's `-tags testenv` made all 7 module PRs "red" in 0.01 s (the root package tried to bind `:2121`, held by another process; with the repo's own flags the base is green in 41.5 s), and running PRTA's suite under the host's Python 3.11 instead of the required 3.12 made all 8 "red" before any PR code executed. Both runs manufactured confident red verdicts for code that never ran. The script now tests the target first and exits 2 rather than judge a single PR. |
 | **Detach before merging** | On an attached HEAD, `git reset --hard` moves the caller's branch ref and `git merge` commits onto it — the tool rewrites the very branch it is testing. Caught by `test_worktree_is_restored_to_the_target_afterwards`, which failed on the first implementation. |
 | **A conflict is not a red test** | They need different actions: red means "read the diff", conflict means "rebase, then re-test". Reporting both as "failed" hides an unjudgeable PR among real failures. |
 | **Void is not green** | Exit 0 with no `ok`/`PASS`/`passed` line proves the command ran. A gate that produced no signal has verified nothing. |
 | **Clean between PRs** | Untracked artefacts from the previous merge leak into the next and produce a failure that belongs to nobody. |
 | **Report the merge SHA** | "Green" is meaningless without the tree it was measured on. The base moves; the SHA is what makes the claim recheckable. |
 | **Restore the worktree** | A triage run must not leave the tree on a merge result, or the next command operates on a tree nobody chose. |
+
+## The baseline check is not optional
+
+The first version of this tool had no baseline step, and produced two
+all-red runs that were entirely its own fault. The lesson generalises past this
+script:
+
+> **A harness that cannot distinguish "the code is broken" from "I am running it
+> wrongly" will report the second as the first, confidently, for every item in
+> the batch.**
+
+Any batch verdict needs a control. The control here is the unmodified target:
+if it is not green under the same command, the command is wrong — not the PRs.
+This is why `land-test.sh` refuses the whole run (exit 2) instead of reporting
+per-PR failures it cannot attribute.
 
 ## Where this sits in the pipeline
 
