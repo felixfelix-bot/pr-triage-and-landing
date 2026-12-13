@@ -115,3 +115,26 @@ collision, or a conflict. That distinction is what the author needs.
 - Hardware-only behaviour is out of scope. A green merge result says the tree
   builds and its automated tests pass; it says nothing about a router, a radio,
   or a power-pull.
+
+## A single red is not a verdict
+
+Measured the hard way: the first installer run reported `#167` red, and the same
+merge result passed on re-run. The gate it ran was flaky — a GitHub API rate
+limit, surfaced as "this release has no independent anchor". The harness was
+faithfully reporting what the gate said; the gate was wrong.
+
+Rules that follow:
+
+- **Re-run a red before concluding.** One red means *something* is wrong; it
+  does not say what. Two reds on the same merge SHA do.
+- **Report the merge SHA with the verdict.** It is what makes a re-run
+  comparable — same tree, second opinion.
+- **A flaky gate is a defect worth fixing, not a PR to block.**
+  `OpenTollGate/tollgate-installer#178` is that fix: the resolver now
+  distinguishes "the release publishes only same-origin data" from "I could not
+  reach the API to check", so a rate limit surfaces as *unverified* instead of
+  as a defect in the release.
+
+A harness that cannot tell "the code is broken" from "I could not verify it"
+will report the second as the first — the same class as the missing baseline,
+and it is the reason `land-test.sh` prints the SHA next to every verdict.
