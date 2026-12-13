@@ -69,11 +69,14 @@ docs/disposition.md        the measurement, with exact commands
 docs/extraction.md         preserving residue from a superseded PR
 docs/periodic-runner.md    cron/watchdog design and its pitfalls
 docs/testing-resources.md  making lab/emulator/hardware discoverable to an agent
+docs/merge-result-gate.md  the gate the measurements above do not perform
+docs/target-selection.md   which branch to measure against, and why origin is wrong
 docs/failure-catalogue.md  every mistake, and the check that catches it
 docs/fleet-testing-inventory.md tiered lab/VM/hardware inventory
 docs/measured-example.txt  a real 119-PR run, the numbers this method produced
 agent/SOUL.md              the agent's operating brief
 scripts/disposition.py     bucket every open PR (no LLM)
+scripts/land-test.sh       merge each PR into the target and run the gates on the result
 scripts/close-superseded.py close the provably-landed ones, with proof
 ```
 
@@ -93,8 +96,34 @@ Point `disposition.py` at any repo with a local clone:
 ./scripts/close-superseded.py out.json --worktree ~/repos/repo --apply
 ```
 
-Nothing is hard-coded to one organisation. The scripts resolve the default
-branch from `origin/HEAD` rather than assuming `main`.
+Then, before anyone merges, verify the merge result actually builds and passes:
+
+```bash
+./scripts/land-test.sh --worktree ~/repos/repo --target up/main \
+    --prs 150,151,152 --gate 'go build ./... && go test ./... -count=1'
+```
+
+## Choose the target branch deliberately
+
+`disposition.py` resolves the default branch from `origin/HEAD`. **When `origin`
+is your fork, that is the wrong tree** — measured on four repos, three were
+comparing against a stale fork branch, one by 178 commits, and every PR then
+looked like unique work. Name the canonical remote (`up`/`upstream`) and set
+`origin/HEAD` to it in the triage clone, or pass a worktree whose `origin` is
+the canonical repo:
+
+```bash
+git remote add up https://github.com/OWNER/REPO.git
+git fetch up main
+git remote set-head origin -a           # only when origin IS canonical
+git -C <worktree> rev-list --count up/main..origin/main   # 0 = safe to measure
+```
+
+See [`docs/target-selection.md`](docs/target-selection.md). A measurement tool
+that silently picks its own baseline is worse than no tool: its output carries
+false precision.
+
+Nothing is hard-coded to one organisation.
 
 ## Licence
 
