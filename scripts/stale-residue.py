@@ -25,7 +25,10 @@ from collections import Counter
 from difflib import SequenceMatcher
 
 # Above this many lines in the target file, skip the similarity comparison.
-MAX_COMPARE_LINES = 20000
+# 20k was still too slow: measured, stalled at 33/43 PRs for >5 min. A 1500-line
+# cap keeps the worst case under ~10s per file and classifies large files as
+# UNKNOWN instead of pretending the scan will finish.
+MAX_COMPARE_LINES = 1500
 
 
 def run(*a):

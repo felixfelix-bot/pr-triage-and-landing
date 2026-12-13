@@ -104,11 +104,21 @@ def main():
             print(f"#{n:<6} MERGED (head is an ancestor of target)")
             merged += 1
             continue
-        # 1. patch-id of the tip commit
-        pid = patch_id("-C", wt, "show", pr)
+        # 1. patch-id of the FULL BRANCH diff (aggregate, not tip commit).
+        # A multi-commit PR that was squash-merged will not match on its tip:
+        # PR193's aggregate diff == 3be7b6b6, PR207's == 01fc1a94. Both were
+        # reported NOT MERGED when we checked only the tip.
+        rc, diff = run("git", "-C", wt, "diff", f"{target}...{pr}")
+        pid = None
+        if rc == 0 and diff.strip():
+            p = subprocess.run("git patch-id --stable", shell=True,
+                               input=diff.encode(), capture_output=True)
+            if p.returncode == 0:
+                parts = p.stdout.decode("utf-8", "replace").split()
+                pid = parts[0] if parts else None
         hit = idx.get(pid) if pid else None
         if hit:
-            print(f"#{n:<6} MERGED AS {hit[:10]} (patch-id matches) -> close, "
+            print(f"#{n:<6} MERGED AS {hit[:10]} (full-branch patch-id matches) -> close, "
                   f"nothing to extract")
             merged += 1
             continue
