@@ -1,5 +1,56 @@
 # Closure containment report
 
+## Test-only follow-up: reachable read-only CLI coverage
+
+Verified local HEAD, remote feature branch and live PR #1 head were all
+`ffab627571f7102f953170606a87eb0323de490c` before edits; both exact-head
+containment checks were SUCCESS. This milestone changes only this report and
+`tests/test_closure_containment.py`; production scripts and safety guards are
+unchanged. No original scratch checkout, balloon PR, or live GitHub write path
+was exercised. No merges or write re-enablement; disposition remains DEFER.
+
+Added real-subprocess tests for `--app` refusal before input reads, missing
+inputs/required arguments, unknown options, invalid JSON/integer arguments,
+failed/closed PR state reads, empty candidate sets, limits, missing Git refs,
+absent/short content, unapplied deletion and distinct full-branch diffs. The
+recording offline gh executable now rejects every command other than pr view.
+The dedupe missing-ref case documents an existing read-only TypeError from
+slicing a None patch-id; it is not fixed or endorsed as correct behavior.
+No production helper was copied and no guard was bypassed. Test-first RED is
+not applicable to this characterization-only change: no new behavior was added.
+
+Verification: `python3 -m unittest discover -s tests -v` passed **13 tests**;
+`python3 tests/test_exact_landed.py` passed its **3 legacy copied-helper cases**
+(not production equivalence evidence); `git diff --check` passed. The same 13
+CLI tests passed again under Coverage.py 7.17.2 subprocess instrumentation.
+A fresh-context diff reviewer returned APPROVED; model-family independence
+was not verified, so this does not discharge the independent cross-family gate.
+
+Coverage denominator is the **complete three guarded CLI files**, not the whole
+repository. Statements: **182/216 (84.26%)**; branches: **70/94 (74.47%)**;
+combined: **252/310 (81.29%)**, up from 223/310 (71.94%). Per-file combined:
+close-by-commit-identity 54/75 (72.00%), close-superseded 102/122 (83.61%),
+dedupe-by-patch-id 96/113 (84.96%). The combined 80% target is met, not a
+per-file or branch-only 80% target. **Zero excluded lines**; no omit or partial
+branch exclusions were added. Dormant write blocks remain in the denominator
+and unexecuted: identity lines 82–98, superseded 115–124 and 128, dedupe
+111–121. Other uncovered lines: superseded 68 (malformed name-status record),
+dedupe 56 (patch-id subprocess failure). Missing branches also include all
+three module-import exits and superseded's absent-deletion outcome. Both
+outcomes of all three early apply guards remain covered.
+
+Reproduction configuration (outside repository):
+`~/.hermes/profiles/manager/cache/scratch/containment-followup.rc`; raw JSON:
+`containment-followup.json` in that directory. Config sets `branch=True`,
+`parallel=True`, `patch=subprocess`, source to this worktree's scripts,
+report include to the three complete CLIs and an empty `exclude_lines`.
+Commands: set `COVERAGE_RCFILE` to that config; `python3 -m coverage erase`;
+`python3 -m coverage run -m unittest discover -s tests -p test_closure_containment.py -v`;
+`python3 -m coverage combine`; `python3 -m coverage report -m`; `python3 -m coverage json`.
+The parent runner's no-data warning is expected: source is scripts, while
+combined child-process data records the actual CLIs. Hosted CI for this new
+milestone must be checked at its pushed SHA, not inferred from the previous head.
+
 ## Continuation: retraction and exact-head CI
 
 Fetched live PR #1: OPEN at `29f312be584961310266d4fe890879ed12f0d1b4`;
