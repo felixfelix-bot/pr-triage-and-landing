@@ -1,5 +1,9 @@
 # PR Triage & Landing
 
+> **BLOCKED: merge-result runner.** `scripts/land-test.sh` is disabled for safety
+> and always exits 2 without verification. This branch is containment, not a
+> usable verification runner. See [the containment notice](docs/merge-result-gate.md).
+
 A field-tested method for clearing a backlog of stale pull requests across many
 repositories: land what's real, close what's already done, and never lose the
 one line that mattered.
@@ -76,7 +80,7 @@ docs/fleet-testing-inventory.md tiered lab/VM/hardware inventory
 docs/measured-example.txt  a real 119-PR run, the numbers this method produced
 agent/SOUL.md              the agent's operating brief
 scripts/disposition.py     bucket every open PR (no LLM)
-scripts/land-test.sh       merge each PR into the target and run the gates on the result
+scripts/land-test.sh       DISABLED: unconditional safety refusal (exit 2)
 scripts/close-superseded.py close the provably-landed ones, with proof
 ```
 
@@ -96,12 +100,10 @@ Point `disposition.py` at any repo with a local clone:
 ./scripts/close-superseded.py out.json --worktree ~/repos/repo --apply
 ```
 
-Then, before anyone merges, verify the merge result actually builds and passes:
-
-```bash
-./scripts/land-test.sh --worktree ~/repos/repo --target up/main \
-    --prs 150,151,152 --gate 'go build ./... && go test ./... -count=1'
-```
+Merge-result verification remains necessary before landing, but this repository
+does not currently provide a usable runner. `land-test.sh` refuses every call;
+see [required redesign](docs/merge-result-gate.md). Do not use prior output as
+current readiness evidence.
 
 ## Choose the target branch deliberately
 
