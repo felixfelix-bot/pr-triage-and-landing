@@ -5,7 +5,8 @@ Stronger than line counting: if the PR's diff already exists on the target as a
 commit, the PR cannot hold unique work regardless of what a line comparison says
 about superseded files.
 
-Dry-run by default. --apply writes.
+SAFETY STOP: --apply is disabled pending independent full-PR audit.
+The historical claims below/above are untrusted; dry-run is heuristic only.
 
 Input: the output of commit-identity.py (lines containing 'MERGED AS <sha>').
 """
@@ -27,8 +28,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("identity_output")
     ap.add_argument("--repo", required=True)
-    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--apply", action="store_true",
+                    help="disabled pending independent full-PR audit")
     args = ap.parse_args()
+    if args.apply:
+        ap.error("--apply disabled pending an independent full-PR audit; "
+                 "historical matches are not proof of current PR equivalence")
+    print("WARNING: unaudited heuristic output only; not authorization to close PRs.")
 
     hits = []
     for line in open(args.identity_output):

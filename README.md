@@ -1,5 +1,24 @@
 # PR Triage & Landing
 
+## SAFETY STOP — closure automation disabled
+
+**All closure/dedupe scripts refuse `--apply` until an independent full-PR
+audit is complete. There is no override.** Default read-only/dry-run operation
+remains available, but its labels and proposed actions are untrusted heuristics,
+not permission to close a PR manually.
+
+Historical patch presence (including a matching tip or aggregate patch), line
+multisets, and similarity do **not** prove current complete PR equivalence.
+They can miss other commits, ordering, short lines, deletions, metadata, or later
+reverts. Previously published counts and closure claims require independent
+audit; they are not established facts or evidence that no work was lost.
+
+This warning supersedes all contrary safety claims, closure instructions,
+examples, and automation recommendations below and in the remaining documents.
+Do not resume closures on the strength of these scripts. Re-enabling writes
+requires a separately reviewed change after the independent full-PR audit.
+
+
 A field-tested method for clearing a backlog of stale pull requests across many
 repositories: land what's real, close what's already done, and never lose the
 one line that mattered.
