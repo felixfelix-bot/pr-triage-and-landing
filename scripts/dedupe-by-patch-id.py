@@ -7,7 +7,8 @@ be needed. Close the older ones, point at the survivor.
 Keep rule: the PR with the most recent commit date. Ties broken by the highest
 number (later submission). Never closes the survivor.
 
-Dry-run by default.
+SAFETY STOP: --apply is disabled pending independent full-PR audit.
+The historical claims below/above are untrusted; dry-run is heuristic only.
 
 Usage: dedupe-by-patch-id.py identity-output --repo OWNER/REPO [--apply]
 """
@@ -29,8 +30,13 @@ def main():
     ap.add_argument("identity_output")
     ap.add_argument("--repo", required=True)
     ap.add_argument("--worktree", required=True)
-    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--apply", action="store_true",
+                    help="disabled pending independent full-PR audit")
     args = ap.parse_args()
+    if args.apply:
+        ap.error("--apply disabled pending an independent full-PR audit; "
+                 "historical matches are not proof of current PR equivalence")
+    print("WARNING: unaudited heuristic output only; not authorization to close PRs.")
 
     # Resolve the target so we can compare FULL BRANCH diffs.
     rc, ref = run("git", "-C", args.worktree, "symbolic-ref",

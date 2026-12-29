@@ -5,7 +5,8 @@ Safety rules, in order:
   1. Only acts when EVERY substantive added line (>20 chars, trimmed) already
      exists verbatim in the target's copy of the same path. Exact equality —
      never a ratio that could round a residue to zero.
-  2. Dry-run by default. --apply is required to write anything.
+SAFETY STOP: --apply is disabled pending independent full-PR audit.
+The historical claims below/above are untrusted; dry-run is heuristic only.
   3. Each close states the counts, the target SHA, and how to dispute it.
   4. A PR that fails the check is SKIPPED and named, never closed.
 
@@ -29,9 +30,14 @@ def main():
     ap.add_argument("disposition", help="JSON from disposition.py")
     ap.add_argument("--repo")
     ap.add_argument("--worktree", required=True)
-    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--apply", action="store_true",
+                    help="disabled pending independent full-PR audit")
     ap.add_argument("--limit", type=int, default=50)
     args = ap.parse_args()
+    if args.apply:
+        ap.error("--apply disabled pending an independent full-PR audit; "
+                 "historical matches are not proof of current PR equivalence")
+    print("WARNING: unaudited heuristic output only; not authorization to close PRs.")
 
     data = json.load(open(args.disposition))
     repo = args.repo or data["repo"]

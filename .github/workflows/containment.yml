@@ -1,0 +1,23 @@
+name: Closure containment
+on:
+  pull_request:
+  push:
+    branches: [main, 'pr/contain-unsafe-closures']
+permissions:
+  contents: read
+jobs:
+  containment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test real CLI containment (nine scenarios)
+        run: python3 -m unittest discover -s tests -p test_closure_containment.py -v
+      - name: Legacy helper cases (not equivalence proof)
+        run: python3 tests/test_exact_landed.py
+      - name: Whitespace check
+        run: git diff --check
